@@ -1,0 +1,153 @@
+service,name,freq_mhz,region,bundesland,lat,lon,verified,note
+fm_broadcast,NDR2-HH Moorfl,87.6,Hamburg-Moorfleet,Hamburg,53.510,10.070,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR Info-FLB,87.7,Flensburg-Engelsby,Schleswig-Holstein,54.770,9.420,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR Info-Welmb,87.9,Heide/Welmbuettel,Schleswig-Holstein,54.210,9.250,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR Kult-HL,88.0,Luebeck/Wallanlagen,Schleswig-Holstein,53.870,10.680,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,HH ZWEI-Bergd,88.1,Hamburg-Bergedorf,Hamburg,53.490,10.210,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Syltfunk-Wl,88.1,Westerland (Sylt),Schleswig-Holstein,54.910,8.300,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BFBS2-Holtenau,88.4,Kiel-Holtenau,Schleswig-Holstein,54.375,10.145,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-FLB Wassl,88.5,Flensburg/Wassersleben,Schleswig-Holstein,54.830,9.450,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLF-Moorfl,88.7,Hamburg-Moorfleet,Hamburg,53.510,10.070,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Garding,88.8,Garding,Schleswig-Holstein,54.330,8.780,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR1WN-Helgol,88.9,Helgoland,Schleswig-Holstein,54.180,7.890,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-NMS,88.9,Neumuenster/Telekom,Schleswig-Holstein,54.070,9.980,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-HHTurm,89.1,Hamburg/Heinrich-Hertz-Turm,Hamburg,53.563,9.975,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Sylt Wl,89.1,Westerland (Sylt),Schleswig-Holstein,54.910,8.300,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR1WN-FLB,89.6,Flensburg-Engelsby,Schleswig-Holstein,54.770,9.420,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Klassik-Helgol,89.8,Helgoland,Schleswig-Holstein,54.180,7.890,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRKult-Bungs,89.9,Bungsberg/NDR-Mast,Schleswig-Holstein,54.210,10.730,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLF-Sylt Wl,90.3,Westerland (Sylt),Schleswig-Holstein,54.910,8.300,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR90,3-Moorfl,90.3,Hamburg-Moorfleet,Hamburg,53.510,10.070,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR1WN-Welmb,90.5,Heide/Welmbuettel,Schleswig-Holstein,54.210,9.250,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR2-HL Wall,90.7,Luebeck/Wallanlagen,Schleswig-Holstein,53.870,10.680,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRInfo-Hasen,90.8,Neumuenster-Hasenkrug,Schleswig-Holstein,54.050,9.860,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR1WN-Morsum,90.9,Morsum (Sylt),Schleswig-Holstein,54.870,8.430,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Moelln,90.9,Moelln/Lehmberg,Schleswig-Holstein,53.620,10.680,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-FLB,91.0,Flensburg-Engelsby,Schleswig-Holstein,54.770,9.420,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR1WN-Kiel,91.3,Kronshagen (Kiel),Schleswig-Holstein,54.340,10.080,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Helgol,91.5,Helgoland,Schleswig-Holstein,54.180,7.890,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Niebl,91.5,Niebuell/Suederluegum,Schleswig-Holstein,54.870,8.910,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-HL Stock,91.5,Luebeck/Stockelsdorf,Schleswig-Holstein,53.900,10.660,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,ByteFM-HHTurm,91.7,Hamburg/Heinrich-Hertz-Turm,Hamburg,53.563,9.975,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR2-Bungsb,91.9,Bungsberg/NDR-Mast,Schleswig-Holstein,54.210,10.730,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Husum,92.0,Husum,Schleswig-Holstein,54.480,9.050,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-Wassl,92.1,Flensburg/Wassersleben,Schleswig-Holstein,54.830,9.450,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-Heide,92.2,Heide/Rungholtstr,Schleswig-Holstein,54.196,9.094,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRInfo-Moorfl,92.3,Hamburg-Moorfleet,Hamburg,53.510,10.070,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Schleswig,92.4,Schleswig,Schleswig-Holstein,54.520,9.570,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRInfo-Helgol,92.5,Helgoland,Schleswig-Holstein,54.180,7.890,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Klassik-Itzeh,92.7,Itzehoe,Schleswig-Holstein,53.930,9.510,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRInfo-Morsum,92.7,Morsum (Sylt),Schleswig-Holstein,54.870,8.430,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Klassik-Rendsb,92.9,Rendsburg,Schleswig-Holstein,54.300,9.660,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,FSK-HHTurm,93.0,Hamburg/Heinrich-Hertz-Turm,Hamburg,53.563,9.975,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR1WN-HL Wall,93.1,Luebeck/Wallanlagen,Schleswig-Holstein,53.870,10.680,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR2-FLB,93.2,Flensburg-Engelsby,Schleswig-Holstein,54.770,9.420,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR2-Helgol,93.4,Helgoland,Schleswig-Holstein,54.180,7.890,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Klassik-Berk,93.6,Berkenthin/Klosterberg,Schleswig-Holstein,53.930,10.320,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Rendsburg,93.6,Rendsburg,Schleswig-Holstein,54.300,9.660,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,RockAnt-Cuxh,93.6,Cuxhaven/Otterndorf,Niedersachsen,53.810,8.900,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Husum,93.7,Husum,Schleswig-Holstein,54.480,9.050,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-HL Wall,94.0,Luebeck/Wallanlagen,Schleswig-Holstein,53.870,10.680,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Garding,94.1,Garding,Schleswig-Holstein,54.330,8.780,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Moorfl,94.2,Hamburg-Moorfleet,Hamburg,53.510,10.070,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRKult-Morsum,94.3,Morsum (Sylt),Schleswig-Holstein,54.870,8.430,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Kiel,94.5,Kronshagen (Kiel),Schleswig-Holstein,54.340,10.080,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR1WN-Echem,94.7,Lauenburg/Echem,Schleswig-Holstein,53.370,10.550,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Welmb,94.9,Heide/Welmbuettel,Schleswig-Holstein,54.210,9.250,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,HH ZWEI-HHTurm,95.0,Hamburg/Heinrich-Hertz-Turm,Hamburg,53.563,9.975,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-Rendsb,95.2,Rendsburg,Schleswig-Holstein,54.300,9.660,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Wedel,95.6,Wedel (Elbe)/Holm,Schleswig-Holstein,53.580,9.720,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Morsum,95.6,Morsum (Sylt),Schleswig-Holstein,54.870,8.430,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRKult-Kiel,95.7,Kronshagen (Kiel),Schleswig-Holstein,54.340,10.080,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-Buechen,95.8,Lauenburg/Buechener Weg,Schleswig-Holstein,53.480,10.610,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRInfo-HLWall,95.9,Luebeck/Wallanlagen,Schleswig-Holstein,53.870,10.680,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Tide96-HHTurm,96.0,Hamburg/Heinrich-Hertz-Turm,Hamburg,53.563,9.975,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRKult-FLB,96.1,Flensburg-Engelsby,Schleswig-Holstein,54.770,9.420,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR2-Welmb,96.3,Heide/Welmbuettel,Schleswig-Holstein,54.210,9.250,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,deltaS-Ahrensb,96.5,Ahrensburg,Schleswig-Holstein,53.670,10.240,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRInfo-Bungs,96.6,Bungsberg/NDR-Mast,Schleswig-Holstein,54.210,10.730,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,OKW-Foehr,96.7,Wyk auf Foehr,Schleswig-Holstein,54.700,8.570,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRInfo-Echem,96.8,Lauenburg/Echem,Schleswig-Holstein,53.370,10.550,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Heide,96.9,Heide/Rungholtstr,Schleswig-Holstein,54.196,9.094,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRKult-Helgol,97.0,Helgoland,Schleswig-Holstein,54.180,7.890,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Kiel,97.0,Kiel/Fernsehturm,Schleswig-Holstein,54.338,10.133,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,EnergyHH-HHT,97.1,Hamburg/Heinrich-Hertz-Turm,Hamburg,53.563,9.975,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Klassik-BungEl,97.2,Bungsberg/Elisabethturm,Schleswig-Holstein,54.210,10.720,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Klassik-Kiel,97.4,Kiel/Fernsehturm,Schleswig-Holstein,54.338,10.133,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Buechen,97.4,Lauenburg/Buechener Weg,Schleswig-Holstein,53.480,10.610,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-Itzeh,97.5,Itzehoe,Schleswig-Holstein,53.930,9.510,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,OKW-Garding,97.6,Garding,Schleswig-Holstein,54.330,8.780,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,AntenneSylt,97.7,Rantum (Sylt),Schleswig-Holstein,54.840,8.290,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR1WN-Bungs,97.8,Bungsberg/NDR-Mast,Schleswig-Holstein,54.210,10.730,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Klassik-HHTurm,98.1,Hamburg/Heinrich-Hertz-Turm,Hamburg,53.563,9.975,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Bredstedt,98.1,Bredstedt/Stollberg,Schleswig-Holstein,54.620,8.950,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR2-Kiel,98.3,Kronshagen (Kiel),Schleswig-Holstein,54.340,10.080,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR2-Morsum,98.7,Morsum (Sylt),Schleswig-Holstein,54.870,8.430,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Hasen,98.7,Neumuenster-Hasenkrug,Schleswig-Holstein,54.050,9.860,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,OKL-Stockelsd,98.8,Luebeck/Stockelsdorf,Schleswig-Holstein,53.900,10.660,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,OKW-Husum,98.8,Husum,Schleswig-Holstein,54.480,9.050,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Bungsb,99.0,Bungsberg/NDR-Mast,Schleswig-Holstein,54.210,10.730,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRKult-Moorfl,99.2,Hamburg-Moorfleet,Hamburg,53.510,10.070,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRKult-Welmb,99.4,Heide/Welmbuettel,Schleswig-Holstein,54.210,9.250,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDRInfo-Kiel,99.7,Kronshagen (Kiel),Schleswig-Holstein,54.340,10.080,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,N-JOY-Echem,99.8,Lauenburg/Echem,Schleswig-Holstein,53.370,10.550,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,R.SH-Heide Hel,100.0,Helgoland,Schleswig-Holstein,54.180,7.890,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,R.SH-HL Bungs,100.2,Bungsberg/Elisabethturm,Schleswig-Holstein,54.210,10.720,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Syltfunk-Niebl,100.3,Niebuell,Schleswig-Holstein,54.790,8.830,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,deltaNW-Heide,100.4,Heide/Welmbuettel,Schleswig-Holstein,54.210,9.250,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Klassik-Schles,100.8,Schleswig,Schleswig-Holstein,54.520,9.570,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,EnergyHH-Bergd,100.9,Hamburg-Bergedorf,Hamburg,53.490,10.210,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-Husum,101.0,Husum,Schleswig-Holstein,54.480,9.050,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Kaltenk,101.1,Kaltenkirchen,Schleswig-Holstein,53.840,9.960,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Kiel FM,101.2,Kiel/Fernsehturm,Schleswig-Holstein,54.338,10.133,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,R.SH-FLB Frei,101.4,Flensburg/Freienwill,Schleswig-Holstein,54.720,9.480,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,R.SH-HL Berk,101.5,Berkenthin/Klosterberg,Schleswig-Holstein,53.930,10.320,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Helgoland,101.6,Helgoland,Schleswig-Holstein,54.180,7.890,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-Gardin,101.7,Garding,Schleswig-Holstein,54.330,8.780,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLF-BungsbEl,101.9,Bungsberg/Elisabethturm,Schleswig-Holstein,54.210,10.720,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLF-Itzehoe,102.2,Itzehoe,Schleswig-Holstein,53.930,9.510,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLF-Garding,102.3,Garding,Schleswig-Holstein,54.330,8.780,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,R.SH Kiel,102.4,Kiel/Fernsehturm,Schleswig-Holstein,54.338,10.133,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,R.SH-HL Buech,102.5,Lauenburg/Buechener Weg,Schleswig-Holstein,53.480,10.610,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,R.SH-FLB Sylt,102.8,Westerland (Sylt),Schleswig-Holstein,54.910,8.300,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,R.SH Hamburg,102.9,Kaltenkirchen,Schleswig-Holstein,53.840,9.960,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-Helgol,103.0,Helgoland,Schleswig-Holstein,54.180,7.890,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-BungEl,103.1,Bungsberg/Elisabethturm,Schleswig-Holstein,54.210,10.720,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLF-FLB Frei,103.3,Flensburg/Freienwill,Schleswig-Holstein,54.720,9.480,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,deltaNW-Helgol,103.5,Helgoland,Schleswig-Holstein,54.180,7.890,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,RadioHH-Moorfl,103.6,Hamburg-Moorfleet,Hamburg,53.510,10.070,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,R.SH Heide,103.8,Heide/Welmbuettel,Schleswig-Holstein,54.210,9.250,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-SyltWl,103.9,Westerland (Sylt),Schleswig-Holstein,54.910,8.300,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,ByteFM-HH104,104.0,Hamburg/Heinrich-Hertz-Turm,Hamburg,53.563,9.975,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,deltaOst-BungEl,104.1,Bungsberg/Elisabethturm,Schleswig-Holstein,54.210,10.720,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-Niebl,104.2,Niebuell/Suederluegum,Schleswig-Holstein,54.870,8.910,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLF-Heide Welm,104.4,Heide/Welmbuettel,Schleswig-Holstein,54.210,9.250,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR1WN-Moelln,104.5,Moelln/Lehmberg,Schleswig-Holstein,53.620,10.680,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-Kiel,104.7,Kiel/Fernsehturm,Schleswig-Holstein,54.338,10.133,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,deltaNW-SyltWl,104.8,Westerland (Sylt),Schleswig-Holstein,54.910,8.300,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Itzehoe,104.9,Itzehoe,Schleswig-Holstein,53.930,9.510,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-Gueby,105.0,Gueby (Schleswig),Schleswig-Holstein,54.470,9.680,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,OKW-Heide,105.2,Heide/Rungholtstr,Schleswig-Holstein,54.196,9.094,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-Kalten,105.5,Kaltenkirchen,Schleswig-Holstein,53.840,9.960,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,deltaNW-FLB,105.6,Flensburg/Freienwill,Schleswig-Holstein,54.720,9.480,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,deltaOst-Buech,105.6,Lauenburg/Buechener Weg,Schleswig-Holstein,53.480,10.610,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,deltaMitte-Kiel,105.9,Kiel/Fernsehturm,Schleswig-Holstein,54.338,10.133,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Bungsberg,106.2,Bungsberg/Elisabethturm,Schleswig-Holstein,54.210,10.720,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,AntSylt-Wl,106.4,Westerland (Sylt),Schleswig-Holstein,54.910,8.300,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR1WN-Nordst,106.4,Neumuenster-Hasenkrug,Schleswig-Holstein,54.050,9.860,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,Klassik-Wassl,106.5,Flensburg/Wassersleben,Schleswig-Holstein,54.830,9.450,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,RockAnt-HH,106.8,Hamburg-Rahlstedt,Hamburg,53.600,10.150,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BOB-Niebuell,107.2,Niebuell/Suederluegum,Schleswig-Holstein,54.870,8.910,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,deltaS-Kalten,107.4,Kaltenkirchen,Schleswig-Holstein,53.840,9.960,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLF-Helgoland,107.4,Helgoland,Schleswig-Holstein,54.180,7.890,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,DLFKult-NMS,107.8,Neumuenster/Telekom,Schleswig-Holstein,54.070,9.980,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,deltaOst-Berk,107.9,Berkenthin/Klosterberg,Schleswig-Holstein,53.930,10.320,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,BAYERN1-Dillbg,93.550,Dillberg (Nuernberger Land),Bayern,49.329,11.314,false,Platzhalter - gegen fmscan.org/ukwtv.de pruefen
+fm_broadcast,BAYERN2-Dillbg,96.850,Dillberg (Nuernberger Land),Bayern,49.329,11.314,false,Platzhalter
+fm_broadcast,BAYERN3-Dillbg,98.500,Dillberg (Nuernberger Land),Bayern,49.329,11.314,false,Platzhalter
+fm_broadcast,B5aktuell-Dillb,102.400,Dillberg (Nuernberger Land),Bayern,49.329,11.314,false,Platzhalter
+fm_broadcast,RadioF-Nbg,94.500,Nuernberg,Bayern,49.454,11.078,false,Platzhalter
+fm_broadcast,rbb88.8-Berlin,88.800,Berlin,Berlin/Brandenburg,52.520,13.405,false,Platzhalter
+fm_broadcast,hr3-Frankfurt,92.600,Frankfurt/Rhoen,Hessen,50.350,9.500,false,Platzhalter
+fm_broadcast,SWR3-Stuttgart,100.400,Stuttgart,Baden-Wuerttemberg,48.776,9.183,false,Platzhalter
+fm_broadcast,WDR2-Koeln,96.700,Koeln,Nordrhein-Westfalen,50.943,6.958,false,Platzhalter

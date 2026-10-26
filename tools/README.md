@@ -1,0 +1,103 @@
+# tools/cpsgen.py – Codeplug-Generator
+
+Erzeugt aus recherchierten Regionsdaten importfertige CPS-CSV-Dateien für das
+Anytone D890UV (FW 1.04).
+
+## Voraussetzungen
+
+```bash
+pip install -r tools/requirements.txt
+```
+
+(Python ≥ 3.10; `requests`, `pyyaml`)
+
+## Workflow (AP 3)
+
+```bash
+# 1. Region recherchieren -> export/candidates.json + export/review.html
+python tools/cpsgen.py fetch --region "Nürnberg" --bundesland "Bayern" --radius-km 60
+
+# Alternativ: Regionen aus config/codeplug.yaml (regions[]), mehrere auf einmal
+python tools/cpsgen.py fetch
+
+# 2. export/review.html im Browser öffnen -> Häkchen setzen/abwählen,
+#    Kanalnamen anpassen -> "Auswahl speichern" -> selection.json
+#    nach export/ legen.
+
+# 3. CSVs erzeugen -> export/YYYY-MM-DD-codeplug/
+python tools/cpsgen.py build --selection export/selection.json
+```
+
+Der `export/YYYY-MM-DD-codeplug/`-Ordner enthält dann alle 38 CPS-Dateien +
+`1.LST` (Vollständigkeit/Archiv).
+
+**Import in die CPS 1.04:** Der `.LST`-Listenimport („Import From File List")
+schlägt in dieser CPS-Version fehl – selbst mit unveränderten Werksdateien.
+Stattdessen den **Einzeldatei-Import** verwenden: `Datei → Neu` (leerer
+Codeplug), dann `Werkzeuge → Import →` Button **„Import"** und die Dateien
+aus **`export/import-set/`** einzeln in der Reihenfolge aus
+`00-ANLEITUNG.txt` importieren (der Generator legt das Set bei jedem
+`build` automatisch an: nur gegenüber Werk geänderte Dateien,
+abhängigkeits-sortiert). `OptionalSetting.CSV` fehlt absichtlich –
+laut AnyTone nicht re-importierbar.
+
+## Datenfluss
+
+```
+relaislisten.darc.de (CGI, CSV) ──┐
+data/license_free.csv            │
+data/marine.csv                  ├─> candidates.json ─> review.html (Maske)
+data/airband_de.csv              │                        │ optische Kontrolle
+data/fm_broadcast_de.csv         │                        v
+config/codeplug.yaml ────────────┘              selection.json
+                                                          │
+                                        build ─> export/*-codeplug/*.CSV
+```
+
+## Regeln, die der Generator durchsetzt
+
+- **RX-only-Dienste** (marine, freenet, pmr446, lpd433, fm_broadcast, airband):
+  `PTT Prohibit = On` – Senden gesperrt.
+- **Reihenfolge:** Lizenzfreie Kanäle stehen immer am **Anfang** der
+  Kanalliste – **LPD433 ab Kanal 1**, dann Freenet, PMR446, Seefunk, Relais.
+- **DMR-Relais** werden je 2× erzeugt: `…1` = TS1/TG262 (DL), `…2` = TS2/TG9
+  (Lokal). Konstanten `DMR_TS1_TG`/`DMR_TS2_TG` im Skript.
+- **Bandfilter:** nur 2 m (144–146 MHz) und 70 cm (430–440 MHz) – das D890UV
+  ist ein VHF/UHF-Gerät; 23 cm o. ä. werden verworfen.
+- **Zonen:** je Dienst+Region eine Zone (`<REGION> <DIENST>`), RX-Dienste in
+  eigenen Zonen (`SEEFUNK`, `FREENET`, `PMR446`, `LPD433`).
+- **Scanlisten je Art:** jede Gruppe bekommt eigene Scanliste(n)
+  `<ZONENNAME> SC` (z. B. `LPD433 SC`, `PMR446 SC`, `NURNBERG DMR SC`).
+  Bei mehr als `SCAN_MAX` (64) Kanälen wird automatisch in
+  `-1`, `-2`, … gesplittet (z. B. `LPD433-1 SC` + `LPD433-2 SC` für die
+  69 LPD-Kanäle). Jeder Kanal referenziert seine Service-Scanliste in der
+  Spalte `Scan List` – im Gerät also direkt „alle LPD"/„alle PMR" scannbar.
+- **VFO-Kanäle** 4001/4002 werden immer aus der Werksvorlage ergänzt.
+- Nicht generierte CSVs werden 1:1 aus `Factory Config/` kopiert
+  (Defaults-Passthrough) – der Export bleibt ein vollständiger Satz.
+- `RadioIDList.CSV`: ohne `radio_ids` in der Config wird der Werks-Platzhalter
+  `12345678`/`My Radio` geschrieben → **vor dem Aufspielen eigene DMR-ID
+  in `config/codeplug.yaml` eintragen.**
+
+## Datenquellen & Qualität
+
+Siehe `docs/datenquellen.md`. Kurz:
+
+- Relais (analog+DMR): relaislisten.darc.de – aktuell, DARC-gepflegt.
+- Airband/UKW: Seed-Dateien mit `verified=false` → Einträge sind in der Maske
+  mit ⚠ markiert und müssen vom Nutzer gegengeprüft werden.
+- Hinweis: relaislisten.darc.de aktualisiert die DB stündlich ~:05 – bei
+  Timeout einfach erneut aufrufen (Tool retried automatisch).
+
+
+## rdt_scanlist.py – Scanlisten direkt ins .rdt schreiben
+
+Der CPS-Import von ScanList.CSV ist defekt (runtime error 9/13).
+Workaround: Scanlisten binaer in ein gespeichertes .rdt injizieren.
+
+    python tools/rdt_scanlist.py BASE.rdt ScanList.CSV OUT.rdt
+
+- BASE.rdt: ein in der CPS gespeicherter Codeplug (z. B. nach dem
+  Einzelimport aller CSVs, ohne Scanlisten)
+- Member- und Prio-Namen werden gegen die Kanalnamen im .rdt aufgeloest
+- OUT.rdt danach in der CPS oeffnen, Scanlisten pruefen, aufs Geraet

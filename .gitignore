@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generierte Artefakte (reproduzierbar aus config/ + data/)
+export/
+
+# Fremde / Hersteller-Datenbestände (nicht Teil des Repos)
+Factory Config/
+AFUNDR-Codeplugs/
+
+# Editor/OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+nul

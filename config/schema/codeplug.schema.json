@@ -1,0 +1,803 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/codeplug.schema.json",
+  "title": "Codeplug-Konfiguration Anytone D890UV (FW 1.04)",
+  "description": "Validierungsschema für config/codeplug.yaml. Spiegel die Struktur der CPS-CSV-Exporte wider.",
+  "type": "object",
+  "required": [
+    "meta"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "config_version",
+        "schema_version",
+        "device",
+        "firmware"
+      ],
+      "properties": {
+        "config_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "device": {
+          "type": "string",
+          "const": "Anytone D890UV"
+        },
+        "firmware": {
+          "type": "string",
+          "const": "1.04"
+        },
+        "created": {
+          "type": "string",
+          "format": "date"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "bundesland": {
+            "type": "string"
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "dmr",
+                "analog_repeater",
+                "nxdn",
+                "fm_broadcast",
+                "airband",
+                "marine",
+                "license_free"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "radio_ids": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16776415
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "call_type"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "call_type": {
+            "type": "string",
+            "enum": [
+              "group_call",
+              "private_call",
+              "all_call"
+            ]
+          },
+          "call_alert": {
+            "type": "string",
+            "enum": [
+              "none",
+              "ring",
+              "online_alert"
+            ]
+          },
+          "callsign": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "remarks": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rx_group_lists": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "members"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "analog_address_book": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "name"
+        ],
+        "properties": {
+          "number": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "rx_freq",
+          "tx_freq",
+          "mode"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "rx_freq": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "tx_freq": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "analog",
+              "dmr",
+              "nxdn",
+              "a_d_tx_a",
+              "d_a_tx_d"
+            ]
+          },
+          "power": {
+            "type": "string",
+            "enum": [
+              "low",
+              "mid",
+              "high",
+              "turbo"
+            ]
+          },
+          "bandwidth": {
+            "type": "string",
+            "enum": [
+              "12.5K",
+              "20K",
+              "25K"
+            ]
+          },
+          "scan_list": {
+            "type": "string"
+          },
+          "rx_only": {
+            "type": "boolean"
+          },
+          "radio_id": {
+            "type": "string"
+          },
+          "analog": {
+            "$ref": "#/$defs/channel_analog"
+          },
+          "dmr": {
+            "$ref": "#/$defs/channel_dmr"
+          },
+          "nxdn": {
+            "$ref": "#/$defs/channel_nxdn"
+          }
+        }
+      }
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "members"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "a_channel": {
+            "type": "string"
+          },
+          "b_channel": {
+            "type": "string"
+          },
+          "hide": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "scan_lists": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "members"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scan_mode": {
+            "type": "string"
+          },
+          "priority_channel": {
+            "type": "string"
+          },
+          "priority_ch1": {
+            "type": "string"
+          },
+          "priority_ch2": {
+            "type": "string"
+          },
+          "revert_channel": {
+            "type": "string"
+          },
+          "look_back_time_a": {
+            "type": "number"
+          },
+          "look_back_time_b": {
+            "type": "number"
+          },
+          "dropout_delay": {
+            "type": "number"
+          },
+          "dwell_time": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "fm_broadcast": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "freq",
+          "name"
+        ],
+        "properties": {
+          "freq": {
+            "type": "number",
+            "minimum": 87.5,
+            "maximum": 108.0
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "scan": {
+            "type": "string",
+            "enum": [
+              "add",
+              "del"
+            ]
+          },
+          "region": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "airband": {
+      "type": "object",
+      "properties": {
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "freq",
+              "name"
+            ],
+            "properties": {
+              "freq": {
+                "type": "number",
+                "minimum": 108.0,
+                "maximum": 136.975
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "region": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "members"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "members": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "a_channel": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "marine": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "channel_no",
+          "freq",
+          "name"
+        ],
+        "properties": {
+          "channel_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 88
+          },
+          "freq": {
+            "type": "number",
+            "minimum": 155.0,
+            "maximum": 174.0
+          },
+          "name": {
+            "type": "string"
+          },
+          "duplex": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "license_free": {
+      "type": "object",
+      "properties": {
+        "freenet": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "pmr446": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "lpd433": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "satellites": {
+      "type": "object",
+      "description": "FM-Satelliten/Wettersats aus data/satellites.csv als Duplex-/RX-Kanaele",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "aprs": {
+      "type": "object",
+      "description": "Analog-APRS (APRS.CSV, 1 Zeile). EU-Frequenz 144.800 MHz.",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "callsign": {
+          "type": "string"
+        },
+        "ssid": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "freq_mhz": {
+          "type": "number"
+        },
+        "digi_path": {
+          "type": "string"
+        },
+        "symbol_table": {
+          "type": "string",
+          "maxLength": 1
+        },
+        "icon": {
+          "type": "string",
+          "maxLength": 1
+        },
+        "tocall": {
+          "type": "string"
+        },
+        "comment": {
+          "type": "string"
+        },
+        "manual_tx_interval_s": {
+          "type": "integer"
+        },
+        "auto_tx_interval_s": {
+          "type": "integer"
+        },
+        "dmr_aprs_tg": {
+          "type": "integer"
+        },
+        "fixed_location": {
+          "type": "boolean"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        }
+      }
+    },
+    "gps_roaming": {
+      "type": "object",
+      "description": "GPS-basiertes Auto-Roaming: naechste DMR-Relais als Roaming-Zonen",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "radius_m": {
+          "type": "integer"
+        },
+        "max_zones": {
+          "type": "integer",
+          "maximum": 32
+        }
+      }
+    },
+    "signaling": {
+      "type": "object",
+      "properties": {
+        "dtmf": {
+          "type": "array"
+        },
+        "tone2": {
+          "type": "array"
+        },
+        "tone5": {
+          "type": "array"
+        },
+        "mdc1200": {
+          "type": "array"
+        }
+      }
+    },
+    "nxdn": {
+      "type": "object",
+      "properties": {
+        "settings": {
+          "type": "object"
+        },
+        "contacts": {
+          "type": "array"
+        },
+        "talk_groups": {
+          "type": "array"
+        },
+        "rx_group_lists": {
+          "type": "array"
+        },
+        "state_messages": {
+          "type": "array",
+          "maxItems": 50
+        },
+        "encryption": {
+          "type": "array",
+          "maxItems": 32
+        }
+      }
+    },
+    "roaming": {
+      "type": "object",
+      "properties": {
+        "channels": {
+          "type": "array"
+        },
+        "zones": {
+          "type": "array"
+        },
+        "gps_zones": {
+          "type": "array",
+          "maxItems": 32
+        }
+      }
+    },
+    "encryption": {
+      "type": "object",
+      "description": "Keine echten Schlüssel committen – nur Referenzen/Platzhalter.",
+      "properties": {
+        "normal": {
+          "type": "array",
+          "maxItems": 32
+        },
+        "aes": {
+          "type": "array"
+        },
+        "arc4": {
+          "type": "array"
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "aprs": {
+          "type": "object"
+        },
+        "alert_tones": {
+          "type": "object"
+        },
+        "hotkeys": {
+          "type": "object"
+        },
+        "sms_templates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "passthrough": {
+          "type": "object"
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "dir": {
+          "type": "string"
+        },
+        "date_prefix": {
+          "type": "boolean"
+        },
+        "charset": {
+          "type": "string",
+          "enum": [
+            "utf-8"
+          ]
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "description": "Obergrenzen pro Dienst (beim build angewendet; naechste Entfernung zuerst). Leer/0 = kein Limit.",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "examples": [
+        {
+          "analog": 60,
+          "dmr": 30
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "channel_analog": {
+      "type": "object",
+      "properties": {
+        "ctcss_decode": {
+          "type": "string"
+        },
+        "ctcss_encode": {
+          "type": "string"
+        },
+        "squelch": {
+          "type": "string",
+          "enum": [
+            "carrier",
+            "ctcss",
+            "ctcss_and_signal",
+            "ctcss_or_signal"
+          ]
+        },
+        "optional_signal": {
+          "type": "string",
+          "enum": [
+            "off",
+            "dtmf",
+            "2tone",
+            "5tone",
+            "mdc1200"
+          ]
+        },
+        "dtmf_id": {
+          "type": "integer"
+        },
+        "tone2_id": {
+          "type": "integer"
+        },
+        "tone5_id": {
+          "type": "integer"
+        },
+        "ptt_id": {
+          "type": "string"
+        }
+      }
+    },
+    "channel_dmr": {
+      "type": "object",
+      "properties": {
+        "contact": {
+          "type": "string"
+        },
+        "call_type": {
+          "type": "string",
+          "enum": [
+            "group_call",
+            "private_call",
+            "all_call"
+          ]
+        },
+        "color_code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "slot": {
+          "type": "integer",
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "rx_group_list": {
+          "type": "string"
+        },
+        "encryption": {
+          "type": "string",
+          "enum": [
+            "off",
+            "normal",
+            "enhanced",
+            "aes",
+            "arc4"
+          ]
+        },
+        "talk_around": {
+          "type": "boolean"
+        },
+        "roaming_exclude": {
+          "type": "boolean"
+        },
+        "send_talker_alias": {
+          "type": "boolean"
+        }
+      }
+    },
+    "channel_nxdn": {
+      "type": "object",
+      "properties": {
+        "ran": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 63
+        },
+        "group_id": {
+          "type": "integer"
+        },
+        "unit_id": {
+          "type": "integer"
+        },
+        "encryption_key_id": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

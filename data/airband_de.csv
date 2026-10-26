@@ -1,0 +1,17 @@
+service,icao,name,freq_mhz,art,bundesland,lat,lon,verified,note
+airband,EDHK,KIEL TWR,122.505,Tower,Schleswig-Holstein,54.3795,10.1452,false,bitte gegen DFS-AIP pruefen
+airband,EDDH,HAM TWR,119.700,Tower,Hamburg,53.6304,9.9882,false,bitte gegen DFS-AIP pruefen
+airband,EDDH,HAM ATIS,123.125,ATIS,Hamburg,53.6304,9.9882,false,bitte gegen DFS-AIP pruefen
+airband,EDDW,BRE TWR,118.325,Tower,Bremen,53.0475,8.7867,false,bitte gegen DFS-AIP pruefen
+airband,EDHL,HLX LUEBECK,118.505,Tower,Schleswig-Holstein,53.8054,10.7192,false,bitte gegen DFS-AIP pruefen
+airband,EDDF,FRA TWR,119.900,Tower,Hessen,50.0379,8.5622,false,bitte gegen DFS-AIP pruefen
+airband,EDDF,FRA APP,125.355,Approach,Hessen,50.0379,8.5622,false,bitte gegen DFS-AIP pruefen
+airband,EDDM,MUC TWR,118.700,Tower,Bayern,48.3538,11.7861,false,bitte gegen DFS-AIP pruefen
+airband,EDDM,MUC ATIS,123.125,ATIS,Bayern,48.3538,11.7861,false,bitte gegen DFS-AIP pruefen
+airband,EDDN,NUE TWR,118.300,Tower,Bayern,49.4987,11.0669,false,bitte gegen DFS-AIP pruefen
+airband,EDDS,STR TWR,118.805,Tower,Baden-Wuerttemberg,48.6899,9.2220,false,bitte gegen DFS-AIP pruefen
+airband,EDDK,CGN TWR,124.975,Tower,Nordrhein-Westfalen,50.8659,7.1427,false,bitte gegen DFS-AIP pruefen
+airband,EDDB,BER TWR,120.635,Tower,Berlin/Brandenburg,52.3667,13.5033,false,bitte gegen DFS-AIP pruefen
+airband,EDDL,DUS TWR,118.305,Tower,Nordrhein-Westfalen,51.2895,6.7668,false,bitte gegen DFS-AIP pruefen
+airband,EDDP,LEJ TWR,126.500,Tower,Sachsen,51.4324,12.2416,false,bitte gegen DFS-AIP pruefen
+airband,EDDV,HAJ TWR,120.575,Tower,Niedersachsen,52.4611,9.6850,false,bitte gegen DFS-AIP pruefen

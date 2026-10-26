@@ -1,0 +1,27 @@
+service,channel_no,name,freq_mhz,duplex,note
+marine,16,MARINE 16,156.800,false,Notruf/Anruf - DSC-Anrufkanal
+marine,70,MARINE 70,156.525,false,DSC nur Daten - kein Sprechfunk
+marine,6,MARINE 06,156.300,false,SAR/Sicherheit
+marine,10,MARINE 10,156.500,true,Hafenbetrieb
+marine,12,MARINE 12,156.600,true,Hafenbetrieb
+marine,13,MARINE 13,156.650,false,Navigation Schiff-Schiff
+marine,14,MARINE 14,156.700,true,Hafenbetrieb
+marine,8,MARINE 08,156.400,false,Schiff-Schiff
+marine,72,MARINE 72,156.625,false,Schiff-Schiff
+marine,77,MARINE 77,156.875,false,Schiff-Schiff
+marine,68,MARINE 68,156.425,false,Schiff-Schiff/Marina
+marine,69,MARINE 69,156.475,false,Schiff-Schiff
+marine,71,MARINE 71,156.575,false,Schiff-Schiff
+marine,73,MARINE 73,156.675,true,Hafenbetrieb
+marine,74,MARINE 74,156.725,true,Hafenbetrieb
+marine,78,MARINE 78,156.925,true,Hafenbetrieb
+marine,79,MARINE 79,156.975,true,Hafenbetrieb
+marine,80,MARINE 80,157.025,true,Marina/Yacht
+marine,81,MARINE 81,157.075,true,Behörden/Polizei
+marine,82,MARINE 82,157.125,true,Behörden
+marine,83,MARINE 83,157.175,true,Behörden
+marine,84,MARINE 84,157.225,true,Marina
+marine,85,MARINE 85,157.275,true,Marina
+marine,86,MARINE 86,157.325,true,Marina
+marine,87,MARINE 87,157.375,true,Hafenbetrieb
+marine,88,MARINE 88,157.425,true,Hafenbetrieb

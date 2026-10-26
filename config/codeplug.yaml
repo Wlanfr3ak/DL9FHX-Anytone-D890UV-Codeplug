@@ -1,0 +1,383 @@
+# ============================================================================
+# Codeplug-Konfiguration – Anytone D890UV (Firmware 1.04)
+# ============================================================================
+# Zentrale Master-Config, aus der die CPS-CSV-Dateien (und perspektivisch der
+# .rdt-Codeplug) generiert werden.
+#
+# Formatdoku: docs/schema/codeplug-config.md
+# Validierung: config/schema/codeplug.schema.json (JSON Schema, Draft 2020-12)
+#
+# Referenz: Werks-CSV-Export in Factory Config/ (NICHT verändern)
+# ============================================================================
+
+meta:
+  config_version: "0.7.0"        # = Projektversion aus VERSION-Datei
+  schema_version: 1              # Strukturversion dieses Config-Formats
+  device: "Anytone D890UV"
+  firmware: "1.04"
+  created: "2026-09-25"
+  notes: ""
+
+# ----------------------------------------------------------------------------
+# Gebietsauswahl (AP 3): Städte und/oder Bundesländer, für die Relais-
+# frequenzen, Rundfunksender und Flugfunkfrequenzen recherchiert werden.
+# ----------------------------------------------------------------------------
+regions:
+  - name: "Kiel"
+    bundesland: "Schleswig-Holstein"
+    radius_km: 200
+    services: [dmr, analog_repeater, fm_broadcast, airband, marine, license_free]
+  # Neuseeland: locator + lat/lon direkt (Geocoding nur fuer DE),
+  # dxcc schaltet die DXCC-Filterung der DARC-Relaisliste um.
+  - name: "NZ-NORD"
+    locator: "RF75"                  # Zentrum Nordinsel (~Palmerston North)
+    lat: -39.5
+    lon: 175.6
+    dxcc: "zl"
+    radius_km: 500
+    services: [dmr, analog_repeater]
+  - name: "NZ-SUED"
+    locator: "RE64"                  # Zentrum Suedinsel (~Christchurch)
+    lat: -44.0
+    lon: 170.5
+    dxcc: "zl"
+    radius_km: 500
+    services: [dmr, analog_repeater]
+
+# ----------------------------------------------------------------------------
+# Obergrenzen pro Dienst (beim build angewendet, nächste Entfernung zuerst).
+# Hintergrund: 200 km um Kiel liefert 321 analoge + 114 DMR-Relais -> am
+# Geraet zu unuebersichtlich. Leer/0 = kein Limit.
+# ----------------------------------------------------------------------------
+limits:
+  analog: 60        # analoge Relais (nächste zuerst)
+  dmr: 30           # DMR-Relais -> 30 Zonen statt 114
+  # fm_broadcast: 100   # FM.CSV hat ohnehin max. 100 Plätze
+  # airband: 10
+  # satellite: 9
+
+# ----------------------------------------------------------------------------
+# Identität(en) des Geräts -> RadioIDList.CSV
+# DMR: Radio ID = CCS7/DMR-ID des Nutzers (aus der Amateurfunk-DMR-ID-Datenbank)
+# ----------------------------------------------------------------------------
+radio_ids:
+  - id: 2622581
+    name: "DL9FHX"
+
+# ----------------------------------------------------------------------------
+# DMR-Kontakte / Talkgroups -> DMRTalkGroups.CSV (+ DMRDigitalContactList.CSV)
+# IDs aus BrandMeister-Talkgroup-Liste (api.brandmeister.network/v2/talkgroup)
+# ----------------------------------------------------------------------------
+contacts:
+  # Nationale / globale TGs
+  - {id: 262,    name: "TG262 DL",        call_type: group_call, call_alert: none}
+  - {id: 91,     name: "TG91 WW",         call_type: group_call, call_alert: none}
+  - {id: 92,     name: "TG92 Europa",     call_type: group_call, call_alert: none}
+  - {id: 9,      name: "TG9 Lokal",       call_type: group_call, call_alert: none}
+  - {id: 8,      name: "TG8 Regional",    call_type: group_call, call_alert: none}
+  # Regionale TGs Schleswig-Holstein / Nord
+  - {id: 2622,   name: "TG2622 HH-SH",    call_type: group_call, call_alert: none}
+  - {id: 26220,  name: "TG26220 GrHH",    call_type: group_call, call_alert: none}
+  - {id: 26222,  name: "TG26222 OH-Nord", call_type: group_call, call_alert: none}
+  - {id: 26228,  name: "TG26228 OH-Sued", call_type: group_call, call_alert: none}
+  - {id: 26229,  name: "TG26229 SH-Sued", call_type: group_call, call_alert: none}
+  - {id: 26224,  name: "TG26224 ElbeWes", call_type: group_call, call_alert: none}
+  - {id: 26225,  name: "TG26225 AFU-N",   call_type: group_call, call_alert: none}
+  - {id: 26226,  name: "TG26226 Netz-N",  call_type: group_call, call_alert: none}
+  - {id: 26237,  name: "TG26237 Nordsee", call_type: group_call, call_alert: none}
+  - {id: 26201,  name: "TG26201 Marine",  call_type: group_call, call_alert: none}
+  # Notfunk / EMCOM / Wetter
+  - {id: 265112, name: "TG265112 Notfunk", call_type: group_call, call_alert: none}
+  - {id: 263112, name: "TG263112 HiOrg",  call_type: group_call, call_alert: none}
+  - {id: 263113, name: "TG263113 Wetter", call_type: group_call, call_alert: none}
+  - {id: 9112,   name: "TG9112 EMCOM-EU", call_type: group_call, call_alert: none}
+  # TAC-Kanäle (DL-weite QSO-TGs)
+  - {id: 26200,  name: "TG26200 TAC1",    call_type: group_call, call_alert: none}
+  - {id: 26299,  name: "TG26299 TAC2",    call_type: group_call, call_alert: none}
+  - {id: 26233,  name: "TG26233 TAC3",    call_type: group_call, call_alert: none}
+  - {id: 26266,  name: "TG26266 TAC4",    call_type: group_call, call_alert: none}
+  # Weitere weltweit sinnvolle TGs
+  - {id: 95,     name: "TG95 Pacific",    call_type: group_call, call_alert: none}
+  - {id: 93,     name: "TG93 Nordamer.",  call_type: group_call, call_alert: none}
+  # Neuseeland (ZL) – BrandMeister
+  - {id: 530,    name: "TG530 ZL NAT",    call_type: group_call, call_alert: none}
+  - {id: 5301,   name: "TG5301 ZL1 Reg",  call_type: group_call, call_alert: none}
+  - {id: 5302,   name: "TG5302 ZL2 Reg",  call_type: group_call, call_alert: none}
+  - {id: 5303,   name: "TG5303 ZL3 Reg",  call_type: group_call, call_alert: none}
+  - {id: 5304,   name: "TG5304 ZL4 Reg",  call_type: group_call, call_alert: none}
+  - {id: 53020,  name: "TG53020 XLX626",  call_type: group_call, call_alert: none}
+  - {id: 53021,  name: "TG53021 IFROAR",  call_type: group_call, call_alert: none}
+  - {id: 53029,  name: "TG53029 XLX299",  call_type: group_call, call_alert: none}
+  - {id: 53050,  name: "TG53050 XLX751",  call_type: group_call, call_alert: none}
+  - {id: 53060,  name: "TG53060 TAUPO",   call_type: group_call, call_alert: none}
+  - {id: 53099,  name: "TG53099 XLX750",  call_type: group_call, call_alert: none}
+
+# ----------------------------------------------------------------------------
+# DMR-Kanalprofil: welche TGs pro Relais als Kanal angelegt werden.
+#   slot 1 (TS1): nationale/globale + EMCOM-TGs
+#   slot 2 (TS2): lokale/regionale TGs (BM-DE-Regel: Regionals statisch auf TS2)
+# Jede DMR-Relais bekommt eine eigene Zone + eigene RX-Gruppe.
+# ----------------------------------------------------------------------------
+dmr_channels:
+  1: ["TG262 DL", "TG91 WW", "TG92 Europa", "TG9112 EMCOM-EU",
+      "TG265112 Notfunk", "TG263112 HiOrg",
+      "TG26200 TAC1", "TG26299 TAC2", "TG26233 TAC3", "TG26266 TAC4"]
+  2: ["TG9 Lokal", "TG8 Regional", "TG2622 HH-SH", "TG26220 GrHH",
+      "TG26222 OH-Nord", "TG26228 OH-Sued", "TG26229 SH-Sued",
+      "TG26224 ElbeWes", "TG26225 AFU-N", "TG26226 Netz-N",
+      "TG26237 Nordsee", "TG26201 Marine", "TG263113 Wetter"]
+
+# Regionsspezifisches TG-Profil: ZL-Relais bekommen neuseelaendische
+# BrandMeister-TGs (530=ZL National, 5301-5304 Call-Area-Regionen,
+# XLX-Bridges). TS1 = national/weltweit, TS2 = lokal/regional.
+dmr_channels_by_region:
+  NZ-NORD:
+    1: ["TG530 ZL NAT", "TG91 WW", "TG95 Pacific", "TG93 Nordamer.",
+        "TG53020 XLX626", "TG53029 XLX299", "TG53050 XLX751", "TG53099 XLX750"]
+    2: ["TG9 Lokal", "TG8 Regional", "TG5301 ZL1 Reg", "TG5302 ZL2 Reg",
+        "TG53060 TAUPO", "TG53021 IFROAR"]
+  NZ-SUED:
+    1: ["TG530 ZL NAT", "TG91 WW", "TG95 Pacific", "TG93 Nordamer.",
+        "TG53020 XLX626", "TG53029 XLX299", "TG53050 XLX751", "TG53099 XLX750"]
+    2: ["TG9 Lokal", "TG8 Regional", "TG5303 ZL3 Reg", "TG5304 ZL4 Reg",
+        "TG53060 TAUPO", "TG53021 IFROAR"]
+
+# Hinweis: optionale Felder je Kontakt: callsign, city, state, country, remarks
+
+# ----------------------------------------------------------------------------
+# DMR-Empfangsgruppen -> DMRReceiveGroupCallList.CSV
+# Bündelt Talkgroups, die auf einem Kanal gleichzeitig gehört werden.
+# ----------------------------------------------------------------------------
+rx_group_lists:
+  # - name: "TG Regional"
+  #   members: ["DL/TS Regional", "Bayern"]   # Namen aus contacts[]
+
+# ----------------------------------------------------------------------------
+# Analoge Rufsignal-Kontakte -> AnalogAddressBook.CSV
+# ----------------------------------------------------------------------------
+analog_address_book:
+  # - number: "12345"
+  #   name: "Contact1"
+
+# ----------------------------------------------------------------------------
+# Kanäle -> Channel.CSV
+# Ein Kanal ist entweder analog, dmr, nxdn oder gemischt (a_d_tx_a / d_a_tx_d).
+# Gemeinsame Felder + modusspezifische Blöcke analog/dmr/nxdn.
+# ----------------------------------------------------------------------------
+channels:
+  # Beispiel Analog-Relais (2 m):
+  # - name: "DB0NU"                    # max. Länge laut CPS, Referenzname
+  #   rx_freq: 145.7625                # MHz, 5 Dezimalstellen im CSV
+  #   tx_freq: 145.1625                # MHz; = rx_freq bei Simplex
+  #   mode: analog                     # analog | dmr | nxdn | a_d_tx_a | d_a_tx_d
+  #   power: high                      # low | mid | high | turbo
+  #   bandwidth: "12.5K"               # "12.5K" | "25K" | "20K"
+  #   scan_list: "2m Band"             # Name aus scan_lists[], "" = keiner
+  #   rx_only: true                    # AP5/AP6: TX sperren (PTT Prohibit)
+  #   analog:
+  #     ctcss_decode: "85.4"           # Hz oder "Off"
+  #     ctcss_encode: "85.4"
+  #     squelch: carrier               # carrier | ctcss | ctcss_and_signal | ctcss_or_signal
+  #     optional_signal: off           # off | dtmf | 2tone | 5tone | mdc1200
+  #     dtmf_id: 1
+  #     tone2_id: 1
+  #     tone5_id: 1
+  #     ptt_id: off
+  #
+  # Beispiel DMR-Relais:
+  # - name: "DB0NU TS1"
+  #   rx_freq: 439.4250
+  #   tx_freq: 431.8250
+  #   mode: dmr
+  #   power: high
+  #   bandwidth: "12.5K"
+  #   scan_list: "70cm DMR"
+  #   radio_id: "My Radio"             # Name aus radio_ids[]
+  #   dmr:
+  #     contact: "TG9 Local"           # Name aus contacts[]
+  #     call_type: group_call
+  #     color_code: 1                  # 0-15
+  #     slot: 1                        # 1 | 2
+  #     rx_group_list: "TG Regional"   # Name aus rx_group_lists[]
+  #     encryption: off                # off | normal | enhanced | aes | arc4
+  #     talk_around: false             # Simplex-Umgehung erlaubt
+  #     roaming_exclude: false
+  #     send_talker_alias: true
+
+# ----------------------------------------------------------------------------
+# Zonen -> DMRZone.CSV (Kanalgruppen, A/B-VFO-Anfangskanal)
+# ----------------------------------------------------------------------------
+zones:
+  # - name: "Nürnberg 2m"
+  #   members: ["DB0NU", "DB0XYZ"]     # Kanalnamen aus channels[]
+  #   a_channel: "DB0NU"               # Startkanal VFO A
+  #   b_channel: "DB0XYZ"              # Startkanal VFO B
+  #   hide: false                      # Zone Hide
+
+# ----------------------------------------------------------------------------
+# Scanlisten -> ScanList.CSV
+# ----------------------------------------------------------------------------
+scan_lists:
+  # - name: "2m Band"
+  #   members: ["DB0NU", "DB0XYZ"]
+  #   scan_mode: off                   # off | ...
+  #   priority_channel: off            # off | ...
+  #   priority_ch1: "DB0NU"
+  #   priority_ch2: "DB0XYZ"
+  #   revert_channel: selected         # selected | ...
+  #   look_back_time_a: 1.5            # Sekunden
+  #   look_back_time_b: 2.5
+  #   dropout_delay: 2.9
+  #   dwell_time: 2.9
+
+# ----------------------------------------------------------------------------
+# AP 6 – RX-Empfangsdienste (nur Empfang, Senden immer gesperrt)
+# ----------------------------------------------------------------------------
+
+# UKW-Rundfunk -> FM.CSV (Geräte-Radio, nur RX)
+fm_broadcast:
+  # - freq: 95.05                    # MHz
+  #   name: "Bayern 1 NUE"           # Anzeigename
+  #   scan: add                      # add | del (Scan-Flag der CPS)
+  #   region: "Nürnberg"             # Herkunft (Regionsname oben)
+
+# Flugfunk AM -> AMAir.CSV + AMZone.CSV (nur RX)
+airband:
+  channels:
+    # - freq: 118.300                # MHz, 4 Dezimalstellen
+    #   name: "EDDN TWR"             # Anzeigename
+    #   region: "Nürnberg"
+  zones:
+    # - name: "Airport NUE"
+    #   members: ["EDDN TWR"]        # Namen aus airband.channels[]
+    #   a_channel: "EDDN TWR"
+
+# Seefunk / Marine-VHF -> normale Analog-Kanäle (mode: analog, rx_only: true)
+# Internationale Kanalnummern; werden wie normale channels[] erzeugt, aber in
+# eigenen Zonen gruppiert. Nur RX. Beispiele:
+#   Kanal 16 = 156.800 MHz (Notruf/Anruf), Kanal 70 = 156.525 MHz (DSC, nur Daten!)
+marine:
+  # - channel_no: 16                 # internationale Kanalnummer
+  #   freq: 156.800                  # MHz
+  #   name: "MARINE 16"
+  #   duplex: false                  # true = Schiffskanal duplex (TX-Freq beachten)
+  #   note: "Notruf/Anrufkanal"
+
+# ----------------------------------------------------------------------------
+# AP 5 – Lizenzfreie Dienste (Freenet, PMR446, ...)
+# Werden als normale Analog-Kanäle mit rx_only = true bzw. Hinweis erzeugt.
+# ----------------------------------------------------------------------------
+license_free:
+  freenet:
+    enabled: true                    # 6 Kanäle, 149.01875–149.08125 MHz
+  pmr446:
+    enabled: true                    # 16 analoge Kanäle, 446.00625–446.19375 MHz
+  lpd433:
+    enabled: true                    # 69 Kanäle, 433.075–434.775 MHz (LPD/SRD)
+  # Lizenzfreie Kanaele landen immer am ANFANG der Kanalliste:
+  # LPD433 ab Kanal 1, dann Freenet, PMR446 (wie bei den vorprogrammierten
+  # Lizenzfrei-Saetzen ueblicher Codeplugs).
+
+# ----------------------------------------------------------------------------
+# Satelliten -> normale Analog-Kanäle, eigene Zone "SATELLIT"
+# Duplex: rx_freq = Downlink, tx_freq = Uplink (Crossband); ohne Uplink = RX-only.
+# Daten: data/satellites.csv (alle verified=false -> in Maske pruefen!)
+# ----------------------------------------------------------------------------
+satellites:
+  enabled: true                      # ISS, SO-50, AO-9x, AO-27, NOAA APT
+
+# ----------------------------------------------------------------------------
+# Wettersonden (RX-only, 400.15-406 MHz Met-Aids) -> eigene Zone "SONDE"
+# Ein Kanal je dokumentierter Frequenz je Startort; Daten: data/radiosonde.csv
+# Laender: DE, DK, PL, BE, NL, LU, SE, NZ. verified=false -> in Maske pruefen.
+# ----------------------------------------------------------------------------
+radiosonde:
+  enabled: true
+
+# ----------------------------------------------------------------------------
+# APRS -> APRS.CSV (analoge APRS-Aussendung 2m, EU-Frequenz 144.800 MHz)
+# ----------------------------------------------------------------------------
+aprs:
+  enabled: true
+  callsign: "DL9FHX"                 # "Your Call Sign"
+  ssid: 7                            # "Your SSID" (7 = portabel/handlich)
+  freq_mhz: 144.800                  # Transmission Frequency (EU!)
+  digi_path: "WIDE1-1"               # Digipeater Path
+  symbol_table: "/"                  # APRS Symbol Table
+  icon: ">"                          # Map Icon: ">" Auto, "<" mobil, "&" Gateway
+  tocall: "APAT51"                   # Geraete-ID fuer aprs.fi (AnyTone)
+  comment: "DL9FHX D890UV"           # "Enter Your Sending Text" / Beacon-Text
+  manual_tx_interval_s: 40           # Manual TX Interval[s]
+  auto_tx_interval_s: 0              # 0 = kein Auto-Beacon (empfohlen)
+  dmr_aprs_tg: 262994                # DMR-APRS-TG BrandMeister DL (falls genutzt)
+  fixed_location: false              # true = Beacon ohne GPS -> lat/lon unten
+  lat: 54.3233                       # Kiel
+  lon: 10.1228
+
+# ----------------------------------------------------------------------------
+# Signalisierung / Tonrufe (AP: analog.md)
+# ----------------------------------------------------------------------------
+signaling:
+  dtmf: []                           # -> DTMFEncode.CSV
+  tone2: []                          # -> 2ToneEncode.CSV
+  tone5: []                          # -> 5ToneEncode.CSV
+  mdc1200: []                        # -> MDC1200*.CSV
+
+# ----------------------------------------------------------------------------
+# NXDN -> NX*.CSV (AP: nxdn.md)
+# ----------------------------------------------------------------------------
+nxdn:
+  settings: {}                       # -> NXSetting.CSV
+  contacts: []                       # -> NXDigitalContactList.CSV
+  talk_groups: []                    # -> NXTalkGroup.CSV
+  rx_group_lists: []                 # -> NXReceiveGroupCallList.CSV
+  state_messages: []                 # -> NXStateMSG.CSV (fest 50 Zeilen)
+  encryption: []                     # -> NXEncryptionCode.CSV (fest 32 Zeilen)
+
+# ----------------------------------------------------------------------------
+# Roaming / GPS-Roaming -> RoamingChannel/RoamingZone/GPSRoaming.CSV
+# Auto-Modus: die naechsten <max_zones> DMR-Relais (mit Koordinaten aus DARC)
+# werden als Roaming-Zone angelegt; GPSRoaming schaltet per GPS-Position um.
+# ----------------------------------------------------------------------------
+roaming:
+  channels: []
+  zones: []
+  gps_zones: []                      # fest 32 Zeilen in GPSRoaming.CSV
+
+gps_roaming:
+  enabled: true                      # DMR-Relais automatisch per GPS waehlen
+  radius_m: 15000                    # Umkreis je Relais-Standort (Meter)
+  max_zones: 32                      # GPSRoaming.CSV ist auf 32 Zeilen festgelegt
+
+# ----------------------------------------------------------------------------
+# Verschlüsselung -> EncryptionCode/AES/ARC4 (fest 32 Einträge)
+# ACHTUNG: Keine echten Schlüssel in die Versionierung committen!
+# ----------------------------------------------------------------------------
+encryption:
+  normal: []                         # -> EncryptionCode.CSV (id = 257*n)
+  aes: []                            # -> AESEncryptionCode.CSV
+  arc4: []                           # -> ARC4EncryptionCode.CSV
+
+# ----------------------------------------------------------------------------
+# Geräteeinstellungen -> OptionalSetting.CSV (199 Felder), APRS.CSV, AlertTone,
+# HotKeys, SMS-Vorlagen. Felder, die wir nicht explizit abbilden, werden beim
+# Export mit den Werks-Defaults befüllt.
+# ----------------------------------------------------------------------------
+settings:
+  # Beispiele (Auswahl, komplette Liste siehe docs/schema/settings.md):
+  # language: 0
+  # gps: false
+  # bluetooth: false
+  aprs: {}                           # -> APRS.CSV
+  alert_tones: {}                    # -> AlertTone.CSV (5 Töne a 5 Freq/Zeit)
+  hotkeys: {}                        # -> HotKey_*.CSV
+  sms_templates: []                  # -> PrefabricatedSMS.CSV
+  passthrough: {}                    # rohe Feld->Wert-Map für OptionalSetting
+
+# ----------------------------------------------------------------------------
+# Ausgabe / Export
+# ----------------------------------------------------------------------------
+output:
+  dir: "export"                      # Zielordner für generierte CSVs
+  date_prefix: true                  # YYYY-MM-DD-Präfix wie bei Factory Config
+  charset: "utf-8"                   # CPS-CSV-Encoding

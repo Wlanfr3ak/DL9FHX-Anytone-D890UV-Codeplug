@@ -1,0 +1,10 @@
+service,name,rx_freq,tx_freq,tone_hz,verified,note
+satellite,ISS-APRS,145.825,145.825,,false,ISS APRS-Digipeater 1200bd (VHF-Uplink!)
+satellite,ISS-VOICE,145.800,145.200,,false,ISS Sprache (Uplink 145.200 Region 1 - pruefen)
+satellite,SO-50,436.795,145.850,67.0,false,FM-Sat; 74.4 Hz kurz zum Aktivieren noetig
+satellite,AO-91,435.250,145.960,67.0,false,FM-Sat (FOX-1B)
+satellite,AO-92,435.350,145.880,67.0,false,FM-Sat (FOX-1D)
+satellite,AO-27,436.795,145.850,162.2,false,FM-Sat (unregelmaessig aktiv)
+satellite,NOAA-15,137.620,,,false,Wettersat APT (nur RX)
+satellite,NOAA-18,137.9125,,,false,Wettersat APT (nur RX)
+satellite,NOAA-19,137.100,,,false,Wettersat APT (nur RX)

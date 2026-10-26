@@ -1,0 +1,57 @@
+service,name,site,country,freq_mhz,verified,note
+radiosonde,ALTENSTDT 402.5,Altenstadt,DE,402.500,true,DWD/Bw - RS41
+radiosonde,ALTENSTDT 404.3,Altenstadt,DE,404.300,true,DWD/Bw - RS41
+radiosonde,BERGEN 405.7,Bergen-Hohne,DE,405.700,true,DWD - RS41
+radiosonde,BERGEN 405.9,Bergen-Hohne,DE,405.900,true,DWD - RS41 Nachstart
+radiosonde,ESSEN 405.3,Essen,DE,405.300,true,DWD - RS41
+radiosonde,ESSEN 404.1,Essen,DE,404.100,true,DWD - RS41 Nachstart
+radiosonde,GREIFSWLD 402.3,Greifswald,DE,402.300,true,DWD - RS41
+radiosonde,GREIFSWLD 404.7,Greifswald,DE,404.700,true,DWD - RS41
+radiosonde,HOHENP. 402.9,Hohenpeissenberg,DE,402.900,true,DWD - RS92/RS41
+radiosonde,HOHENP. 405.5,Hohenpeissenberg,DE,405.500,true,DWD - RS92/RS41
+radiosonde,IDAR-OB. 402.7,Idar-Oberstein,DE,402.700,true,DWD - RS41
+radiosonde,IDAR-OB. 404.9,Idar-Oberstein,DE,404.900,true,DWD - RS41
+radiosonde,KUEMMERSB 402.7,Kuemmersbruck,DE,402.700,true,DWD - RS41
+radiosonde,KUEMMERSB 404.9,Kuemmersbruck,DE,404.900,true,DWD - RS41
+radiosonde,LINDENBRG 405.1,Lindenberg,DE,405.100,true,DWD - RS41
+radiosonde,LINDENBRG 404.5,Lindenberg,DE,404.500,true,DWD - RS41
+radiosonde,LINDENBRG 405.8,Lindenberg,DE,405.800,true,DWD - RS41
+radiosonde,MEININGEN 402.3,Meiningen,DE,402.300,true,DWD - RS41
+radiosonde,MEININGEN 404.7,Meiningen,DE,404.700,true,DWD - RS41
+radiosonde,MEPPEN 404.4,Meppen,DE,404.400,true,WTD71/Bw - RS41
+radiosonde,MEPPEN 405.1,Meppen,DE,405.100,true,WTD71/Bw - RS41
+radiosonde,MEPPEN 405.3,Meppen,DE,405.300,true,WTD71/Bw - RS41
+radiosonde,MUENCHEN 402.3,Muenchen-Oberschleissheim,DE,402.300,true,DWD - RS41
+radiosonde,MUENCHEN 404.7,Muenchen-Oberschleissheim,DE,404.700,true,DWD - RS41
+radiosonde,SCHLESWIG 402.5,Schleswig,DE,402.500,true,DWD - RS41
+radiosonde,SCHLESWIG 404.3,Schleswig,DE,404.300,true,DWD - RS41
+radiosonde,STUTTGART 404.5,Stuttgart-Schnarrenberg,DE,404.500,true,DWD - RS41
+radiosonde,STUTTGART 405.1,Stuttgart-Schnarrenberg,DE,405.100,true,DWD - RS41
+radiosonde,NORDERNEY 404.1,Norderney,DE,404.100,true,DWD - RS41
+radiosonde,NORDERNEY 405.3,Norderney,DE,405.300,true,DWD - RS41
+radiosonde,KARUP 405.3,Karup,DK,405.300,true,DMI - RS41 (werktags ~06:35Z)
+radiosonde,BEAUVECH. 402.9,Beauvechain,BE,402.870,true,Bw - DFM-09
+radiosonde,UKKEL 403.0,Ukkel/Uccle,BE,403.000,true,KMI/IRM - RS41 (+O3)
+radiosonde,UKKEL 403.5,Ukkel/Uccle,BE,403.500,true,KMI/IRM - RS41
+radiosonde,ELSENBORN 403.0,Elsenborn,BE,403.000,false,Bw - iMet, unregelmaessig
+radiosonde,DE BILT 403.0,De Bilt,NL,403.000,true,KNMI - RS41
+radiosonde,DE BILT 403.9,De Bilt,NL,403.900,true,KNMI - RS41 Hauptfreq.
+radiosonde,FINDEL 402.4,Findel,LU,402.400,false,MeteoLux - RS41, Freq. unbestaetigt
+radiosonde,LEBA 403.0,Leba,PL,403.000,true,IMGW - RS41
+radiosonde,LEBA 404.0,Leba,PL,404.000,true,IMGW - RS41
+radiosonde,WROCLAW 403.0,Wroclaw,PL,403.000,true,IMGW - RS41
+radiosonde,WROCLAW 403.5,Wroclaw,PL,403.500,true,IMGW - RS41
+radiosonde,LEGIONOWO 404.5,Legionowo,PL,404.500,true,IMGW - RS41
+radiosonde,GOETEBORG 403.6,Goeteborg/Landvetter,SE,403.600,true,SMHI - RS41
+radiosonde,GOETEBORG 404.2,Goeteborg/Landvetter,SE,404.200,true,SMHI - RS41
+radiosonde,LULEA 403.5,Lulea-Kallax,SE,403.500,true,SMHI - RS41
+radiosonde,LULEA 404.0,Lulea-Kallax,SE,404.000,true,SMHI - RS41
+radiosonde,SUNDSVALL 403.6,Sundsvall-Haernoesand,SE,403.600,true,SMHI - RS41
+radiosonde,SUNDSVALL 404.0,Sundsvall-Haernoesand,SE,404.000,true,SMHI - RS41
+radiosonde,VISBY 403.0,Visby,SE,403.000,true,SMHI - RS41
+radiosonde,VISBY 403.5,Visby,SE,403.500,true,SMHI - RS41
+radiosonde,WHENUAPAI 403.0,Whenuapai,NZ,403.000,true,MetService - RS41
+radiosonde,PARAPARAUM 400.5,Paraparaumu,NZ,400.500,true,MetService - RS41
+radiosonde,INVERCARG. 400.7,Invercargill,NZ,400.700,false,MetService - RS41, Freq. unbestaetigt
+radiosonde,RAOUL ISL. 401.9,Raoul Island,NZ,401.900,false,MetService - RS41, Freq. unbestaetigt
+radiosonde,CHATHAM 400.9,Chatham Island,NZ,400.900,false,MetService - RS41, Freq. unbestaetigt
