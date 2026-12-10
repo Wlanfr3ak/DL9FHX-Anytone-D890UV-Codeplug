@@ -1,0 +1,33 @@
+service,name,freq_mhz,region,bundesland,lat,lon,verified,note
+fm_broadcast,RNZConcert-WH,89.0,Palmerston North (Wharite),Neuseeland,-40.255,175.858,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,KiaOraFM-WH,89.8,Palmerston North (Wharite),Neuseeland,-40.255,175.858,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,ZM-WH,90.6,Palmerston North (Wharite),Neuseeland,-40.255,175.858,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,Rhema-WH,91.4,Palmerston North (Wharite South),Neuseeland,-40.260,175.855,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,MoreFM-WH,92.2,Palmerston North (Wharite South),Neuseeland,-40.260,175.855,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,Edge-WH,93.0,Palmerston North (Wharite South),Neuseeland,-40.260,175.855,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,Sound-WH,93.8,Palmerston North (Wharite),Neuseeland,-40.255,175.858,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,ChannelX-WH,94.6,Palmerston North (Wharite South),Neuseeland,-40.260,175.855,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,Rock-WH,95.4,Palmerston North (Wharite South),Neuseeland,-40.260,175.855,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,LifeFM-PAH,96.2,Pahiatua Track,Neuseeland,-40.455,175.830,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,MaiFM-WH,97.0,Palmerston North (Wharite South),Neuseeland,-40.260,175.855,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,Hits-WH,97.8,Palmerston North (Wharite),Neuseeland,-40.255,175.858,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,Breeze-WH,98.6,Palmerston North (Wharite South),Neuseeland,-40.260,175.855,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,RadioCtrl-MSY,99.4,Massey University PN,Neuseeland,-40.386,175.618,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,NZB-WH,100.2,Palmerston North (Wharite),Neuseeland,-40.255,175.858,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,RNZNational-WH,101.0,Palmerston North (Wharite),Neuseeland,-40.255,175.858,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,PMN531-WH,103.4,Palmerston North (Wharite South),Neuseeland,-40.260,175.855,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,Magic-WH,104.2,Palmerston North (Wharite South),Neuseeland,-40.260,175.855,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,Coast-WH,105.8,Palmerston North (Wharite),Neuseeland,-40.255,175.858,true,Quelle Wikipedia Wharite Peak
+fm_broadcast,Edge-WGU,88.8,Whanganui (Bastia Hill),Neuseeland,-39.945,175.033,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,Hits-WGU,89.6,Whanganui (Bastia Hill),Neuseeland,-39.945,175.033,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,Magic-WGU,90.4,Whanganui (Bastia Hill),Neuseeland,-39.945,175.033,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,BrianFM-WGU,91.2,Whanganui (Landguard),Neuseeland,-39.933,174.980,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,ReelWorld-WGU,92.0,Whanganui (Landguard),Neuseeland,-39.933,174.980,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,MoreFM-WGU,92.8,Whanganui (Bastia Hill),Neuseeland,-39.945,175.033,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,SkiFM-WGU,93.6,Whanganui (Maxwell Ave),Neuseeland,-39.930,175.050,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,Sound-WGU,94.4,Whanganui (Bastia Hill),Neuseeland,-39.945,175.033,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,Rock-WGU,95.2,Whanganui (Bastia Hill),Neuseeland,-39.945,175.033,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,MaiFM-WGU,96.0,Whanganui (Bastia Hill),Neuseeland,-39.945,175.033,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,ZM-WGU,96.8,Whanganui (Bastia Hill),Neuseeland,-39.945,175.033,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,Breeze-WGU,97.6,Whanganui (Bastia Hill),Neuseeland,-39.945,175.033,true,Quelle Wikipedia Manawatu-Wanganui
+fm_broadcast,Coast-WGU,98.4,Whanganui (Bastia Hill),Neuseeland,-39.945,175.033,true,Quelle Wikipedia Manawatu-Wanganui

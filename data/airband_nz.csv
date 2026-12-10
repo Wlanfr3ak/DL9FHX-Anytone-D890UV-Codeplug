@@ -1,0 +1,26 @@
+service,icao,name,freq_mhz,art,bundesland,lat,lon,verified,note
+airband,NZWU,WU MBZ RIVER,120.2000,MBZ River Traffic,Manawatu-Wanganui,-39.9622,175.0253,true,CAA GAP Manawatu
+airband,NZWU,WU GROUND,120.4000,Ground (Ohakea Control Remote),Manawatu-Wanganui,-39.9622,175.0253,true,RadioWiki/CAA
+airband,NZWU,WU AEROWORK,133.0500,Aero Work,Manawatu-Wanganui,-39.9622,175.0253,true,RadioWiki
+airband,NZOH,OH GND,122.1000,Ground,Manawatu-Wanganui,-40.2060,175.3878,true,CAA/VATNZ
+airband,NZOH,OH TERMINAL,123.2000,Terminal,Manawatu-Wanganui,-40.2060,175.3878,true,RadioWiki
+airband,NZOH,OH INFO,124.5000,Information (B/CST),Manawatu-Wanganui,-40.2060,175.3878,true,RadioWiki
+airband,NZOH,OH APP,125.1000,Approach,Manawatu-Wanganui,-40.2060,175.3878,true,CAA/VATNZ
+airband,NZOH,OH CTR,126.2000,Control,Manawatu-Wanganui,-40.2060,175.3878,true,CAA/VATNZ
+airband,NZOH,OH CTR2,128.5000,Control,Manawatu-Wanganui,-40.2060,175.3878,true,RadioWiki
+airband,NZOH,OH TWR,134.5000,Tower,Manawatu-Wanganui,-40.2060,175.3878,true,CAA/VATNZ
+airband,NZOH,OH ATIS,135.0000,ATIS,Manawatu-Wanganui,-40.2060,175.3878,true,CAA/VATNZ
+airband,NZOH,OH BASEOPS,135.1000,Base Ops RNZAF,Manawatu-Wanganui,-40.2060,175.3878,true,RadioWiki
+airband,NZPM,PM TWR,120.6000,Tower,Manawatu-Wanganui,-40.3206,175.6169,true,CAA/VATNZ
+airband,NZPM,PM GND,121.7000,Ground,Manawatu-Wanganui,-40.3206,175.6169,true,CAA/VATNZ
+airband,NZPM,PM ATIS,129.7000,ATIS,Manawatu-Wanganui,-40.3206,175.6169,true,CAA/VATNZ
+airband,NZPM,MASSEY AVN,133.3000,Massey Aviation,Manawatu-Wanganui,-40.3860,175.6180,true,RadioWiki
+airband,NZFI,RANGITIKEI,124.1000,CFZ Rangitikei Traffic,Manawatu-Wanganui,-40.3562,175.6080,true,CAA GAP Manawatu
+airband,NZPM,MANAWATU CFZ,122.6000,CFZ Manawatu Traffic,Manawatu-Wanganui,-40.3206,175.6169,true,CAA GAP Manawatu
+airband,,AIR-AIR,123.4500,Air-Air Chat,Neuseeland,-40.3,175.6,true,RadioWiki - allgemein
+airband,,UNATTENDED,119.1000,Unattended Aerodromes,Neuseeland,-40.3,175.6,true,RadioWiki
+airband,NZWN,WN TWR,118.8000,Tower,Wellington,-41.3272,174.8053,false,bitte gegen NZ-AIP pruefen
+airband,NZWN,WN ATIS,126.9000,ATIS,Wellington,-41.3272,174.8053,false,bitte gegen NZ-AIP pruefen
+airband,NZAA,AA TWR,118.7000,Tower,Auckland,-37.0080,174.7920,false,bitte gegen NZ-AIP pruefen
+airband,NZHN,HN TWR,122.9000,Tower,Waikato,-37.8667,175.3333,false,bitte gegen NZ-AIP pruefen
+airband,NZNP,NP TWR,124.4000,Tower,Taranaki,-39.0086,174.1792,false,Freq. unbestaetigt - AIP pruefen

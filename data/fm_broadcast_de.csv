@@ -17,7 +17,7 @@ fm_broadcast,NDR1WN-FLB,89.6,Flensburg-Engelsby,Schleswig-Holstein,54.770,9.420,
 fm_broadcast,Klassik-Helgol,89.8,Helgoland,Schleswig-Holstein,54.180,7.890,true,Quelle bandscan.de/MA-HSH
 fm_broadcast,NDRKult-Bungs,89.9,Bungsberg/NDR-Mast,Schleswig-Holstein,54.210,10.730,true,Quelle bandscan.de/MA-HSH
 fm_broadcast,DLF-Sylt Wl,90.3,Westerland (Sylt),Schleswig-Holstein,54.910,8.300,true,Quelle bandscan.de/MA-HSH
-fm_broadcast,NDR90,3-Moorfl,90.3,Hamburg-Moorfleet,Hamburg,53.510,10.070,true,Quelle bandscan.de/MA-HSH
+fm_broadcast,NDR90.3-Moorfl,90.3,Hamburg-Moorfleet,Hamburg,53.510,10.070,true,Quelle bandscan.de/MA-HSH
 fm_broadcast,NDR1WN-Welmb,90.5,Heide/Welmbuettel,Schleswig-Holstein,54.210,9.250,true,Quelle bandscan.de/MA-HSH
 fm_broadcast,NDR2-HL Wall,90.7,Luebeck/Wallanlagen,Schleswig-Holstein,53.870,10.680,true,Quelle bandscan.de/MA-HSH
 fm_broadcast,NDRInfo-Hasen,90.8,Neumuenster-Hasenkrug,Schleswig-Holstein,54.050,9.860,true,Quelle bandscan.de/MA-HSH

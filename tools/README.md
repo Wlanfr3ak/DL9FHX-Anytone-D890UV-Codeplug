@@ -20,12 +20,19 @@ python tools/cpsgen.py fetch --region "Nürnberg" --bundesland "Bayern" --radius
 # Alternativ: Regionen aus config/codeplug.yaml (regions[]), mehrere auf einmal
 python tools/cpsgen.py fetch
 
-# 2. export/review.html im Browser öffnen -> Häkchen setzen/abwählen,
-#    Kanalnamen anpassen -> "Auswahl speichern" -> selection.json
-#    nach export/ legen.
+# Parallele Presets: eigene Config per --config, Ausgabe getrennt
+# unter export/<config-name>/ (z. B. config/codeplug-nz.yaml ->
+# export/codeplug-nz/). Die Standard-Config bleibt export/.
+python tools/cpsgen.py fetch --config config/codeplug-nz.yaml
 
-# 3. CSVs erzeugen -> export/YYYY-MM-DD-codeplug/
+# 2. export/review.html bzw. export/<config-name>/review.html im Browser
+#    öffnen -> Häkchen setzen/abwählen, Kanalnamen anpassen ->
+#    "Auswahl speichern" -> selection.json ins selbe Verzeichnis legen.
+
+# 3. CSVs erzeugen -> export/YYYY-MM-DD-codeplug/ (bzw. export/<config-name>/...)
 python tools/cpsgen.py build --selection export/selection.json
+python tools/cpsgen.py build --config config/codeplug-nz.yaml \
+    --selection export/codeplug-nz/selection.json
 ```
 
 Der `export/YYYY-MM-DD-codeplug/`-Ordner enthält dann alle 38 CPS-Dateien +
@@ -56,10 +63,21 @@ config/codeplug.yaml ────────────┘              select
 
 ## Regeln, die der Generator durchsetzt
 
-- **RX-only-Dienste** (marine, freenet, pmr446, lpd433, fm_broadcast, airband):
-  `PTT Prohibit = On` – Senden gesperrt.
+- **RX-only-Dienste** (marine, freenet, pmr446, lpd433, prs, fm_broadcast,
+  airband): `PTT Prohibit = On` – Senden gesperrt. Ausnahme: je Dienst
+  `license_free.<dienst>.tx_allowed: true` (oder Zeilen-Flag
+  `tx_allowed_for_this_radio` in `license_free.csv`) laesst die Kanaele
+  sendbar (z. B. PRS in NZ – Verantwortung beim Betreiber).
+- **DMR-Hotspot** (`hotspot` in der Config): eigene Zone (z. B. `PISTAR`),
+  ein Kanal je eingetragener TG auf der Hotspot-Frequenz, Sendeleistung
+  `power` (für Pi-Star: `low`), kein Scanlist-Eintrag; `rx_group_all`
+  bündelt alle Hotspot-TGs in einer RX-Gruppe.
+- **Statische Daten:** `airband_*.csv`/`fm_broadcast_*.csv` werden als
+  Glob geladen (z. B. `*_de.csv` + `*_nz.csv` parallel) und per
+  Distanz/Bundesland zur Region gefiltert.
 - **Reihenfolge:** Lizenzfreie Kanäle stehen immer am **Anfang** der
-  Kanalliste – **LPD433 ab Kanal 1**, dann Freenet, PMR446, Seefunk, Relais.
+  Kanalliste – PRS (NZ) bzw. LPD433 (EU) ab Kanal 1, dann Freenet,
+  PMR446, Seefunk, Relais.
 - **DMR-Relais** werden je 2× erzeugt: `…1` = TS1/TG262 (DL), `…2` = TS2/TG9
   (Lokal). Konstanten `DMR_TS1_TG`/`DMR_TS2_TG` im Skript.
 - **Bandfilter:** nur 2 m (144–146 MHz) und 70 cm (430–440 MHz) – das D890UV

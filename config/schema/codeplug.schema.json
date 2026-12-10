@@ -456,28 +456,44 @@
         "freenet": {
           "type": "object",
           "properties": {
-            "enabled": {
-              "type": "boolean"
-            }
+            "enabled": {"type": "boolean"},
+            "tx_allowed": {"type": "boolean"},
+            "power": {"type": "string", "enum": ["low", "mid", "high", "turbo"]}
           }
         },
         "pmr446": {
           "type": "object",
           "properties": {
-            "enabled": {
-              "type": "boolean"
-            }
+            "enabled": {"type": "boolean"},
+            "tx_allowed": {"type": "boolean"},
+            "power": {"type": "string", "enum": ["low", "mid", "high", "turbo"]}
           }
         },
         "lpd433": {
           "type": "object",
           "properties": {
-            "enabled": {
-              "type": "boolean"
-            }
+            "enabled": {"type": "boolean"},
+            "tx_allowed": {"type": "boolean"},
+            "power": {"type": "string", "enum": ["low", "mid", "high", "turbo"]}
+          }
+        },
+        "prs": {
+          "type": "object",
+          "description": "NZ PRS/UHF-CB, 80 Kanaele 476.425-477.4125 MHz (GURL-Plan)",
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "tx_allowed": {"type": "boolean"},
+            "power": {"type": "string", "enum": ["low", "mid", "high", "turbo"]}
           }
         }
       }
+    },
+    "hotspot": {
+      "description": "Pi-Star/MMDVM-DMR-Hotspot(s): Einzel-Objekt ODER Liste – je Eintrag eine eigene Zone mit minimaler Sendeleistung",
+      "oneOf": [
+        {"$ref": "#/$defs/hotspot_zone"},
+        {"type": "array", "items": {"$ref": "#/$defs/hotspot_zone"}}
+      ]
     },
     "satellites": {
       "type": "object",
@@ -688,6 +704,27 @@
     }
   },
   "$defs": {
+    "hotspot_zone": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "name": {"type": "string", "maxLength": 13},
+        "rx_freq": {"type": "number", "exclusiveMinimum": 0},
+        "tx_freq": {"type": "number", "exclusiveMinimum": 0},
+        "color_code": {"type": "integer", "minimum": 0, "maximum": 15},
+        "slots": {
+          "type": "array",
+          "items": {"type": "integer", "enum": [1, 2]}
+        },
+        "power": {"type": "string", "enum": ["low", "mid", "high", "turbo"]},
+        "rx_group_all": {"type": "boolean"},
+        "talkgroups": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Kontaktnamen aus contacts[] - je TG ein Kanal <name>-<TGID>"
+        }
+      }
+    },
     "channel_analog": {
       "type": "object",
       "properties": {

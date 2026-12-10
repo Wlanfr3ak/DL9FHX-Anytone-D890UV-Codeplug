@@ -90,3 +90,83 @@ lpd433,66,LPD-66,434.70000,false,
 lpd433,67,LPD-67,434.72500,false,
 lpd433,68,LPD-68,434.75000,false,
 lpd433,69,LPD-69,434.77500,false,
+prs,1,PRS-01,476.4250,false,PRS Repeater-Ausgang
+prs,2,PRS-02,476.4500,false,PRS Repeater-Ausgang
+prs,3,PRS-03,476.4750,false,PRS Repeater-Ausgang
+prs,4,PRS-04,476.5000,false,PRS Repeater-Ausgang
+prs,5,PRS-05,476.5250,false,PRS Repeater-Ausgang
+prs,6,PRS-06,476.5500,false,PRS Repeater-Ausgang
+prs,7,PRS-07,476.5750,false,PRS Repeater-Ausgang
+prs,8,PRS-08,476.6000,false,PRS Repeater-Ausgang
+prs,9,PRS-09,476.6250,false,Simplex
+prs,10,PRS-10,476.6500,false,Simplex
+prs,11,PRS-11,476.6750,false,Simplex
+prs,12,PRS-12,476.7000,false,Simplex
+prs,13,PRS-13,476.7250,false,Simplex
+prs,14,PRS-14,476.7500,false,Simplex
+prs,15,PRS-15,476.7750,false,Simplex
+prs,16,PRS-16,476.8000,false,Simplex
+prs,17,PRS-17,476.8250,false,Simplex
+prs,18,PRS-18,476.8500,false,Simplex
+prs,19,PRS-19,476.8750,false,Simplex
+prs,20,PRS-20,476.9000,false,Simplex
+prs,21,PRS-21,476.9250,false,Simplex
+prs,22,PRS-22,476.9500,false,nur Daten (Telemetrie) - kein Sprechfunk
+prs,23,PRS-23,476.9750,false,nur Daten (Telemetrie) - kein Sprechfunk
+prs,24,PRS-24,477.0000,false,Simplex
+prs,25,PRS-25,477.0250,false,Simplex
+prs,26,PRS-26,477.0500,false,Simplex
+prs,27,PRS-27,477.0750,false,Simplex
+prs,28,PRS-28,477.1000,false,Simplex
+prs,29,PRS-29,477.1250,false,Simplex
+prs,30,PRS-30,477.1500,false,Simplex
+prs,31,PRS-31,477.1750,false,PRS Repeater-Eingang
+prs,32,PRS-32,477.2000,false,PRS Repeater-Eingang
+prs,33,PRS-33,477.2250,false,PRS Repeater-Eingang
+prs,34,PRS-34,477.2500,false,PRS Repeater-Eingang
+prs,35,PRS-35,477.2750,false,PRS Repeater-Eingang
+prs,36,PRS-36,477.3000,false,PRS Repeater-Eingang
+prs,37,PRS-37,477.3250,false,PRS Repeater-Eingang
+prs,38,PRS-38,477.3500,false,PRS Repeater-Eingang
+prs,39,PRS-39,477.3750,false,Simplex
+prs,40,PRS-40,477.4000,false,Simplex
+prs,41,PRS-41,476.4375,false,PRS Repeater-Ausgang
+prs,42,PRS-42,476.4625,false,PRS Repeater-Ausgang
+prs,43,PRS-43,476.4875,false,PRS Repeater-Ausgang
+prs,44,PRS-44,476.5125,false,PRS Repeater-Ausgang
+prs,45,PRS-45,476.5375,false,PRS Repeater-Ausgang
+prs,46,PRS-46,476.5625,false,PRS Repeater-Ausgang
+prs,47,PRS-47,476.5875,false,PRS Repeater-Ausgang
+prs,48,PRS-48,476.6125,false,PRS Repeater-Ausgang
+prs,49,PRS-49,476.6375,false,Simplex
+prs,50,PRS-50,476.6625,false,Simplex
+prs,51,PRS-51,476.6875,false,Simplex
+prs,52,PRS-52,476.7125,false,Simplex
+prs,53,PRS-53,476.7375,false,Simplex
+prs,54,PRS-54,476.7625,false,Simplex
+prs,55,PRS-55,476.7875,false,Simplex
+prs,56,PRS-56,476.8125,false,Simplex
+prs,57,PRS-57,476.8375,false,Simplex
+prs,58,PRS-58,476.8625,false,Simplex
+prs,59,PRS-59,476.8875,false,Simplex
+prs,60,PRS-60,476.9125,false,Simplex
+prs,61,PRS-61,476.9375,false,Guard-Kanal (um Daten-Kanaele freihalten)
+prs,62,PRS-62,476.9625,false,Guard-Kanal (um Daten-Kanaele freihalten)
+prs,63,PRS-63,476.9875,false,Guard-Kanal (um Daten-Kanaele freihalten)
+prs,64,PRS-64,477.0125,false,Simplex
+prs,65,PRS-65,477.0375,false,Simplex
+prs,66,PRS-66,477.0625,false,Simplex
+prs,67,PRS-67,477.0875,false,Simplex
+prs,68,PRS-68,477.1125,false,Simplex
+prs,69,PRS-69,477.1375,false,Simplex
+prs,70,PRS-70,477.1625,false,Simplex
+prs,71,PRS-71,477.1875,false,PRS Repeater-Eingang
+prs,72,PRS-72,477.2125,false,PRS Repeater-Eingang
+prs,73,PRS-73,477.2375,false,PRS Repeater-Eingang
+prs,74,PRS-74,477.2625,false,PRS Repeater-Eingang
+prs,75,PRS-75,477.2875,false,PRS Repeater-Eingang
+prs,76,PRS-76,477.3125,false,PRS Repeater-Eingang
+prs,77,PRS-77,477.3375,false,PRS Repeater-Eingang
+prs,78,PRS-78,477.3625,false,PRS Repeater-Eingang
+prs,79,PRS-79,477.3875,false,Simplex
+prs,80,PRS-80,477.4125,false,Simplex

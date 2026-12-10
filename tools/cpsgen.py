@@ -19,7 +19,22 @@ import requests
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-FACTORY_DIR = ROOT / "Factory Config" / "2026-09-25-export-all-factory-settings"
+
+
+def _factory_dir():
+    """Neuestes CPS-Werksexport-Verzeichnis unter 'Factory Config/'
+    (Ordner sind datumspräfixiert YYYY-MM-DD -> lexikographisch sortierbar).
+    Fallback: der ursprünglich dokumentierte Pfad."""
+    base = ROOT / "Factory Config"
+    if base.exists():
+        cands = sorted(p for p in base.iterdir()
+                       if p.is_dir() and "factory-settings" in p.name)
+        if cands:
+            return cands[-1]
+    return base / "2026-09-25-export-all-factory-settings"
+
+
+FACTORY_DIR = _factory_dir()
 DATA_DIR = ROOT / "data"
 EXPORT_DIR = ROOT / "export"
 CONFIG_PATH = ROOT / "config" / "codeplug.yaml"
@@ -41,6 +56,9 @@ BUNDESLAND_CENTER = {
 # DMR-Default-TGs, die pro DMR-Relais als Kanal erzeugt werden
 DMR_TS1_TG = 262   # TG262 = Deutschlandweit
 DMR_TS2_TG = 9     # TG9 = Lokal
+
+# Config-Wert (power) -> CPS-Spalte "Transmit Power"
+POWER = {"low": "Low", "mid": "Mid", "high": "High", "turbo": "Turbo"}
 
 BANDS = [(144.0, 148.0, "2m"), (430.0, 440.0, "70cm")]
 
@@ -192,6 +210,16 @@ def load_static_csv(fname):
         return list(csv.DictReader(fh))
 
 
+def load_static_glob(pattern):
+    """Alle data/<pattern>-Dateien zusammengefuehrt (z. B. airband_*.csv ->
+    airband_de.csv + airband_nz.csv). Distanz-/Bundesland-Filterung
+    passiert danach je Zeile."""
+    rows = []
+    for p in sorted(DATA_DIR.glob(pattern)):
+        rows.extend(load_static_csv(p.name))
+    return rows
+
+
 def build_candidates(regions, cfg):
     cands, seen = [], set()
 
@@ -234,13 +262,13 @@ def build_candidates(regions, cfg):
                 e["name"] = norm_name(e["callsign"] + " " + e["city"].split(",")[0])
                 add(e)
 
-        for svc, fname, conv in [
-            ("fm_broadcast", "fm_broadcast_de.csv", lambda r_: {
+        for svc, pattern, conv in [
+            ("fm_broadcast", "fm_broadcast_*.csv", lambda r_: {
                 "service": "fm_broadcast", "name": norm_name(r_["name"]),
                 "callsign": "", "rx_freq": float(r_["freq_mhz"]), "tx_freq": None,
                 "city": r_.get("region", ""), "verified": r_.get("verified") == "true",
                 "note": r_.get("note", ""), "bundesland": r_.get("bundesland", "")}),
-            ("airband", "airband_de.csv", lambda r_: {
+            ("airband", "airband_*.csv", lambda r_: {
                 "service": "airband", "name": norm_name(r_["name"]),
                 "callsign": r_.get("icao", ""), "rx_freq": float(r_["freq_mhz"]),
                 "tx_freq": None, "city": r_.get("bundesland", ""),
@@ -252,7 +280,7 @@ def build_candidates(regions, cfg):
                 # Reichweiten-Faktor: Airband (Flugzeug hoch) >> UKW-Rundfunk
                 maxdist = {"airband": radius * 1.5,
                            "fm_broadcast": min(radius, 120)}.get(svc, radius)
-                for row in load_static_csv(fname):
+                for row in load_static_glob(pattern):
                     dist = None
                     try:
                         rlat, rlon = float(row.get("lat") or 0), float(row.get("lon") or 0)
@@ -284,6 +312,13 @@ def build_candidates(regions, cfg):
         # "license_free" in services ohne explizite Config -> alle Dienste
         if "license_free" in services and not want:
             want = {"freenet", "pmr446", "lpd433"}
+        # TX je Dienst explizit erlaubt (z. B. PRS in NZ; Verantwortung
+        # beim Betreiber) -> Kanaele bekommen kein PTT Prohibit;
+        # optional Sendeleistung je Dienst (z. B. PRS-Limit ~5W)
+        tx_ok = {s for s, v in lf.items()
+                 if isinstance(v, dict) and v.get("tx_allowed")}
+        lf_pwr = {s: POWER.get(str(v.get("power", "")).lower())
+                  for s, v in lf.items() if isinstance(v, dict)}
         if "license_free" in services or want:
             for row in load_static_csv("license_free.csv"):
                 if row["service"] not in want:
@@ -291,7 +326,11 @@ def build_candidates(regions, cfg):
                 e = {"service": row["service"], "name": norm_name(row["name"]),
                      "callsign": "", "rx_freq": float(row["freq_mhz"]),
                      "tx_freq": float(row["freq_mhz"]), "city": "",
-                     "verified": True, "note": row.get("note", ""), "region": rname}
+                     "verified": True,
+                     "tx_allowed": row["service"] in tx_ok or
+                         row.get("tx_allowed_for_this_radio") == "true",
+                     "power": lf_pwr.get(row["service"]),
+                     "note": row.get("note", ""), "region": rname}
                 add(e)
 
         # Satelliten: global, unabhaengig von services[] der Region
@@ -397,14 +436,15 @@ def cand_row(e):
 
 def write_mask(cands, out_html):
     groups = {}
-    order = ["lpd433", "freenet", "pmr446", "marine", "satellite",
+    order = ["prs", "lpd433", "freenet", "pmr446", "marine", "satellite",
              "radiosonde", "analog", "dmr", "fm_broadcast", "airband"]
     titles = {"analog": "Analoge Relais", "dmr": "DMR-Relais",
               "fm_broadcast": "UKW-Rundfunk (nur RX)", "airband": "Flugfunk AM (nur RX)",
               "marine": "Seefunk (nur RX)", "freenet": "Freenet (nur RX)",
               "satellite": "Satelliten (Duplex/RX)",
               "radiosonde": "Wettersonden 403 MHz (nur RX, Peilen)",
-              "pmr446": "PMR446 (nur RX)", "lpd433": "LPD433 69 Kanaele (nur RX)"}
+              "pmr446": "PMR446 (nur RX)", "lpd433": "LPD433 69 Kanaele (nur RX)",
+              "prs": "NZ PRS/UHF-CB 80 Kanaele 476 MHz (nur RX)"}
     for e in cands:
         groups.setdefault(e["service"], []).append(e)
     secs = []
@@ -489,7 +529,8 @@ def gen_csvs(selected, cfg, outdir):
                 r[ch_idx[col]] = str(val)
         setcol("No.", no); setcol("Channel Name", name)
         setcol("Receive Frequency", fmt5(rx)); setcol("Transmit Frequency", fmt5(tx))
-        setcol("Channel Type", ctype); setcol("Transmit Power", "Turbo")
+        setcol("Channel Type", ctype)
+        setcol("Transmit Power", kw.get("power", "Turbo"))
         setcol("Band Width", kw.get("bw", "12.5K"))
         setcol("CTCSS/DCS Decode", kw.get("ct_dec", "Off"))
         setcol("CTCSS/DCS Encode", kw.get("ct_enc", "Off"))
@@ -516,11 +557,11 @@ def gen_csvs(selected, cfg, outdir):
     no = 1
     # Lizenzfreie Dienste stehen immer am Anfang der Kanalliste –
     # LPD433 wortwoertlich ab Kanal 1 ("LPD ist immer mit dabei am Anfang")
-    SERVICE_ORDER = ["lpd433", "freenet", "pmr446", "marine", "satellite",
+    SERVICE_ORDER = ["prs", "lpd433", "freenet", "pmr446", "marine", "satellite",
                      "radiosonde", "analog", "dmr"]
     SERVICE_ZONE = {"analog": "ANALOG", "dmr": "DMR", "marine": "SEEFUNK",
                     "freenet": "FREENET", "pmr446": "PMR446", "lpd433": "LPD433",
-                    "satellite": "SATELLIT", "radiosonde": "SONDE"}
+                    "prs": "PRS", "satellite": "SATELLIT", "radiosonde": "SONDE"}
     SCAN_MAX = 50   # Kanaele je Scanliste (CPS-Import crasht sonst: err 9)
 
     # 1) Gruppen sammeln: zname -> {svc, members:[{name,rx,tx,ctype,kw}]}
@@ -605,11 +646,52 @@ def gen_csvs(selected, cfg, outdir):
                 # in FM als charakteristisches "Brubbeln" zu hoeren.
                 add_ch(svc, SERVICE_ZONE[svc], e["name"], e["rx_freq"],
                        e["rx_freq"], "A-Analog", rx_only=True, bw="12.5K")
-            elif svc in ("marine", "freenet", "pmr446", "lpd433"):
+            elif svc in ("marine", "freenet", "pmr446", "lpd433", "prs"):
                 add_ch(svc, SERVICE_ZONE[svc], e["name"], e["rx_freq"],
                        e.get("tx_freq") or e["rx_freq"], "A-Analog",
-                       rx_only=True, bw="12.5K")
+                       rx_only=not e.get("tx_allowed"), bw="12.5K",
+                       power=e.get("power") or "Turbo")
             # fm_broadcast/airband -> eigene Dateien
+
+    # DMR-Hotspot(s) (Pi-Star/MMDVM): je Eintrag eine eigene Zone, minimale
+    # Leistung, jede gewaehlte TG als eigener Kanal auf der Hotspot-
+    # Frequenz. Keine Scanliste (ein Hotspot reicht). rx_group_all buendelt
+    # alle TGs einer Zone in einer RX-Gruppe, damit man auf jedem Kanal
+    # alles hoert. `hotspot` darf Einzel-Objekt ODER Liste sein (z. B.
+    # zweite Zone mit Heimat-TGs auf derselben Hotspot-Frequenz).
+    hs_cfgs = cfg.get("hotspot") or []
+    if isinstance(hs_cfgs, dict):
+        hs_cfgs = [hs_cfgs]
+    for hs in hs_cfgs:
+        if not hs.get("enabled"):
+            continue
+        hs_name = norm_name(hs.get("name") or "HOTSPOT")[:13]
+        hs_rx = float(hs["rx_freq"])
+        hs_tx = float(hs.get("tx_freq") or hs["rx_freq"])
+        hs_pwr = POWER.get(str(hs.get("power", "low")).lower(), "Low")
+        hs_rxg = norm_name(f"RX {hs_name}")[:16]
+        rx_group_all = hs.get("rx_group_all", True)
+        for slot in hs.get("slots") or [2]:
+            for tgname in hs.get("talkgroups") or []:
+                c = contacts.get(tgname)
+                if not c:
+                    print(f"  Hinweis: Hotspot-TG '{tgname}' nicht in "
+                          f"contacts[] - uebersprungen")
+                    continue
+                if rx_group_all:
+                    rx_groups.setdefault(hs_rxg, set()).add(tgname)
+                cname = norm_name(f"{hs_name}-{c['id']}")[:16]
+                add_ch("dmr", hs_name, cname, hs_rx, hs_tx, "D-Digital",
+                       scan_in=False,
+                       contact=c["name"],
+                       call_type={"group_call": "Group Call",
+                                  "private_call": "Private Call",
+                                  "all_call": "All Call"}[
+                                      c.get("call_type", "group_call")],
+                       tgid=c["id"], cc=int(hs.get("color_code", 1)),
+                       slot=int(slot),
+                       rx_group=hs_rxg if rx_group_all else None,
+                       power=hs_pwr)
 
     # 2) Scanlisten je DIENST (nicht je Zone!): DMR-Relais teilen sich
     #    eine Liste – die CPS crasht sonst beim Import (err 9), weil ihr
@@ -875,11 +957,13 @@ def gen_csvs(selected, cfg, outdir):
     for old in imp_dir.glob("*.CSV"):
         old.unlink()
     imp_files = []
+    # CPS-"Neu" enthaelt keine Daten -> ALLE generierten Dateien gehoeren
+    # ins Import-Set, auch wenn sie mit dem Werksexport identisch sind
+    # (sonst fehlt z. B. die RadioID im Ziel-Codeplug und die CPS
+    # verweigert das Laden/Schreiben).
     for name in imp_order:
         src = outdir / name
-        fac = FACTORY_DIR / name
-        if src.exists() and (not fac.exists()
-                             or src.read_bytes() != fac.read_bytes()):
+        if src.exists():
             shutil.copy2(src, imp_dir / name)
             imp_files.append(name)
     anleitung = ["IMPORT-ANLEITUNG – AnyTone CPS 1.04 (D890UV)", "",
@@ -902,31 +986,55 @@ def gen_csvs(selected, cfg, outdir):
 
 # ---------------------------------------------------------------- main
 
+def config_path_for(args):
+    """Config-Pfad aus --config (Default: config/codeplug.yaml)."""
+    p = getattr(args, "config", None)
+    return Path(p) if p else CONFIG_PATH
+
+
+def export_dir_for(args):
+    """Export-Verzeichnis je Config: Standard-Config -> export/, parallele
+    Presets (z. B. codeplug-nz.yaml) -> export/<config-name>/, damit sich
+    die Generierungen nicht ueberschreiben."""
+    cp = config_path_for(args)
+    try:
+        if cp.resolve() == CONFIG_PATH.resolve():
+            return EXPORT_DIR
+    except OSError:
+        pass
+    return EXPORT_DIR / cp.stem
+
+
+def load_config(args):
+    cpath = config_path_for(args)
+    if cpath.exists():
+        return yaml.safe_load(cpath.read_text(encoding="utf-8")) or {}
+    return {}
+
+
 def cmd_fetch(args):
-    cfg = {}
-    if CONFIG_PATH.exists():
-        cfg = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8")) or {}
+    cfg = load_config(args)
     regions = cfg.get("regions") or []
     if args.region:
         regions = [{"name": args.region, "bundesland": args.bundesland or "",
                     "radius_km": args.radius_km,
                     "locator": args.locator or ""}]
     if not regions:
-        raise SystemExit("Keine Region angegeben (--region oder config/codeplug.yaml).")
-    EXPORT_DIR.mkdir(exist_ok=True)
+        raise SystemExit("Keine Region angegeben (--region oder Config).")
+    out_dir = export_dir_for(args)
+    out_dir.mkdir(parents=True, exist_ok=True)
     cands = build_candidates(regions, cfg)
-    (EXPORT_DIR / "candidates.json").write_text(
+    (out_dir / "candidates.json").write_text(
         json.dumps(cands, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{len(cands)} Kandidaten -> export/candidates.json")
-    write_mask(cands, EXPORT_DIR / "review.html")
+    print(f"{len(cands)} Kandidaten -> {out_dir / 'candidates.json'}")
+    write_mask(cands, out_dir / "review.html")
 
 
 def cmd_build(args):
-    cfg = {}
-    if CONFIG_PATH.exists():
-        cfg = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8")) or {}
+    cfg = load_config(args)
+    out_dir = export_dir_for(args)
     sel = json.loads(Path(args.selection).read_text(encoding="utf-8"))
-    cands = json.loads((EXPORT_DIR / "candidates.json").read_text(encoding="utf-8"))
+    cands = json.loads((out_dir / "candidates.json").read_text(encoding="utf-8"))
     names = sel.get("names", {})
     selected = []
     for e in cands:
@@ -950,13 +1058,13 @@ def cmd_build(args):
                 selected = [e for e in selected if id(e) not in drop]
                 print(f"  Limit {svc} [{reg_name}]: {len(es)} -> {mx} (naechste zuerst)")
     from datetime import date
-    outdir = EXPORT_DIR / f"{date.today():%Y-%m-%d}-codeplug"
+    outdir = out_dir / f"{date.today():%Y-%m-%d}-codeplug"
     written, copied, imp_files = gen_csvs(selected, cfg, outdir)
     print(f"Export -> {outdir}")
     for k, v in written.items():
         print(f"  generiert: {k} ({v} Zeilen)")
     print(f"  kopiert (Werks-Defaults): {len(copied)} Dateien")
-    print(f"  Import-Set -> {EXPORT_DIR / 'import-set'} "
+    print(f"  Import-Set -> {out_dir / 'import-set'} "
           f"({len(imp_files)} Dateien, siehe 00-ANLEITUNG.txt)")
 
 
@@ -968,9 +1076,13 @@ def main():
     f.add_argument("--region"); f.add_argument("--bundesland", default="")
     f.add_argument("--locator", default="")
     f.add_argument("--radius-km", type=int, default=60)
+    f.add_argument("--config", help="Pfad zur Config "
+                                   "(Default: config/codeplug.yaml)")
     f.set_defaults(fn=cmd_fetch)
     b = sub.add_parser("build", help="CSV-Export aus Auswahl erzeugen")
     b.add_argument("--selection", required=True)
+    b.add_argument("--config", help="Pfad zur Config "
+                                   "(Default: config/codeplug.yaml)")
     b.set_defaults(fn=cmd_build)
     l = sub.add_parser("listregions", help="Bundesland-Zentroiden")
     l.set_defaults(fn=lambda a: [print(k) for k in sorted(BUNDESLAND_CENTER)])

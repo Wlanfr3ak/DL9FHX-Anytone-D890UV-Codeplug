@@ -31,7 +31,8 @@ Designprinzipien:
 | `fm_broadcast` | `FM.CSV` | `freq` (87.5–108.0), `name`, `scan` (`add`/`del`), `region` |
 | `airband` | `AMAir.CSV`, `AMZone.CSV` | `channels[]` (`freq` 108–136.975, `name`), `zones[]` (`members`, `a_channel`) |
 | `marine` | `Channel.CSV` (analog, rx_only) | `channel_no` (int. Kanalnr.), `freq`, `name`, `duplex`, `note` |
-| `license_free` | `Channel.CSV` | `freenet.enabled`, `pmr446.enabled`, `lpd433.enabled` – Generator legt Standardkanäle an |
+| `license_free` | `Channel.CSV` | `freenet.enabled`, `pmr446.enabled`, `lpd433.enabled`, `prs.enabled` (NZ UHF-CB, 80 Kanäle) – Generator legt Standardkanäle an; `tx_allowed: true` je Dienst schaltet TX frei (Default RX-only), ebenso das Zeilen-Flag `tx_allowed_for_this_radio` in `license_free.csv` |
+| `hotspot` | `Channel.CSV`, `DMRZone.CSV`, `DMRReceiveGroupCallList.CSV` | Pi-Star/MMDVM-Hotspot(s): Einzel-Objekt **oder Liste** (je Eintrag eine Zone). Felder je Eintrag: `enabled`, `name` (Zone+Kanal-Präfix), `rx_freq`/`tx_freq` (MHz), `color_code`, `slots[]` (Simplex `[2]`, Duplex `[1,2]`), `power` (`low`/`mid`/`high`/`turbo` → CPS `Low`/`Mid`/`High`/`Turbo`), `rx_group_all` (alle TGs in einer RX-Gruppe `RX <name>`), `talkgroups[]` (Kontaktnamen aus `contacts[]`, je TG ein Kanal `<name>-<TGID>`). Keine Scanliste. |
 | `satellites` | `Channel.CSV` (eigene Zone SATELLIT) | `enabled` – FM-Sats als Duplex-Kanäle (Downlink/Uplink), NOAA als RX-only; Daten `data/satellites.csv` |
 | `aprs` | `APRS.CSV` | Analog-APRS: `callsign`, `ssid`, `freq_mhz` (144.800), `digi_path`, `icon`/`symbol_table`, `comment`, `dmr_aprs_tg`, optional `fixed_location`+`lat`/`lon` |
 | `gps_roaming` | `RoamingChannel/Zone`, `GPSRoaming` | `enabled`, `radius_m`, `max_zones` (≤32) – nächste DMR-Relais mit Koordinaten werden Roaming-Zonen + GPS-Kreise |

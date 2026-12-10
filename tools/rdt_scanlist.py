@@ -5,8 +5,13 @@ Der CPS-Einzelimport von ScanList.CSV ist defekt (VB6 runtime error 9/13),
 daher wird die Scanlisten-Sektion binaer in ein vorhandenes .rdt injiziert.
 
 Verifiziertes Format (docs/rdt-format.md):
-  Sektion beginnt bei P-2, wobei P = Start des Blocks `\x11\x02\x00\x06`
-  (direkt nach der Scanlisten-Sektion).
+  Die Scanlisten-Sektion (Count-Byte + Records) endet 9 Bytes vor dem
+  ersten `10 d4 63`-Record; dazwischen liegen 4B Trailer
+  `00 <u16> 00` und der 5B Folgeblock-Header `<id> <u16> <u16>`.
+  Bei einer Datei ohne Scanlisten ist die Sektion nur das Count-Byte 00;
+  es wird durch `Count + Records` ersetzt. Fallback fuer Dateien mit dem
+  alten Layout (Sektion vor dem `10 d4 a3 cc`-Block): Signatur
+  `11 02 00 06` (= Trailer-Datenbytes + Folgeblock-Start, nicht fix).
     u8    Listen-Anzahl
     u8    Padding (00)
   pro Liste (ab Position P):
@@ -48,7 +53,7 @@ def load_channels_by_name(data):
         if len(name) < 16 and mo.group()[-1] != 0:
             continue  # nur volle 16-Zeichen-Namen duerfen unterminiert enden
         idx = struct.unpack_from('<H', data, N - 48)[0]
-        if idx < 4000 and data[N - 42] in (0, 2):  # Kanaltyp-Feld als Sanity-Check
+        if idx < 4000 and data[N - 42] <= 2:  # Kanaltyp-Feld als Sanity-Check (beobachtet: 0/1/2)
             m.setdefault(name.decode(), []).append(idx)
     return m
 
@@ -58,7 +63,9 @@ def parse_section(data, end):
     # Alle Kandidaten-Starts rueckwaerts suchen: u8 count gefolgt von
     # parsbaren Records, die bei `end` enden. Validierung gegen
     # Fehl-Positive (Index-Bytes koennen wie ein count aussehen):
-    # Record-Index muss sequentiell 0..n-1 sein, Name nur druckbares ASCII.
+    # Record-Index muss streng monoton steigen (CPS vergibt Listen-IDs;
+    # bei Fragmenten alter Listen sind sie NICHT nullbasiert, z. B. 4,5),
+    # Name nur druckbares ASCII.
     # Gewaehlt wird der FRUEHESTE gueltige Start = echte Sektion.
     best = None
     for s in range(end - 3, max(0, end - 60000), -1):
@@ -67,11 +74,13 @@ def parse_section(data, end):
             continue
         p = s + 1  # count u8, Records folgen direkt
         ok = True
+        last_idx = -1
         for i in range(n):
             try:
-                if data[p] != i:
+                if not (last_idx < data[p] <= 0xFE):
                     ok = False
                     break
+                last_idx = data[p]
                 z = data.index(0, p + 1)      # u8 idx + Name
                 if z - p - 1 > 16 or not all(0x20 <= c < 0x7f for c in data[p + 1:z]):
                     ok = False
@@ -125,10 +134,39 @@ def main(argv):
     base_path, csv_path, out_path = argv[1:]
     data = open(base_path, 'rb').read()
 
-    p_end = data.find(ANCHOR)
-    if p_end < 0:
-        print('FEHLER: Anker-Block nicht gefunden')
-        return 1
+    # Primaerer Anker (verifiziert am CPS-Diff 2026-12-09.rdt vs.
+    # 2026-12-09-manual.rdt): die Scanlisten-Sektion endet exakt 9 Bytes
+    # vor dem ersten `10 d4 63`-Record – 4B Trailer `00 <u16> 00` + 5B
+    # Folgeblock-Header `<id> <u16> <u16>`. Bei einer Datei ohne
+    # Scanlisten ist die Sektion ein einzelnes Count-Byte 00.
+    sec_start = sec_end = None
+    p63 = data.find(b'\x10\xd4\x63')
+    if p63 > 9:
+        end = p63 - 9
+        sec_start, old_count, sec_end = parse_section(data, end)
+        if sec_start is not None:
+            print(f'Sektion @{sec_start}-{sec_end}, ersetze {old_count} Liste(n)')
+        elif data[end - 1] == 0:
+            sec_start, sec_end = end - 1, end
+            print(f'leere Scanlisten-Sektion @{sec_start}')
+        else:
+            sec_start = None
+
+    # Fallback: altes Layout ohne `10 d4 63`-Nachfolger (z. B. Backup-
+    # Dateien, bei denen die Sektion direkt vor dem `10 d4 a3 cc`-Block
+    # liegt) – Signatur `11 02 00 06`.
+    if sec_start is None:
+        p_end = data.find(ANCHOR)
+        if p_end < 0:
+            print('FEHLER: Scanlisten-Position nicht gefunden '
+                  '(kein 10 d4 63-Block, kein 11 02 00 06-Anker)')
+            return 1
+        sec_start, old_count, sec_end = parse_section(data, p_end)
+        if sec_start is None:
+            sec_start, sec_end = p_end - 2, p_end - 1
+            print(f'Anker @{p_end}, keine alten Listen')
+        else:
+            print(f'Anker @{p_end}, ersetze {old_count} alte Liste(n)')
 
     name2idx = {k: v[0] for k, v in load_channels_by_name(data).items()}
 
@@ -155,14 +193,6 @@ def main(argv):
                           prio_value(row['Priority Channel 1'], name2idx),
                           prio_value(row['Priority Channel 2'], name2idx),
                           times))
-
-    # evtl. vorhandene Sektion ersetzen
-    sec_start, old_count, sec_end = parse_section(data, p_end)
-    if sec_start is None:
-        sec_start, sec_end = p_end - 2, p_end - 1
-        print(f'Anker @{p_end}, keine alten Listen')
-    else:
-        print(f'Anker @{p_end}, ersetze {old_count} alte Liste(n)')
 
     section = bytes([len(lists)])
     for i, (name, members, p1, p2, times) in enumerate(lists):
