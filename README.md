@@ -35,9 +35,14 @@ auswählbar – und als CPS-kompatible CSV-Importe sowie direkt als
 - **Scanlisten je Dienst** mit Auto-Split (>50 Mitglieder) –
   werden **direkt ins `.rdt` injiziert** (der CPS-CSV-Import für
   Scanlisten ist defekt – `rdt_scanlist.py` umgeht ihn)
-- **Regionale DMR-TG-Profile** (`dmr_channels_by_region`): deutsche
-  BM-TGs für DL-Relais, ZL-TGs (530 National, 5301–5304, XLX-Bridges)
-  für Neuseeland
+- **Regionale + netzspezifische DMR-TG-Profile** (`dmr_channels_by_region`,
+  `dmr_channels_by_network`): deutsche BM-TGs für DL-Relais, ZL-TGs
+  (530 National, 5301–5304, XLX-Bridges) für Neuseeland, eigenes MARC-Profil
+  für ZL-TRBO (statisch provisionierte TGs: TS2 TG530/TG9, TS1 TG1/TG13/TG8)
+- **DMR-Quellen kombiniert:** DARC-Relaisliste + radioid.net (Letztere
+  deckt Netze ab, die der DARC-Liste fehlen – z. B. das komplette
+  ZL-TRBO-Netz inkl. ZL2JA Whanganui 439.2375 MHz); Scanlisten je
+  Region+Netz getrennt (`NZ-NORD TRBO SC` vs. `NZ-NORD BM SC`)
 - **`.rdt`-Reverse-Engineering**: Scanlisten-Sektion vollständig
   dekodiert und gegen die CPS verifiziert (byte-identischer
   Re-Save). Details: `docs/rdt-format.md`
@@ -178,7 +183,9 @@ Dokumentiert in `docs/rdt-format.md`:
 Siehe `docs/datenquellen.md`. Kurz:
 
 - **Relais:** relaislisten.darc.de (DARC, stündlich aktualisiert,
-  weltweit per `dxcc` filterbar)
+  weltweit per `dxcc` filterbar), ergänzt durch radioid.net
+  (`rptrs.json` – DMR-only, Netz + TS-Belegung; Geocoding der Standorte
+  via Nominatim mit Cache, siehe `docs/datenquellen.md`)
 - **DMR-Talkgroups:** BrandMeister-TG-Liste
 - **Wettersonden:** radiosondes.la-radio.eu + radiosondy.info
 - **Airband/UKW/Sats:** `data/*.csv` Seeds, teils `verified=false`

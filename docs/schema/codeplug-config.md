@@ -23,6 +23,8 @@ Designprinzipien:
 | `radio_ids` | `RadioIDList.CSV` | Eigene DMR-ID(s) |
 | `contacts` | `DMRTalkGroups.CSV`, `DMRDigitalContactList.CSV` | TGs/Kontakte: `id`, `name`, `call_type` (`group_call`/`private_call`/`all_call`), `call_alert`, optional `callsign/city/state/country/remarks`. **Hinweis:** Schlüssel darf nur einmal im YAML vorkommen – letzte Definition gewinnt. |
 | `dmr_channels` | `Channel.CSV` (D-Digital) | TG-Profil je DMR-Relais: `1: [TS1-Kontaktnamen]`, `2: [TS2-Kontaktnamen]` – erzeugt pro Relais & TG einen Kanal (`<CALL>-<TGID>`) plus Zone + RX-Gruppe je Relais |
+| `dmr_channels_by_region` | `Channel.CSV` (D-Digital) | wie `dmr_channels`, aber je Regionsname (`NZ-NORD: {1: [...], 2: [...]}`) – überschreibt das Default-Profil für Relais dieser Region |
+| `dmr_channels_by_network` | `Channel.CSV` (D-Digital) | wie `dmr_channels`, aber je **Netzwerk** (normalisierter Name, z. B. `ZL-TRBO`) – hat Vorrang vor `dmr_channels_by_region`. Nötig, weil z. B. ZL-TRBO (DMR-MARC/cBridge) andere, statisch provisionierte TGs nutzt als BrandMeister. Scanlisten werden je Region+Netz getrennt (`NZ-NORD TRBO SC` vs. `NZ-NORD BM SC`) |
 | `rx_group_lists` | `DMRReceiveGroupCallList.CSV` | Name + Liste von Kontaktnamen |
 | `analog_address_book` | `AnalogAddressBook.CSV` | `number` + `name` |
 | `channels` | `Channel.CSV` | siehe unten |

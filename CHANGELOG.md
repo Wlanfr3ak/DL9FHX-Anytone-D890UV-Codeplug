@@ -1,5 +1,64 @@
 # Changelog
 
+## 0.19.0 – 2026-12-11
+- **radioid.net als zweite DMR-Quelle angebunden** (`fetch_radioid` in
+  `cpsgen.py`). Grund: Die DARC-Relaisliste ist meldebasiert und kennt das
+  neuseelaendische **ZL-TRBO-Netz** (DMR-MARC/cBridge, kein BrandMeister)
+  komplett nicht – dadurch fehlte u. a. **ZL2JA Whanganui 439.2375 MHz
+  (-5 MHz, CC1)**, seit 3.1.2024 der DMR-Nachfolger des National-System-
+  Relais in Wanganui. radioid.net listet 20 ZL-TRBO-Relais im Geraeteband
+  (plus weitere BM/FreeDMR/DMRplus-Relais, die der DARC-Liste fehlen,
+  z. B. ZL1OZ Waitarere Beach).
+  - Filter: `country` per dxcc-Mapping, `status=ACTIVE`, nur 2m/70cm
+    (927-MHz-TRBO- und HF-Links fallen raus), reine D-STAR-Systeme werden
+    verworfen. `offset` -> TX-Frequenz.
+  - Dedup ueber (Rufzeichen, Frequenz) gegen die DARC-Ergebnisse.
+  - rptrs.json hat **keine Koordinaten** -> Staedte werden per Nominatim
+    geokodiert (neuer Cache `export/.geocache.json`, max. 1 Request/s).
+    Bei DE-Regionen mit `bundesland` werden Eintraege anderer Bundeslaender
+    vorab verworfen (sonst wuerden landesweit hunderte Orte geokodiert).
+    Nicht lokalisierbare Eintraege erscheinen mit „Position unbekannt".
+  - Netzwerk-Normalisierung (`norm_network`): ZL-TRBO, BrandMeister,
+    DMRplus (inkl. „DMR-plus"), FreeDMR, DMR-MARC; wird in der Maske
+    angezeigt. DARC-Eintraege bekommen ihr Netz aus BM#/DM# im Node-Feld.
+  - Quelle: radioid.net/static/rptrs.json + zl2ja.org.nz/repeaters +
+    arec.site/arec-dmr-network (TS-/TG-Belegung).
+- **Neues Config-Profil `dmr_channels_by_network`** (Vorrang vor
+  `dmr_channels_by_region`) mit ZL-TRBO-Belegung: TS1 = TG1 WW-Calling,
+  TG13 WWE, TG8 ZK (AREC), TG113/123 UAE1/2; TS2 = TG530 ZL-national,
+  TG9 LCL, TG5 VK/ZL. Hintergrund: ZL-TRBO ist ein MARC/cBridge-Netz mit
+  **statisch provisionierten** TGs – kein dynamisches Aufmachen wie bei
+  BrandMeister; die BM-orientierten NZ-Profile waeren auf TRBO-Relais
+  funktionslos. Neue Kontakte: TG1, TG13, TG113, TG123, TG119, TG129, TG5.
+- **Scanlisten je Region+Netz getrennt** (z. B. `NZ-NORD TRBO SC` vs.
+  `NZ-NORD BM SC` vs. `NZ-NORD FDMR SC`), damit beim Scannen keine Netze
+  gemischt werden. Damit steigt die Scanlisten-Anzahl im Testexport auf
+  24 (alle <= 15 Zeichen; Injection via `rdt_scanlist.py` unveraendert).
+  Jede Zone bleibt weiterhin einzeln je Relais (Zonenname = Rufzeichen,
+  z. B. Zone `ZL2JA` mit Kanaelen `ZL2JA-530` (TS2), `ZL2JA-1`, `ZL2JA-13`
+  (TS1) usw.).
+- **Pi-Star-Hotspot konfiguriert** (`hotspot:` in codeplug.yaml):
+  Simplex 438.800 MHz, CC1, TS2, Low Power, eigene Zone `PISTAR` mit
+  DL-Heimat-TGs (TG262, TG91, TG92, TG2622, TG26200) + ZL-lokal
+  (TG530, TG5302) – der dynamische Weg nach DL, da ZL-TRBO keinen
+  BrandMeister-Anschluss hat.
+- **Maske:** DMR-Spalte zeigt jetzt CC + Netzwerk (+ BM#-Master) statt
+  des statischen TS-Hinweises; die radioid-TS-Belegung steht im Info-Feld.
+- **Schema nachgezogen** (`config/schema/codeplug.schema.json`):
+  `dmr_channels`, `dmr_channels_by_region`, `radiosonde` und neu
+  `dmr_channels_by_network` ergaenzt – die ersten drei fehlten bislang
+  komplett (bei `additionalProperties: false` waere die Config streng
+  genommen invalid gewesen). Zusaetzlich duerfen leere YAML-Bloecke
+  (`channels`, `zones`, `scan_lists` usw.) jetzt `null` sein –
+  die Config validiert erstmals komplett gegen das Schema.
+- **Doku:** `docs/datenquellen.md` (radioid-Verarbeitung, Datenkonflikt
+  ZL2KB DARC=BM vs. radioid=ZL-TRBO), `docs/schema/codeplug-config.md`
+  (neue Bloecke), README (Features + Datenquellen).
+- Verifikation: `fetch` (683 Kandidaten, +39/+38/+12 radioid-Eintraege je
+  Region) und `build` laufen fehlerfrei; Zone ZL2JA, PISTAR-Zone,
+  Scanlisten-Split und Namenslaengen im Export geprueft. (Lokaler Test mit
+  Header-only-Werksvorlagen, da `Factory Config/` nicht im Repo liegt.)
+
 ## 0.18.1 – 2026-12-11
 - **mkprint.py verfeinert**: Relais-Marker jetzt **nummeriert**
   (Nr. auf Karte = `#`-Spalte in den Tabellen; analog 1–103,

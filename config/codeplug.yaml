@@ -11,7 +11,7 @@
 # ============================================================================
 
 meta:
-  config_version: "0.7.0"        # = Projektversion aus VERSION-Datei
+  config_version: "0.19.0"       # = Projektversion aus VERSION-Datei
   schema_version: 1              # Strukturversion dieses Config-Formats
   device: "Anytone D890UV"
   firmware: "1.04"
@@ -111,6 +111,16 @@ contacts:
   - {id: 53050,  name: "TG53050 XLX751",  call_type: group_call, call_alert: none}
   - {id: 53060,  name: "TG53060 TAUPO",   call_type: group_call, call_alert: none}
   - {id: 53099,  name: "TG53099 XLX750",  call_type: group_call, call_alert: none}
+  # ZL-TRBO (NZ, DMR-MARC/cBridge-Netz, KEIN BrandMeister!) – statisch
+  # provisionierte TGs; dynamisches Aufmachen wie bei BM nicht moeglich.
+  # Quelle: arec.site/arec-dmr-network + radioid.net map_info (ZL2JA).
+  - {id: 1,     name: "TG1 WW-Call",    call_type: group_call, call_alert: none}
+  - {id: 13,    name: "TG13 WWE",       call_type: group_call, call_alert: none}
+  - {id: 113,   name: "TG113 UAE1",     call_type: group_call, call_alert: none}
+  - {id: 123,   name: "TG123 UAE2",     call_type: group_call, call_alert: none}
+  - {id: 119,   name: "TG119 UAA1",     call_type: group_call, call_alert: none}
+  - {id: 129,   name: "TG129 UAA2",     call_type: group_call, call_alert: none}
+  - {id: 5,     name: "TG5 VK-ZL Reg",  call_type: group_call, call_alert: none}
 
 # ----------------------------------------------------------------------------
 # DMR-Kanalprofil: welche TGs pro Relais als Kanal angelegt werden.
@@ -127,6 +137,18 @@ dmr_channels:
       "TG26224 ElbeWes", "TG26225 AFU-N", "TG26226 Netz-N",
       "TG26237 Nordsee", "TG26201 Marine", "TG263113 Wetter"]
 
+# Netzspezifisches TG-Profil (Vorrang vor dmr_channels_by_region):
+# ZL-TRBO ist ein DMR-MARC/cBridge-Netz (kein BrandMeister!) mit statisch
+# provisionierten TGs. TS2: TG530 ZL-nationwide + TG9 LCL (Master + Peers),
+# TS1: TG8 ZK (AREC nationwide, vorrangig Notfunk), TG1 WW-Calling
+# (max. 2 min!), TG13 WWE, UAE1/2 als Ueberlauf fuer laengere internat. QSOs.
+# Hinweis radioid.net: "You Must Have ARS Disabled Within Your Radio"
+# (betrifft Motorola-Geraete, nicht das D890UV).
+dmr_channels_by_network:
+  ZL-TRBO:
+    1: ["TG1 WW-Call", "TG13 WWE", "TG8 Regional", "TG113 UAE1", "TG123 UAE2"]
+    2: ["TG530 ZL NAT", "TG9 Lokal", "TG5 VK-ZL Reg"]
+
 # Regionsspezifisches TG-Profil: ZL-Relais bekommen neuseelaendische
 # BrandMeister-TGs (530=ZL National, 5301-5304 Call-Area-Regionen,
 # XLX-Bridges). TS1 = national/weltweit, TS2 = lokal/regional.
@@ -141,6 +163,27 @@ dmr_channels_by_region:
         "TG53020 XLX626", "TG53029 XLX299", "TG53050 XLX751", "TG53099 XLX750"]
     2: ["TG9 Lokal", "TG8 Regional", "TG5303 ZL3 Reg", "TG5304 ZL4 Reg",
         "TG53060 TAUPO", "TG53021 IFROAR"]
+
+# ----------------------------------------------------------------------------
+# Pi-Star/MMDVM-Hotspot (BrandMeister): eigene Zone "PISTAR", minimale
+# Sendeleistung. Simplex 438.800 MHz, CC1, TS2 (BM-Konvention fuer
+# Simplex-Hotspots). Ueber den Hotspot sind ALLE BrandMeister-TGs dynamisch
+# erreichbar (auch TG262 nach DL) - die Liste hier ist nur die bequeme
+# Vorkonfiguration: DL-Heimat-TGs + ZL-lokal. Auf ZL-TRBO-Repeatern ist das
+# nicht moeglich (statisch provisioniert, kein BM-Anschluss).
+# ----------------------------------------------------------------------------
+hotspot:
+  enabled: true
+  name: "PISTAR"
+  rx_freq: 438.800
+  tx_freq: 438.800
+  color_code: 1
+  slots: [2]
+  power: low
+  rx_group_all: true
+  talkgroups: ["TG262 DL", "TG91 WW", "TG92 Europa", "TG9 Lokal",
+               "TG8 Regional", "TG2622 HH-SH", "TG26200 TAC1",
+               "TG530 ZL NAT", "TG5302 ZL2 Reg"]
 
 # Hinweis: optionale Felder je Kontakt: callsign, city, state, country, remarks
 

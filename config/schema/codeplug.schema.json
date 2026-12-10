@@ -145,8 +145,44 @@
         }
       }
     },
+    "dmr_channels": {
+      "type": "object",
+      "description": "Default-TG-Profil je DMR-Relais: Slot (1/2, YAML-int!) -> Liste von Kontaktnamen aus contacts[]",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "dmr_channels_by_region": {
+      "type": "object",
+      "description": "Regionsspezifisches TG-Profil (Regionsname -> Slot -> Kontaktnamen), ueberschreibt dmr_channels",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dmr_channels_by_network": {
+      "type": "object",
+      "description": "Netzspezifisches TG-Profil (Netzwerkname z. B. 'ZL-TRBO' -> Slot -> Kontaktnamen), Vorrang vor dmr_channels_by_region",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "rx_group_lists": {
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "required": [
@@ -167,7 +203,7 @@
       }
     },
     "analog_address_book": {
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "required": [
@@ -185,7 +221,7 @@
       }
     },
     "channels": {
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "required": [
@@ -256,7 +292,7 @@
       }
     },
     "zones": {
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "required": [
@@ -287,7 +323,7 @@
       }
     },
     "scan_lists": {
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "required": [
@@ -335,7 +371,7 @@
       }
     },
     "fm_broadcast": {
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "required": [
@@ -369,7 +405,7 @@
       "type": "object",
       "properties": {
         "channels": {
-          "type": "array",
+          "type": ["array", "null"],
           "items": {
             "type": "object",
             "required": [
@@ -393,7 +429,7 @@
           }
         },
         "zones": {
-          "type": "array",
+          "type": ["array", "null"],
           "items": {
             "type": "object",
             "required": [
@@ -419,7 +455,7 @@
       }
     },
     "marine": {
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "required": [
@@ -498,6 +534,15 @@
     "satellites": {
       "type": "object",
       "description": "FM-Satelliten/Wettersats aus data/satellites.csv als Duplex-/RX-Kanaele",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "radiosonde": {
+      "type": "object",
+      "description": "Wettersonden (400.15-406 MHz) aus data/radiosonde.csv als RX-only-Kanaele, Zone SONDE",
       "properties": {
         "enabled": {
           "type": "boolean"
@@ -605,7 +650,7 @@
           "type": "array"
         },
         "rx_group_lists": {
-          "type": "array"
+          "type": ["array", "null"]
         },
         "state_messages": {
           "type": "array",
@@ -621,10 +666,10 @@
       "type": "object",
       "properties": {
         "channels": {
-          "type": "array"
+          "type": ["array", "null"]
         },
         "zones": {
-          "type": "array"
+          "type": ["array", "null"]
         },
         "gps_zones": {
           "type": "array",

@@ -40,7 +40,24 @@ EXPORT_DIR = ROOT / "export"
 CONFIG_PATH = ROOT / "config" / "codeplug.yaml"
 
 RELAIS_URL = "https://relaislisten.darc.de/cgi-bin/relais.pl"
+RADIOID_RPTRS_URL = "https://radioid.net/static/rptrs.json"
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
+
+# dxcc -> Laendername(n) im Feld "country" von radioid.net (lowercase).
+# radioid.net ist weltweit und hat keine Koordinaten -> der Laenderfilter
+# ist die einzige Vorselektion, bevor die Staedte geokodiert werden.
+DXCC_COUNTRY = {
+    "dl": ["germany"], "oe": ["austria"], "hb9": ["switzerland"],
+    "on": ["belgium"], "pa": ["netherlands"], "lx": ["luxembourg"],
+    "f": ["france"], "i": ["italy"], "g": ["united kingdom", "england"],
+    "sm": ["sweden"], "oh": ["finland"], "oz": ["denmark"],
+    "la": ["norway"], "sp": ["poland"], "ok": ["czech republic"],
+    "zl": ["new zealand"], "vk": ["australia"],
+}
+
+# Nominatim-Geocoding-Cache (radioid.net liefert keine Koordinaten);
+# regenerierbar, liegt im gitignorierten export/-Ordner.
+GEOCACHE_PATH = EXPORT_DIR / ".geocache.json"
 UA = {"User-Agent": "d890uv-codeplug-tool/0.4 (amateur radio codeplug generator)"}
 
 # Bundesland -> ungefaehrer Mittelpunkt (lat, lon) fuer Umkreissuche
@@ -192,6 +209,8 @@ def fetch_darc(locator, radius_km, dxcc="dl"):
             entry["color_code"] = int(m.group(1)) if m else 1
             bm = re.search(r"BM#(\d+)", node)
             entry["bm_id"] = int(bm.group(1)) if bm else None
+            entry["network"] = ("BrandMeister" if bm else
+                                "DMRplus" if re.search(r"DM#\d+", node) else "")
         else:
             # DARC-Format: "67,0Hz" (Komma-Dezimal); viele Relais ohne Ton
             m = re.match(r"^(\d+(?:[,.]\d+)?)\s*Hz", ctcss_or_cc)
@@ -200,6 +219,146 @@ def fetch_darc(locator, radius_km, dxcc="dl"):
                 entry["note"] = node
         out.append(entry)
     return out
+
+
+_radioid_raw = None
+_geocache = None
+
+
+def fetch_radioid_raw():
+    """rptrs.json einmal laden und im Speicher halten (~6 MB, weltweit)."""
+    global _radioid_raw
+    if _radioid_raw is None:
+        r = requests.get(RADIOID_RPTRS_URL, headers=UA, timeout=120)
+        r.raise_for_status()
+        data = r.json()
+        _radioid_raw = data.get("rptrs", []) if isinstance(data, dict) else data
+    return _radioid_raw
+
+
+def norm_network(s):
+    """Freitext-Netzwerkname (radioid ipsc_network) -> kanonischer Kurzname.
+    Wichtig fuer ZL-TRBO: das Netz ist DMR-MARC/cBridge (kein BrandMeister)
+    und bekommt ein eigenes TG-Profil (dmr_channels_by_network)."""
+    t = (s or "").lower()
+    if "trbo" in t:
+        return "ZL-TRBO"
+    if "marc" in t:
+        return "DMR-MARC"
+    if "brandmeister" in t or re.search(r"\bbm\b", t):
+        return "BrandMeister"
+    if "dmr+" in t or "dmrplus" in t or "dmr-plus" in t:
+        return "DMRplus"
+    if "free" in t and "dmr" in t:
+        return "FreeDMR"
+    return (s or "").strip()
+
+
+def is_dmr_capable(network):
+    """radioid listet auch reine D-STAR-Systeme im Repeater-Verzeichnis
+    (identity_type ist dort immer 'DMR') - die sind kein DMR Tier II und
+    muessen raus. Gemischte Systeme (z. B. 'BM,DMR+,YSF') bleiben."""
+    return "dstar" not in (network or "").lower()
+
+
+def fetch_radioid(dxcc):
+    """radioid.net-DMR-Relais als Ergaenzung zur DARC-Liste.
+
+    Hintergrund: relaislisten.darc.de ist meldebasiert und kennt z. B. das
+    neuseelaendische ZL-TRBO-Netz komplett nicht (u. a. ZL2JA Whanganui
+    439.2375 MHz -5 MHz CC1, seit 3.1.2024 Nachfolger des National-System-
+    Relais in Wanganui). radioid.net listet diese Relais inkl. Netz und
+    TS-Belegung. Filter: country (per dxcc), status=ACTIVE, Geraeteband.
+    Koordinaten fehlen in rptrs.json -> lat/lon = None (Geocoding erfolgt
+    spaeter in build_candidates)."""
+    countries = DXCC_COUNTRY.get(dxcc)
+    if not countries:
+        return []
+    out = []
+    for r in fetch_radioid_raw():
+        if str(r.get("identity_type", "DMR")) != "DMR":
+            continue
+        if str(r.get("status", "")).upper() != "ACTIVE":
+            continue
+        if str(r.get("country", "")).strip().lower() not in countries:
+            continue
+        if not is_dmr_capable(r.get("ipsc_network")):
+            continue  # reine D-STAR-Systeme sind kein DMR Tier II
+        try:
+            qrg = float(r.get("frequency") or 0)
+        except ValueError:
+            continue
+        band = next((b for lo, hi, b in BANDS if lo <= qrg <= hi), None)
+        if not band:
+            continue  # z. B. ZL-TRBO auf 927 MHz (33cm) oder HF-Links
+        try:
+            off = float(str(r.get("offset") or "0").replace(",", "."))
+        except ValueError:
+            off = 0.0
+        cc = r.get("color_code")
+        by_slot = {}
+        for t in r.get("talkgroups") or []:
+            if t.get("talkgroup") and t.get("timeslot"):
+                by_slot.setdefault(int(t["timeslot"]), set()).add(int(t["talkgroup"]))
+        ts_info = " ".join(f"TS{ts}:TG{','.join(str(x) for x in sorted(v))}"
+                           for ts, v in sorted(by_slot.items()))
+        out.append({
+            "service": "dmr",
+            "callsign": str(r.get("callsign", "")).strip(),
+            "rx_freq": round(qrg, 5),
+            "tx_freq": round(qrg + off, 5),
+            "city": ", ".join(x for x in [str(r.get("city") or "").strip(),
+                                          str(r.get("state") or "").strip()]
+                              if x),
+            "locator": "", "lat": None, "lon": None,
+            "band": band, "flag": "M", "verified": True,
+            "color_code": int(cc) if cc is not None and str(cc) != "" else 1,
+            "bm_id": None,
+            "network": norm_network(r.get("ipsc_network")),
+            "note": "radioid.net" + (f" | {ts_info}" if ts_info else ""),
+        })
+    return out
+
+
+def _load_geocache():
+    global _geocache
+    if _geocache is None:
+        _geocache = {}
+        if GEOCACHE_PATH.exists():
+            try:
+                _geocache = json.loads(GEOCACHE_PATH.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                pass
+    return _geocache
+
+
+def geocode_place(query):
+    """'Stadt, Land' -> (lat, lon) via Nominatim, persistent gecacht.
+    Fair-Use: max. 1 live Request/s; Fehlschlaege werden als None gecacht,
+    damit wiederholte fetch-Laeufe nicht erneut fragen."""
+    key = query.strip().lower()
+    cache = _load_geocache()
+    if key in cache:
+        v = cache[key]
+        return (v[0], v[1]) if v else None
+    import time
+    time.sleep(1.1)
+    pos = None
+    try:
+        r = requests.get(NOMINATIM_URL,
+                         params={"q": query, "format": "json", "limit": 1},
+                         headers=UA, timeout=20)
+        r.raise_for_status()
+        res = r.json()
+        if res:
+            pos = (float(res[0]["lat"]), float(res[0]["lon"]))
+    except requests.RequestException:
+        pass
+    cache[key] = list(pos) if pos else None
+    GEOCACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    GEOCACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False, indent=0),
+                             encoding="utf-8")
+    return pos
 
 
 def load_static_csv(fname):
@@ -261,6 +420,51 @@ def build_candidates(regions, cfg):
                 e["region"] = rname
                 e["name"] = norm_name(e["callsign"] + " " + e["city"].split(",")[0])
                 add(e)
+
+            # Ergaenzung radioid.net (nur DMR): Netze, die der meldebasierten
+            # DARC-Liste fehlen - z. B. das komplette ZL-TRBO-Netz in NZ mit
+            # ZL2JA Whanganui 439.2375 MHz. Dedup ueber den add()-Key
+            # (callsign, rx_freq); bereits bekannte DARC-Eintraege werden
+            # vorab ueber `seen` uebersprungen (spart Geocoding-Requests).
+            # rptrs.json hat keine Koordinaten -> Stadt per Nominatim
+            # geokodieren (Cache); nicht lokalisierbare Eintraege kommen
+            # ohne Distanz in die Maske (sortieren in limits zuletzt).
+            if "dmr" in services:
+                n_new = 0
+                for e in fetch_radioid(dxcc):
+                    if (e["service"], e["callsign"], e["rx_freq"]) in seen:
+                        continue
+                    # Grob-Vorfilter vor dem (teuren) Geocoding: bei
+                    # Regionen mit Bundesland nur Eintraege desselben
+                    # Bundeslandes verarbeiten - radioid traegt dt.
+                    # Bundesland-Namen im state-Feld (city enthaelt es als
+                    # ", <State>"). Sonst wuerden landesweit hunderte Orte
+                    # geokodiert, obwohl der Radius ohnehin fast alle
+                    # verwerfen wuerde. Grenznahe Nachbar-BL-Relais kommen
+                    # ohnehin ueber die DARC-Umkreissuche rein.
+                    if blat and ", " in e["city"] and \
+                            e["city"].split(",")[-1].strip().lower() != blat.lower():
+                        continue
+                    if lat and not e.get("lat"):
+                        pos = geocode_place(
+                            f"{e['city'].split(',')[0]}, {DXCC_COUNTRY[dxcc][0]}")
+                        if pos:
+                            e["lat"], e["lon"] = pos
+                    if lat and e.get("lat") and e.get("lon"):
+                        d = haversine_km(lat, lon, e["lat"], e["lon"])
+                        if d > radius:
+                            continue
+                        e["dist_km"] = round(d, 1)
+                    else:
+                        e["note"] += " | Position unbekannt"
+                    e["region"] = rname
+                    e["name"] = norm_name(e["callsign"] + " " +
+                                          e["city"].split(",")[0])
+                    add(e)
+                    n_new += 1
+                if n_new:
+                    print(f"[{rname}] radioid.net: +{n_new} DMR-Relais "
+                          f"(zusaetzlich zur DARC-Liste)")
 
         for svc, pattern, conv in [
             ("fm_broadcast", "fm_broadcast_*.csv", lambda r_: {
@@ -416,7 +620,9 @@ function save(){
 def cand_row(e):
     dmr_info = ""
     if e["service"] == "dmr":
-        dmr_info = f"CC{e.get('color_code','?')} | TS1:TG{DMR_TS1_TG} TS2:TG{DMR_TS2_TG}"
+        dmr_info = f"CC{e.get('color_code','?')}"
+        if e.get("network"):
+            dmr_info += f" | {e['network']}"
         if e.get("bm_id"):
             dmr_info += f" | BM#{e['bm_id']}"
     elif e["service"] == "analog":
@@ -518,9 +724,15 @@ def gen_csvs(selected, cfg, outdir):
                                  "call_alert": "none"})
 
     # DMR-Kanalprofil je Relais: slot -> [Kontaktname, ...] aus Config;
-    # optional regionsspezifisch ueberschrieben (dmr_channels_by_region)
+    # optional netz- (dmr_channels_by_network, z. B. ZL-TRBO) oder
+    # regionsspezifisch (dmr_channels_by_region) ueberschrieben.
+    # Netz vor Region vor Default: MARC/cBridge-TGs passen nicht auf
+    # BrandMeister-Relais und umgekehrt.
     dmr_prof = cfg.get("dmr_channels") or {1: ["TG262 DL"], 2: ["TG9 Lokal"]}
     dmr_prof_by_reg = cfg.get("dmr_channels_by_region") or {}
+    dmr_prof_by_net = cfg.get("dmr_channels_by_network") or {}
+    NET_TAG = {"ZL-TRBO": "TRBO", "BrandMeister": "BM", "DMRplus": "DMRP",
+               "DMR-MARC": "MARC", "FreeDMR": "FDMR"}
 
     def ch_row(no, name, rx, tx, ctype, **kw):
         r = list(ch_tmpl)
@@ -609,12 +821,16 @@ def gen_csvs(selected, cfg, outdir):
                 # eine Zone je Relais, alle TG-Kanaele aus dmr_channels-Profil;
                 # RX-Gruppe je Relais, damit ein Kanal alle seine TGs hoert.
                 # Zonenname aus dem Rufzeichen (eindeutig je Relais).
+                # Scanliste je Region+Netz (z. B. "NZ-NORD TRBO" vs.
+                # "NZ-NORD BM"): Netze nicht im selben Scan mischen.
                 z = norm_name(e.get("callsign") or e["name"])[:13]
-                sl = norm_name(f"{e.get('region','')} DMR".strip())[:13]
+                net_tag = NET_TAG.get(e.get("network") or "", "")
+                sl = norm_name(f"{e.get('region','')} {net_tag or 'DMR'}".strip())[:13]
                 rxg = norm_name(f"RX {z}")[:16]
                 rx_groups.setdefault(rxg, set())
                 first_ch = True  # nur ein Kanal je Relais in die Scanliste
-                prof = dmr_prof_by_reg.get(e.get("region")) or dmr_prof
+                prof = dmr_prof_by_net.get(e.get("network")) or \
+                    dmr_prof_by_reg.get(e.get("region")) or dmr_prof
                 for slot in (1, 2):
                     for tgname in prof.get(slot) or []:
                         c = contacts.get(tgname)

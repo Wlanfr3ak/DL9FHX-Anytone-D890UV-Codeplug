@@ -16,16 +16,46 @@
 - **Aktualisierung:** stündlich ~5 Min. nach voller Stunde → kurzzeitige
   Timeouts normal, Tool retried automatisch.
 
-## DMR-Relais Details – Ergänzungsquelle
+## DMR-Relais – Ergänzungsquelle radioid.net (seit 0.19.0 automatisiert)
 
-**`radioid.net/static/rptrs.json`** (≈6 MB, 763× Deutschland):
+**`radioid.net/static/rptrs.json`** (≈6 MB, weltweit, z. B. 763× Deutschland,
+66× Neuseeland):
 
 - Felder: `callsign`, `city`, `state`, `country`, `frequency`, `color_code`,
   `offset`, `ts_linked`, `ipsc_network`, `status`, `talkgroups`
-- Nützlich für TS-Belegung/Netzwerk-Zuordnung; **ohne Koordinaten** –
-  Region-Filterung daher über `city`/`state`.
+  (inkl. Timeslot!) – **ohne Koordinaten** und ohne Locator.
+- **Warum nötig:** Die DARC-Liste ist meldebasiert. Das neuseeländische
+  **ZL-TRBO-Netz** (DMR-MARC/cBridge, KEIN BrandMeister) fehlt dort komplett –
+  u. a. **ZL2JA Whanganui 439.2375 MHz (−5 MHz, CC1)**, seit 3.1.2024 der
+  Nachfolger des National-System-Relais in Wanganui (Standort Landguard
+  Bluff). radioid.net führt diese Relais inkl. TS-Belegung (ZL2JA: TS1
+  TG1/TG13, TS2 TG530).
+- **Verarbeitung im Generator** (`fetch_radioid` in `cpsgen.py`):
+  - Filter: `country` per `dxcc`-Mapping (`DXCC_COUNTRY`), `status=ACTIVE`,
+    nur VHF/UHF-Bänder des Geräts (2 m/70 cm – 927-MHz-TRBO- und HF-Links
+    fallen raus), reine D-STAR-Systeme werden verworfen (radioid führt sie
+    trotz `identity_type=DMR` im selben Verzeichnis).
+  - `offset` wird auf die RX-Frequenz angewendet → TX-Frequenz.
+  - **Dedup** über (Rufzeichen, Frequenz) gegen die DARC-Ergebnisse –
+    bekannte Relais kommen nicht doppelt.
+  - **Geocoding:** Da Koordinaten fehlen, wird `city, country` per Nominatim
+    geokodiert (Cache `export/.geocache.json`, max. 1 Request/s – Fair-Use).
+    Bei DE-Regionen mit `bundesland` werden Einträge anderer Bundesländer
+    vorab verworfen (`state`-Feld), damit nicht landesweit hunderte Orte
+    geokodiert werden. Nicht lokalisierbare Einträge landen mit dem Hinweis
+    „Position unbekannt" ohne Entfernung in der Maske (sortieren bei
+    `limits` zuletzt).
+  - `ipsc_network` wird normalisiert: `ZL-TRBO`, `BrandMeister`, `DMRplus`
+    (inkl. Schreibweise „DMR-plus"), `FreeDMR`, `DMR-MARC`. Das Netz steuert
+    das TG-Profil (`dmr_channels_by_network`, Vorrang vor
+    `dmr_channels_by_region`) und die Scanlisten-Gruppierung
+    (z. B. `NZ-NORD TRBO SC` vs. `NZ-NORD BM SC`).
+- **Achtung Datenkonflikte:** ZL2KB steht in der DARC-Liste als
+  BrandMeister (439.650 MHz, Paraparaumu), bei radioid.net als ZL-TRBO
+  (439.700 MHz, Kapiti) – vermutlich ist die DARC-Info veraltet, seit ZL-TRBO
+  die National-System-Standorte ablöst. Vor Ort prüfen.
 - DMR-ID-Datenbank (für `DMRDigitalContactList.CSV`):
-  `https://radioid.net/static/users.csv` (aktuell nicht automatisiert
+  `https://radioid.net/static/users.csv` (weiterhin nicht automatisiert
   angebunden – bei Bedarf nachrüsten).
 
 ## Feste Kanaltabellen – `data/`
