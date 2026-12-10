@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.20.0 – 2026-12-11
+- **„Nachhause funken": DL/SH-Zonen auf NZ-BM-Relais** – neue Config-
+  Option `dmr_channels_home` (in `codeplug-nz.yaml`): jedes BrandMeister-
+  DMR-Relais bekommt eine Extra-Zone `<CALL>-DL` mit 15 DL/SH-TGs auf
+  TS1 (TG262 DL, TG2622 HH-SH, TG26220 GrHH, TG26222/28/29 OH/SH,
+  TG26224-26, TG26237 Nordsee, TG26201 Marine, TG91/92, TG9, TG8).
+  Moeglich, weil BM-Relais TGs dynamisch aufmachen; auf ZL-TRBO NICHT
+  (statisch provisioniert) -> TRBO-Zonen bleiben ohne DL-Ableger.
+  DL-Zonen landen nicht in Scanlisten (gezieltes QSO, kein Scan).
+- **codeplug-nz.yaml wiederhergestellt**: Datei war versehentlich durch
+  einen Pfad-String ueberschrieben und in diesem Zustand committet
+  worden; Wiederherstellung aus Devin Local-History (`hPQk.yaml`,
+  Stand v0.12.0). ZL-TRBO-Kontakte + `dmr_channels_by_network` aus
+  v0.19.0 nachgezogen.
+- **Neu-Build NZ**: Fetch jetzt 388 Kandidaten (+44 DMR via radioid.net,
+  u. a. **ZL2JA Whanganui 439.2375 MHz in 0.3 km** Entfernung!).
+  Build: 800 Kanaele, 45 Zonen (12 x `-DL`), 12 Scanlisten,
+  Limits analog 60 / DMR 30 (naechste zuerst).
+
 ## 0.19.0 – 2026-12-11
 - **radioid.net als zweite DMR-Quelle angebunden** (`fetch_radioid` in
   `cpsgen.py`). Grund: Die DARC-Relaisliste ist meldebasiert und kennt das

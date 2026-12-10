@@ -55,8 +55,16 @@ def main():
                           encoding="utf-8"))
     sel = set(json.load(open(ROOT/"export/codeplug-nz/selection.json",
                              encoding="utf-8"))["selected"])
-    # Nur die wirklich im Codeplug gelandeten Kanaele (Display-Namen!)
+    # Nur die wirklich im Codeplug gelandeten Kanaele (Display-Namen!) -
+    # inkl. der build-Limits (naechste zuerst je Dienst, wie cpsgen.py)
+    import yaml
+    cfg = yaml.safe_load(open(ROOT/"config/codeplug-nz.yaml", encoding="utf-8"))
     cand = [e for e in cand if e["id"] in sel]
+    for svc, mx in (cfg.get("limits") or {}).items():
+        es = sorted((e for e in cand if e["service"] == svc),
+                    key=lambda x: x.get("dist_km") or 9e9)
+        drop = set(id(e) for e in es[mx:])
+        cand = [e for e in cand if id(e) not in drop]
     for e in cand:
         if e.get("lat") and e.get("lon") and not e.get("dist_km"):
             e["dist_km"] = round(dist_km(HOME, (e["lat"], e["lon"])), 1)

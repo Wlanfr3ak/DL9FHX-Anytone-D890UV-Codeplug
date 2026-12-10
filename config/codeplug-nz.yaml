@@ -1,1 +1,375 @@
-C:\Users\fabia\Desktop\2026-12-09 - AnyTone NZ\DL9FHX-Anytone-D890UV-Codeplug\Factory Config\2026-12-09-Codeplug-Backup.rdt
+# ============================================================================
+# Codeplug-Konfiguration NEUSEELAND (Nordinsel) – Anytone D890UV (FW 1.04)
+# ============================================================================
+# Paralleles Preset zu config/codeplug.yaml (Kiel) – wird NICHT darueber
+# geschrieben. Aufruf:
+#   python tools/cpsgen.py fetch --config config/codeplug-nz.yaml
+#   python tools/cpsgen.py build --config config/codeplug-nz.yaml \
+#       --selection export/codeplug-nz/selection.json
+# Ausgabe landet getrennt unter export/codeplug-nz/ (siehe tools/README.md).
+#
+# Zentrum: Whanganui (ZL2-Call-Area, Manawatu-Wanganui).
+# Quellen der Frequenzdaten: docs/datenquellen.md
+# ============================================================================
+
+meta:
+  config_version: "0.20.0"       # = Projektversion aus VERSION-Datei
+  schema_version: 1              # Strukturversion dieses Config-Formats
+  device: "Anytone D890UV"
+  firmware: "1.04"
+  created: "2026-12-09"
+  notes: "NZ-Preset (Nordinsel, Zentrum Whanganui) parallel zur Kiel-Config"
+
+# ----------------------------------------------------------------------------
+# Gebietsauswahl: eine Region fuer die Nordinsel.
+# radius_km 500 deckt von Whanganui aus praktisch die ganze Nordinsel ab
+# (Whangarei ~470 km). Cape Reinga / Northland-Spitze bleibt aussen vor;
+# dafuer radius_km auf ~650 setzen (zieht dann aber auch den Norden der
+# Suedinsel mit rein -> in der Maske abwaehlen).
+# ----------------------------------------------------------------------------
+regions:
+  - name: "NZ-NORD"
+    locator: "RF70"                  # Whanganui
+    lat: -39.93
+    lon: 175.05
+    dxcc: "zl"
+    radius_km: 500
+    services: [dmr, analog_repeater, fm_broadcast, airband, marine, license_free]
+
+# ----------------------------------------------------------------------------
+# Obergrenzen pro Dienst (beim build angewendet, nächste Entfernung zuerst).
+# ----------------------------------------------------------------------------
+limits:
+  analog: 60        # analoge Relais (nächste zuerst)
+  dmr: 30           # DMR-Relais
+  # fm_broadcast: 100   # FM.CSV hat ohnehin max. 100 Plätze
+  # airband: 10
+
+# ----------------------------------------------------------------------------
+# Identität(en) des Geräts -> RadioIDList.CSV
+# ----------------------------------------------------------------------------
+radio_ids:
+  - id: 2622581
+    name: "DL9FHX"
+
+# ----------------------------------------------------------------------------
+# DMR-Kontakte / Talkgroups -> DMRTalkGroups.CSV
+# Weltweite + ZL-Talkgroups (BrandMeister). Die DL-/Kiel-TGs sind fuer die
+# zweite Hotspot-Zone ("nachhause funken") – sie landen NICHT auf ZL-Relais,
+# sondern nur als Hotspot-Kanaele bzw. in der TG-Liste.
+# ----------------------------------------------------------------------------
+contacts:
+  # Weltweit / Global
+  - {id: 91,     name: "TG91 WW",         call_type: group_call, call_alert: none}
+  - {id: 92,     name: "TG92 Europa",     call_type: group_call, call_alert: none}
+  - {id: 93,     name: "TG93 Nordamer.",  call_type: group_call, call_alert: none}
+  - {id: 95,     name: "TG95 Pacific",    call_type: group_call, call_alert: none}
+  - {id: 9,      name: "TG9 Lokal",       call_type: group_call, call_alert: none}
+  - {id: 8,      name: "TG8 Regional",    call_type: group_call, call_alert: none}
+  # Neuseeland (ZL) – BrandMeister
+  - {id: 530,    name: "TG530 ZL NAT",    call_type: group_call, call_alert: none}
+  - {id: 5301,   name: "TG5301 ZL1 Reg",  call_type: group_call, call_alert: none}
+  - {id: 5302,   name: "TG5302 ZL2 Reg",  call_type: group_call, call_alert: none}
+  - {id: 5303,   name: "TG5303 ZL3 Reg",  call_type: group_call, call_alert: none}
+  - {id: 5304,   name: "TG5304 ZL4 Reg",  call_type: group_call, call_alert: none}
+  - {id: 53020,  name: "TG53020 XLX626",  call_type: group_call, call_alert: none}
+  - {id: 53021,  name: "TG53021 IFROAR",  call_type: group_call, call_alert: none}
+  - {id: 53029,  name: "TG53029 XLX299",  call_type: group_call, call_alert: none}
+  - {id: 53050,  name: "TG53050 XLX751",  call_type: group_call, call_alert: none}
+  - {id: 53060,  name: "TG53060 TAUPO",   call_type: group_call, call_alert: none}
+  - {id: 53099,  name: "TG53099 XLX750",  call_type: group_call, call_alert: none}
+  # Deutschland / Heimat-TGs (fuer Hotspot-Zone PISTAR-DL)
+  - {id: 262,    name: "TG262 DL",        call_type: group_call, call_alert: none}
+  - {id: 2622,   name: "TG2622 HH-SH",    call_type: group_call, call_alert: none}
+  - {id: 26220,  name: "TG26220 GrHH",    call_type: group_call, call_alert: none}
+  - {id: 26222,  name: "TG26222 OH-Nord", call_type: group_call, call_alert: none}
+  - {id: 26228,  name: "TG26228 OH-Sued", call_type: group_call, call_alert: none}
+  - {id: 26229,  name: "TG26229 SH-Sued", call_type: group_call, call_alert: none}
+  - {id: 26224,  name: "TG26224 ElbeWes", call_type: group_call, call_alert: none}
+  - {id: 26225,  name: "TG26225 AFU-N",   call_type: group_call, call_alert: none}
+  - {id: 26226,  name: "TG26226 Netz-N",  call_type: group_call, call_alert: none}
+  - {id: 26237,  name: "TG26237 Nordsee", call_type: group_call, call_alert: none}
+  - {id: 26201,  name: "TG26201 Marine",  call_type: group_call, call_alert: none}
+  # Notfunk / EMCOM / Wetter (DL)
+  - {id: 265112, name: "TG265112 Notfunk", call_type: group_call, call_alert: none}
+  - {id: 263112, name: "TG263112 HiOrg",  call_type: group_call, call_alert: none}
+  - {id: 263113, name: "TG263113 Wetter", call_type: group_call, call_alert: none}
+  - {id: 9112,   name: "TG9112 EMCOM-EU", call_type: group_call, call_alert: none}
+  # TAC-Kanäle (DL-weite QSO-TGs)
+  - {id: 26200,  name: "TG26200 TAC1",    call_type: group_call, call_alert: none}
+  - {id: 26299,  name: "TG26299 TAC2",    call_type: group_call, call_alert: none}
+  - {id: 26233,  name: "TG26233 TAC3",    call_type: group_call, call_alert: none}
+  - {id: 26266,  name: "TG26266 TAC4",    call_type: group_call, call_alert: none}
+  # ZL-TRBO (NZ, DMR-MARC/cBridge-Netz, KEIN BrandMeister!) – statisch
+  # provisionierte TGs; dynamisches Aufmachen wie bei BM nicht moeglich.
+  # Quelle: arec.site/arec-dmr-network + radioid.net map_info (ZL2JA).
+  - {id: 1,     name: "TG1 WW-Call",    call_type: group_call, call_alert: none}
+  - {id: 13,    name: "TG13 WWE",       call_type: group_call, call_alert: none}
+  - {id: 113,   name: "TG113 UAE1",     call_type: group_call, call_alert: none}
+  - {id: 123,   name: "TG123 UAE2",     call_type: group_call, call_alert: none}
+  - {id: 119,   name: "TG119 UAA1",     call_type: group_call, call_alert: none}
+  - {id: 129,   name: "TG129 UAA2",     call_type: group_call, call_alert: none}
+  - {id: 5,     name: "TG5 VK-ZL Reg",  call_type: group_call, call_alert: none}
+
+# ----------------------------------------------------------------------------
+# DMR-Kanalprofil: welche TGs pro Relais als Kanal angelegt werden.
+#   slot 1 (TS1): nationale/globale TGs + XLX-Bridges
+#   slot 2 (TS2): lokale/regionale TGs (ZL1/ZL2 – Nordinsel-Call-Areas)
+# ----------------------------------------------------------------------------
+dmr_channels:
+  1: ["TG530 ZL NAT", "TG91 WW", "TG95 Pacific", "TG93 Nordamer.",
+      "TG53020 XLX626", "TG53029 XLX299", "TG53050 XLX751", "TG53099 XLX750"]
+  2: ["TG9 Lokal", "TG8 Regional", "TG5301 ZL1 Reg", "TG5302 ZL2 Reg",
+      "TG53060 TAUPO", "TG53021 IFROAR"]
+
+# Netzspezifisches TG-Profil (Vorrang vor dmr_channels/_by_region):
+# ZL-TRBO ist ein DMR-MARC/cBridge-Netz (kein BrandMeister!) mit statisch
+# provisionierten TGs. TS2: TG530 ZL-nationwide + TG9 LCL (Master + Peers),
+# TS1: TG8 ZK (AREC nationwide, vorrangig Notfunk), TG1 WW-Calling
+# (max. 2 min!), TG13 WWE, UAE1/2 als Ueberlauf fuer laengere internat. QSOs.
+# Hinweis radioid.net: "You Must Have ARS Disabled Within Your Radio"
+# (betrifft Motorola-Geraete, nicht das D890UV).
+dmr_channels_by_network:
+  ZL-TRBO:
+    1: ["TG1 WW-Call", "TG13 WWE", "TG8 Regional", "TG113 UAE1", "TG123 UAE2"]
+    2: ["TG530 ZL NAT", "TG9 Lokal", "TG5 VK-ZL Reg"]
+
+# ----------------------------------------------------------------------------
+# "Nachhause funken": je BrandMeister-DMR-Relais eine Extra-Zone "<CALL>-DL"
+# mit den DL/SH-TGs auf TS1 (Wide-Area-Slot). Moeglich, weil BM-Relais
+# beliebige TGs dynamisch aufmachen – auf ZL-TRBO NICHT (statisch
+# provisioniert). Die DL-Zonen landen in keiner Scanliste (gezieltes QSO).
+# ----------------------------------------------------------------------------
+dmr_channels_home:
+  enabled: true
+  networks: ["BrandMeister"]
+  slot: 1
+  zone_suffix: "-DL"
+  talkgroups:
+    - "TG262 DL"
+    - "TG2622 HH-SH"
+    - "TG26220 GrHH"
+    - "TG26222 OH-Nord"
+    - "TG26228 OH-Sued"
+    - "TG26229 SH-Sued"
+    - "TG26224 ElbeWes"
+    - "TG26225 AFU-N"
+    - "TG26226 Netz-N"
+    - "TG26237 Nordsee"
+    - "TG26201 Marine"
+    - "TG91 WW"
+    - "TG92 Europa"
+    - "TG9 Lokal"
+    - "TG8 Regional"
+
+# ----------------------------------------------------------------------------
+# DMR-Empfangsgruppen -> DMRReceiveGroupCallList.CSV
+# ----------------------------------------------------------------------------
+rx_group_lists:
+  # - name: "TG Regional"
+  #   members: ["TG5301 ZL1 Reg", "TG5302 ZL2 Reg"]   # Namen aus contacts[]
+
+# ----------------------------------------------------------------------------
+# Pi-Star / MMDVM DMR-Hotspot(s) -> eigene Zonen, minimale Sendeleistung.
+# Liste: je Eintrag eine Zone. Erster Eintrag traegt die gemeinsamen
+# Hardware-Defaults als YAML-Anker (&hs) – folgende Zonen erben sie per
+# Merge-Key (<<: *hs) und ueberschreiben nur name/talkgroups.
+# rx_freq/tx_freq: an die eigene Pi-Star-Frequenz anpassen!
+#   Simplex-Hotspot (Radio->Hat auf einer Freq): slots: [2]
+#   Duplex-Hat (MMDVM Dual): rx/tx getrennt + slots: [1, 2]
+# ----------------------------------------------------------------------------
+hotspot:
+  - &hs                            # Zone 1: NZ-TGs
+    enabled: true
+    name: "PISTAR"                 # Zonenname + Kanal-Praefix
+    rx_freq: 438.800               # MHz – eigene Hotspot-Frequenz eintragen!
+    tx_freq: 438.800               # = rx_freq bei Simplex
+    color_code: 1                  # muss zum Pi-Star-Setup passen
+    slots: [2]                     # Timeslots fuer die Kanaele
+    power: "low"                   # minimale Sendeleistung (low/mid/high/turbo)
+    rx_group_all: true             # RX-Gruppe "RX <name>" mit allen TGs unten
+    talkgroups:
+      - "TG530 ZL NAT"
+      - "TG5301 ZL1 Reg"
+      - "TG5302 ZL2 Reg"
+      - "TG5303 ZL3 Reg"
+      - "TG5304 ZL4 Reg"
+      - "TG9 Lokal"
+      - "TG8 Regional"
+      - "TG91 WW"
+      - "TG95 Pacific"
+      - "TG93 Nordamer."
+      - "TG53020 XLX626"
+      - "TG53021 IFROAR"
+      - "TG53029 XLX299"
+      - "TG53050 XLX751"
+      - "TG53060 TAUPO"
+      - "TG53099 XLX750"
+  - <<: *hs                        # Zone 2: "nachhause" – DL/Kiel-TGs,
+    name: "PISTAR-DL"              # gleiche Hotspot-Frequenz & Settings
+    talkgroups:
+      - "TG262 DL"
+      - "TG9 Lokal"
+      - "TG8 Regional"
+      - "TG91 WW"
+      - "TG92 Europa"
+      - "TG2622 HH-SH"
+      - "TG26220 GrHH"
+      - "TG26222 OH-Nord"
+      - "TG26228 OH-Sued"
+      - "TG26229 SH-Sued"
+      - "TG26224 ElbeWes"
+      - "TG26225 AFU-N"
+      - "TG26226 Netz-N"
+      - "TG26237 Nordsee"
+      - "TG26201 Marine"
+      - "TG265112 Notfunk"
+      - "TG263112 HiOrg"
+      - "TG263113 Wetter"
+      - "TG9112 EMCOM-EU"
+      - "TG26200 TAC1"
+      - "TG26299 TAC2"
+      - "TG26233 TAC3"
+      - "TG26266 TAC4"
+
+# ----------------------------------------------------------------------------
+# Kanäle / Zonen / Scanlisten manuell (werden vom Generator derzeit NICHT
+# gelesen – Kanaele entstehen aus der Maske + den automatischen Bloecken)
+# ----------------------------------------------------------------------------
+channels: []
+zones: []
+scan_lists: []
+
+# ----------------------------------------------------------------------------
+# AP 6 – RX-Empfangsdienste (nur Empfang, Senden immer gesperrt)
+# UKW-Rundfunk/Flugfunk kommen aus data/fm_broadcast_nz.csv bzw.
+# data/airband_nz.csv und werden per Distanz zur Region gefiltert.
+# Marine: internationale Kanaele (data/marine.csv) – Whanganui = Kuestenlage.
+# ----------------------------------------------------------------------------
+fm_broadcast: []
+airband:
+  channels: []
+  zones: []
+marine: []
+
+# ----------------------------------------------------------------------------
+# AP 5 – Lizenzfreie Dienste.
+# NZ: PRS/UHF-CB (80 Kanaele, 476.425–477.4125 MHz, GURL-Plan 2011).
+# Freenet/PMR446/LPD433 sind EU-Dienste -> in NZ deaktiviert.
+# Lizenzfrei-Kanaele stehen am ANFANG der Kanalliste. Standard ist RX-only;
+# tx_allowed: true schaltet TX fuer den Dienst frei (siehe Hinweis bei prs).
+# ----------------------------------------------------------------------------
+license_free:
+  prs:
+    enabled: true                  # 80 Kanaele, 476.425–477.4125 MHz (NZ GURL)
+    tx_allowed: true               # TX frei (kein PTT Prohibit).
+                                   # Hinweis: PRS-GURL deckt Funken auf diesen
+                                   # Kanaelen ab, fordert aber zertifizierte
+                                   # Geraete – Nutzung auf eigene Verantwortung.
+    power: "mid"                   # PRS-Limit ~5 W -> nicht Turbo
+                                   # (low/mid/high/turbo)
+  freenet:
+    enabled: false                 # EU 149 MHz – in NZ nicht zugelassen
+  pmr446:
+    enabled: false                 # EU 446 MHz – in NZ nicht zugelassen
+  lpd433:
+    enabled: false                 # EU 433 MHz – in NZ nicht zugelassen
+
+# ----------------------------------------------------------------------------
+# Satelliten -> eigene Zone "SATELLIT" (global, positionsunabhaengig)
+# ----------------------------------------------------------------------------
+satellites:
+  enabled: true                      # ISS, SO-50, AO-9x, AO-27, NOAA APT
+
+# ----------------------------------------------------------------------------
+# Wettersonden (RX-only, 400-406 MHz) -> eigene Zone "SONDE".
+# NZ-Startorte in data/radiosonde.csv: Whenuapai (AKL), Paraparaumu (WN).
+# ----------------------------------------------------------------------------
+radiosonde:
+  enabled: true
+
+# ----------------------------------------------------------------------------
+# APRS -> APRS.CSV
+# ZL-APRS-Nationalfrequenz ist 144.575 MHz (NICHT 144.800 wie in EU!).
+# Mobile-Pfad-Empfehlung zlaprs: WIDE1-1,WIDE2-1.
+# ----------------------------------------------------------------------------
+aprs:
+  enabled: true
+  callsign: "DL9FHX"                 # "Your Call Sign"
+  ssid: 7                            # "Your SSID" (7 = portabel/handlich)
+  freq_mhz: 144.575                  # ZL National APRS Frequency!
+  digi_path: "WIDE1-1,WIDE2-1"       # ZL-Empfehlung fuer mobile Stationen
+  symbol_table: "/"                  # APRS Symbol Table
+  icon: ">"                          # Map Icon: ">" Auto, "<" mobil
+  tocall: "APAT51"                   # Geraete-ID fuer aprs.fi (AnyTone)
+  comment: "DL9FHX D890UV"           # Beacon-Text
+  manual_tx_interval_s: 40           # Manual TX Interval[s]
+  auto_tx_interval_s: 0              # 0 = kein Auto-Beacon (empfohlen)
+  # dmr_aprs_tg: ???                # ZL BM-DMR-APRS-TG nicht verifiziert ->
+                                     # bei Bedarf ZL-DMR-Community fragen
+  fixed_location: true               # vom Geraet rueckgelesen (User manuell
+                                     # aktiviert); lat/lon = Whanganui
+  tx_power: 3                        # "Transmit Power" – Geraet-Wert
+  # message_types: alle 9 aktiv (Geraet-Wert) – POSITION, MIC-E, OBJECT,
+  #   ITEM, MESSAGE, WX REPORT, NMEA REPORT, STATUS REPORT, OTHER
+  lat: -39.93                        # Whanganui
+  lon: 175.05
+
+# ----------------------------------------------------------------------------
+# Signalisierung / Tonrufe
+# ----------------------------------------------------------------------------
+signaling:
+  dtmf: []
+  tone2: []
+  tone5: []
+  mdc1200: []
+
+# ----------------------------------------------------------------------------
+# NXDN -> NX*.CSV
+# ----------------------------------------------------------------------------
+nxdn:
+  settings: {}
+  contacts: []
+  talk_groups: []
+  rx_group_lists: []
+  state_messages: []
+  encryption: []
+
+# ----------------------------------------------------------------------------
+# Roaming / GPS-Roaming
+# ----------------------------------------------------------------------------
+roaming:
+  channels: []
+  zones: []
+  gps_zones: []
+
+gps_roaming:
+  enabled: true                      # DMR-Relais automatisch per GPS waehlen
+  radius_m: 15000
+  max_zones: 32
+
+# ----------------------------------------------------------------------------
+# Verschlüsselung (keine echten Schlüssel committen!)
+# ----------------------------------------------------------------------------
+encryption:
+  normal: []
+  aes: []
+  arc4: []
+
+# ----------------------------------------------------------------------------
+# Geräteeinstellungen
+# ----------------------------------------------------------------------------
+settings:
+  aprs: {}
+  alert_tones: {}
+  hotkeys: {}
+  sms_templates: []
+  passthrough: {}
+
+# ----------------------------------------------------------------------------
+# Ausgabe / Export – geht bei --config automatisch nach export/<config-name>/
+# ----------------------------------------------------------------------------
+output:
+  dir: "export"
+  date_prefix: true
+  charset: "utf-8"

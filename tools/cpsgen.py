@@ -849,6 +849,35 @@ def gen_csvs(selected, cfg, outdir):
                                cc=e.get("color_code", 1), slot=slot,
                                rx_group=rxg)
                         first_ch = False
+                # Heimat-Zone "<CALL>-DL": BM-Relais machen beliebige TGs
+                # dynamisch auf -> DL/SH-TGs auch auf NZ-Relais nutzbar
+                # ("nachhause funken"). Auf ZL-TRBO nicht moeglich (statisch
+                # provisioniert) -> nur fuer Netze in dmr_channels_home.
+                home = cfg.get("dmr_channels_home") or {}
+                if (home.get("enabled") and
+                        (e.get("network") or "") in
+                        set(home.get("networks") or [])):
+                    zdl = norm_name(f"{z}{home.get('zone_suffix', '-DL')}")[:13]
+                    rxgdl = norm_name(f"RX {zdl}")[:16]
+                    rx_groups.setdefault(rxgdl, set())
+                    slot_h = home.get("slot", 1)
+                    for tgname in home.get("talkgroups") or []:
+                        c = contacts.get(tgname)
+                        if not c:
+                            continue
+                        rx_groups[rxgdl].add(tgname)
+                        ct_name = {"group_call": "Group Call",
+                                   "private_call": "Private Call",
+                                   "all_call": "All Call"}[
+                                       c.get("call_type", "group_call")]
+                        cname = norm_name(f"{zdl}-{c['id']}")[:16]
+                        # kein Scan: DL-Zone nur fuer gezieltes QSO
+                        add_ch(svc, zdl, cname, e["rx_freq"], e["tx_freq"],
+                               "D-Digital", scan_in=False,
+                               contact=c["name"],
+                               call_type=ct_name, tgid=c["id"],
+                               cc=e.get("color_code", 1), slot=slot_h,
+                               rx_group=rxgdl)
             elif svc == "satellite":
                 # Duplex: Downlink RX / Uplink TX (Crossband); CTCSS auf Uplink.
                 # Ohne Uplink (NOAA usw.) -> reiner RX-Kanal.
@@ -1071,6 +1100,14 @@ def gen_csvs(selected, cfg, outdir):
         apcol("APRS Auto TX Interval[s]", aprs.get("auto_tx_interval_s", 0))
         apcol("Transmission Frequency [MHz]", freq)
         apcol("APRS TG", aprs.get("dmr_aprs_tg", 262994))
+        # vom Geraet verifizierte Werte (manuell eingestellt + rueckgelesen):
+        apcol("Transmit Power", aprs.get("tx_power", 0))
+        msgtypes = aprs.get("message_types") or [
+            "POSITION", "MIC-E", "OBJECT", "ITEM", "MESSAGE",
+            "WX REPORT", "NMEA REPORT", "STATUS REPORT", "OTHER"]
+        for mt in ("POSITION", "MIC-E", "OBJECT", "ITEM", "MESSAGE",
+                   "WX REPORT", "NMEA REPORT", "STATUS REPORT", "OTHER"):
+            apcol(mt, 1 if mt in msgtypes else 0)
         if aprs.get("fixed_location"):
             apcol("Fixed Location Beacon", 1)
             la, lo = float(aprs.get("lat", 0)), float(aprs.get("lon", 0))
