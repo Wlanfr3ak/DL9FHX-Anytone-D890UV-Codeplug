@@ -119,3 +119,30 @@ Workaround: Scanlisten binaer in ein gespeichertes .rdt injizieren.
   Einzelimport aller CSVs, ohne Scanlisten)
 - Member- und Prio-Namen werden gegen die Kanalnamen im .rdt aufgeloest
 - OUT.rdt danach in der CPS oeffnen, Scanlisten pruefen, aufs Geraet
+
+
+## anytone_proto.py – direkter Geraete-Zugriff ohne CPS (Linux-tauglich)
+
+Komplettes Lesen/Schreiben des Geraets in reinem Python (pyserial),
+plattformunabhaengig. Protokoll + Memory-Map: `docs/protokoll.md`.
+
+    pip install pyserial
+
+    python tools/anytone_proto.py info                  # Identify
+    python tools/anytone_proto.py backup backup.img     # Vollbackup
+    python tools/anytone_proto.py restore backup.img --dry-run
+    python tools/anytone_proto.py restore backup.img
+    python tools/anytone_proto.py read 0x3500000 0x200 settings.bin
+    python tools/anytone_proto.py segments              # Segmenttabelle
+
+- Port-Auto-Detect per VID:PID 0483:5740; `--port COM3` /
+  `--port /dev/ttyACM0` erzwingt. Linux: Nutzer in Gruppe `dialout`.
+- **Write-Safety eingebaut**: Writes auf die Sektor-Management-Bloecke
+  (+0x3fbf0/+0x3fff0 je 0x40000-Unit) werden hart verweigert — sie
+  factory-resetten das Geraet (auf Hardware belegt, s. protokoll.md).
+- Offline-Selbsttest (kein Geraet noetig):
+  `python tools/test_anytone_proto.py` (18 Checks, Mock-Serial).
+- Hinweis: das Image ist ein **raw Memory-Dump** — das Geraete-Layout
+  (UTF-16, Bitmaps, feste Strides), nicht das .rdt-Dateiformat.
+  Restore ist byte-identisch zurueckschreibbar; logische Edits
+  (Scanlisten/Kanaele im Geraetebild) sind eine spaetere Ausbaustufe.

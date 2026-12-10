@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.21.0 – 2026-12-11
+- **NEU: `tools/anytone_proto.py` — kompletter Geraete-Zugriff ohne CPS,
+  rein Python + pyserial, Linux/macOS/Windows.** Grundlage: qdmr-Fork
+  `ranzbak/qdmr` Branch `d890uv-support` (D890UV-Support, auf Hardware
+  verifiziert; als Referenz geklont unter `~/qdmr-ref`, nicht im Repo).
+  - Wire-Protokoll implementiert: PROGRAM-Handshake (`QX\x06`),
+    Identify (`I`+model+bands+version), 16B-Read/Write-Frames mit
+    Adressen big-endian + Summen-Checksum + ACK 0x06, END/Reboot.
+    Serial: 115200 8N1, VID:PID 0483:5740 (STM32-VCP), Port-Auto-Detect.
+  - Kommandos: `info`, `backup` (bitmap-getriebener Voll-Dump in
+    D890IMG1-Image mit SHA256-Manifest), `restore` (sortiert zurueck,
+    `--dry-run`), `read`, `write --force`, `segments`.
+  - **Write-Safety eingebaut** (aus D890UV-PORT-PLAN.md, auf Hardware
+    belegt): Writes auf die Sektor-Management-Bloecke +0x3fbf0/+0x3fff0
+    jeder 0x40000-Erase-Unit werden hart verweigert — sie lassen das
+    Geraet werksruecksetzen. Sparse Writes sind sicher (Firmware macht
+    RMW intern; CPS-Capture: max. 0,02 % Unit-Fuellung).
+  - Bitmap-Semantiken: Kontakt-Bitmap INVERTIERT (gesetzt=frei),
+    SMS-Bytemap invertiert byteweise; Scanlisten nur Slots 0–99 valide.
+- **NEU: `tools/test_anytone_proto.py`** — Offline-Selbsttest mit
+  Mock-Serial: 18/18 PASS (Frames, Checksummen, invertierte Bitmaps,
+  Segmentplan-Sortierung+Alignment, Image-Roundtrip, Tail-Guard).
+  Hardware-Verifikation (info/backup/Diff) ist der naechste Schritt,
+  sobald das Geraet eingeschaltet ist.
+- **NEU: `docs/protokoll.md`** — vollstaendige Doku: Frame-Protokoll,
+  Memory-Map (alle Regionen/Strides/Bitmaps), Write-Safety-Regeln,
+  Image-Format, Linux-Hinweise, Verifikationsstand.
+- **`docs/ghidra-re.md` aktualisiert**: Versionscheck-Funktionen
+  praedikat-exakt aus dem Ghidra-Log extrahiert — `FUN_0090d870`
+  akzeptiert V1220/V1230/V1231–V1260/V1320, `FUN_009185d0`
+  V1220/V1230/V1231–V1261/V1320 (Pflicht fuer eigenen .rdt-Writer:
+  V1320 @0 + Trailer). Serializer `FUN_00751630` bestaetigt als
+  ASCII-zentrischer Save-Pfad (V1320 x3). Kreuzreferenzen: der qdmr-
+  Fork verifizierte die Geraete-Adressen gegen CPS-`ModComm.bas`-Gates
+  (5Tone 0x0092f022, 2Tone 0x0092f020, OneKey 0x0092f030, Alarm
+  0x0092f024). Verbleibendes Ghidra-Ziel: `FUN_00751630` voll mappen
+  fuer rein-pythonischen .rdt-Writer (CPS komplett umgehen).
+- **`tools/README.md`**: Abschnitt anytone_proto.py + Test.
+- pyserial als neue Dependency (pip install pyserial).
+
 ## 0.20.0 – 2026-12-11
 - **„Nachhause funken": DL/SH-Zonen auf NZ-BM-Relais** – neue Config-
   Option `dmr_channels_home` (in `codeplug-nz.yaml`): jedes BrandMeister-
