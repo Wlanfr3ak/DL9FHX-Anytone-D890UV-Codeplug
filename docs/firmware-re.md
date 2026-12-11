@@ -402,6 +402,22 @@ geschriebenen Satelliten — die Werks-TLEs im Image sind nur Fallback.
 | `0x200097d8`/`0x200098d0` | QTH-Lat/Lon (doubles) + Hemisphären-Flags |
 | `0x2001f718` | `FUN_08132a48(0x12c0)`-Boot-Ergebnis |
 
+## RE-7: Rätsel-Runde — lose Knoten aufgelöst (2026-12-13)
+
+| Knoten | Lösung |
+|---|---|
+| `FUN_0804ae18` | **TIM-IC-Kanal-Aktivierung**: Kanal `param_2` ∈ {0,4,8,0xc,0x10} → Callback-Triple `0x8120aa5/0x8120b19/0x8120b8d` (IC-IRQ-Handler `FUN_08120720`-Familie) in `param_1[9..c]+0x60/0x64/0x68`, Kanal-Enable-Bits 0x200/0x400/0x800/0x1000 (CCER-Maske). |
+| `FUN_08121614` | **Menü-Item-Resolver**: `DAT_2001ba4f` (Menü-Index 0–0x1b+) → liest konfigurierten Wert aus gecachtem OptionalSettings-Block `0x200151xx` → `DAT_2001ba50/51` (Wert + Anzeige); `FUN_08110160` = enum→Label-Mapper; `param 'T'` = Text-Variante. |
+| `FUN_081112c4` | **Hotkey-Code-Validator**: gültige Spezial-Aktionscodes = **{0x09, 0x0c, 0x12, 0x2e}** (Menü-Navigations-Klasse) — Record & Co. sind normale Einträge der 65er-Tabelle, nicht diese. |
+| `FUN_08132a48(0x12c0)` | **Boot-Orbit-Init**: `_DAT_2001ef00=3`, `0x2001ef08 = 7539.82km * f(0x12c0=4800s=80min)` + 4 Slot-Arrays (`0x2001ef10`+, π/2) — Pass-Fenster-Kalibrierung beim Boot (`FUN_08135434` ← `FUN_081326c8`). |
+| `FUN_0808f550` | **Zone-/Satelliten-Screen-Engine** (Mode-Nibble 4): `DAT_2000c312`/`DAT_20003151` = Listen-Indizes, `DAT_20003120`/`DAT_200030b3` = Prev-Snapshots für Scroll-Diffing; treibt den Lazy-Propagator (`FUN_08055b7c`). |
+| `FUN_08045f0c` | **Flash-Geometrie-Decoder**: (Region, Klasse) → liest OCTOSPI-DCR-Bitfelder `0x46020ce0/0xce4` → Größen 0xbb80 (48 KB), **0xf42400 (16 MiB)**, **0x2dc6c00 (48 MiB)** + dynamische Helfer — die Firmware liest die NAND-Die-Geometrie aus der OCTOSPI-Konfig. |
+| `FUN_0805de40` | Test-Mode-Confirm: `FUN_0811ffa0` ×5 auf `0x814a1c4/0x814a1cc` — **Funktionszeiger-Vtable** (`0x0818b866`, `0x08187e78`, `0x08187f9c`, `0x081561c4`), 7-B-Entries + Delays; `_DAT_2001c65c=0`. |
+| `FUN_08127638` | **Alarm-/Notruf-State-Task**: `DAT_2000f988==DAT_2001490c` (Call vom eigenen Kontakt), `DAT_20005f63` Work-Mode, `FUN_080cb410(0x44/0x10004)` Event-Posts, `DAT_20003096=0x15` Screen-Jump, `DAT_20021607/0x20007f17` Flags-Reset. |
+| `FUN_08127c08` | **Async-Poll-Timeout**: 20-Tick-Countdown auf `DAT_2000f96d` oder `_DAT_2002108e==-2` (Sentinel), `FUN_080b438c(10)` = 10-ms-Sleep. |
+| `FUN_08017dec` | **Flash-Region-Validierer** (~110 Caller — generische CRC/Marker-Prüfung für alle Codeplug-Regionen). |
+| `FUN_0802bc58` | **Zentraler Flash-Reader** (~190 Caller — NAND-Read für alle Daten: Codeplug, Settings, TLEs). |
+
 ## Offene Folgarbeit (priorisiert)
 
 1. ~~Testmodus-Entry~~ → gelöst in RE-3; offen nur physische Pin-Zuordnung

@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.45.0 – 2026-12-13
+- **RE-7: Rätsel-Runde — 11 lose Knoten aufgelöst**
+  (`docs/firmware-re.md`, neue Tabelle):
+  - `FUN_0804ae18` = TIM-IC-Kanal-Aktivierung (4 Kanäle, Callback-Triple
+    `0x8120aa5/b19/b8d`, CCER-Maske).
+  - `FUN_08121614` = Menü-Item-Resolver (`DAT_2001ba4f` Index → Werte aus
+    `0x200151xx` OptionalSettings-Cache → Anzeige).
+  - `FUN_081112c4` = Hotkey-Validator: Spezialcodes **{0x09, 0x0c, 0x12,
+    0x2e}** = Menü-Navigations-Klasse.
+  - `FUN_08132a48(0x12c0)` = Boot-Orbit-Init (7539.82-km-Bahn × 80-min-
+    Fenster, 4 Slot-Arrays `0x2001ef10`+).
+  - `FUN_08045f0c` = Flash-Geometrie-Decoder (OCTOSPI-DCR → **16 MiB /
+    48 MiB** Die-Größen).
+  - `FUN_0805de40` = Test-Confirm: schreibt Funktionszeiger-Vtable
+    (`0x814a1c4`/`0x814a1cc`, Entries 0x0818b866/0x08187e78/…).
+  - `FUN_08127638` = Alarm-State-Task (eigener-Kontakt-Check, Event-Posts,
+    Screen-Jump 0x15); `FUN_08127c08` = Async-Poll-Timeout (20 Ticks).
+  - `FUN_0808f550` = Zone-/Satelliten-Engine (Scroll-Diffing-Snapshots).
+  - `FUN_08017dec` = generischer Region-Validierer (~110 Caller);
+    `FUN_0802bc58` = zentraler NAND-Reader (~190 Caller).
+
 ## 0.44.0 – 2026-12-13
 - **RE-6: Satelliten-Propagator komplett gelöst** (`docs/firmware-re.md`):
   - **Callchain**: `FUN_0808f550` (Satelliten-Screen) → `FUN_08055b7c`
