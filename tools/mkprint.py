@@ -132,6 +132,61 @@ def main():
         ("RX MHz", lambda e: f"{e.get('rx_freq',0):.4f}"),
         ("km", lambda e: e.get("dist_km",""))])
 
+    # --- DMR-Talkgroups im Codeplug -----------------------------------
+    # getrennt: BrandMeister NZ / BrandMeister DE ("Nachhause", -DL-Zonen)
+    # / ZL-TRBO NZ (statisch provisioniert). TG-Nr aus contacts[].
+    tg_by_name = {}
+    for c in cfg.get("contacts") or []:
+        tg_by_name[c["name"]] = c["id"]
+
+    def tg_rows(names, slot):
+        return [{"tg": tg_by_name.get(n, "?"), "name": n, "slot": slot}
+                for n in names]
+
+    tg_cols = [("TG", lambda e: e["tg"]),
+               ("Name (Display)", lambda e: e["name"]),
+               ("Timeslot", lambda e: f"TS{e['slot']}")]
+
+    tg_secs = []
+    bm_nz = cfg.get("dmr_channels") or {}
+    rows = tg_rows(bm_nz.get(1, []), 1) + tg_rows(bm_nz.get(2, []), 2)
+    tg_secs.append("<h3>BrandMeister NZ <span class=n>(pro BM-Relais als "
+                   "Kanäle; dynamisch aufmachbar)</span></h3>"
+                   + table(rows, tg_cols))
+
+    home = cfg.get("dmr_channels_home") or {}
+    if home.get("enabled"):
+        rows = tg_rows(home.get("talkgroups") or [], home.get("slot", 1))
+        # -DL-Zonen = BrandMeister-Relais im gebauten Plug
+        sfx = home.get("zone_suffix", "-DL")
+        bm_relays = sorted({(e.get("callsign") or e["name"].split()[0]) + sfx
+                            for e in by_svc.get("dmr", [])
+                            if e.get("network") == "BrandMeister"})
+        tg_secs.append("<h3>BrandMeister Deutschland – „Nachhause\"-Zonen "
+                       "<span class=n>(je BM-Relais eine Zone "
+                       "<code>&lt;CALL&gt;%s</code>, TS%d)</span></h3>"
+                       % (sfx, home.get("slot", 1))
+                       + table(rows, tg_cols)
+                       + "<div class=tgnote>Zonen (%d): %s — zusätzlich "
+                       "die Hotspot-Zone <b>PISTAR-DL</b> (eigener Pi-Star, "
+                       "RX/TX 438.800 MHz, low power): dieselben TGs <i>plus</i> "
+                       "TG265112 Notfunk, TG263112 HiOrg, TG263113 Wetter, "
+                       "TG9112 EMCOM-EU, TAC1–4 (TG26200/26299/26233/26266)</div>"
+                       % (len(bm_relays), ", ".join(bm_relays)))
+
+    trbo = (cfg.get("dmr_channels_by_network") or {}).get("ZL-TRBO") or {}
+    if trbo:
+        rows = tg_rows(trbo.get(1, []), 1) + tg_rows(trbo.get(2, []), 2)
+        trbo_relays = sorted({e.get("callsign") or e["name"].split()[0]
+                              for e in by_svc.get("dmr", [])
+                              if e.get("network") == "ZL-TRBO"})
+        tg_secs.append("<h3>ZL-TRBO NZ <span class=n>(statisch provisioniert "
+                       "– keine anderen TGs möglich!)</span></h3>"
+                       + table(rows, tg_cols)
+                       + "<div class=tgnote>TRBO-Relais im Plug (%d): %s</div>"
+                       % (len(trbo_relays), ", ".join(trbo_relays)))
+    tg_section = ("<h2>DMR-Talkgroups im Codeplug</h2>" + "".join(tg_secs))
+
     # --- Stufe 1: Karte als PNG rendern (Leaflet druckt nicht zuver-
     # laessig -> Screenshot im Headless-Modus, dann als <img> einbetten)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -220,6 +275,10 @@ L.circleMarker([{HOME[0]},{HOME[1]}],{{radius:9,color:'#2e7d32',weight:4,
  .toprow .right {{ flex:0 0 auto; }}
  .legend {{ font-size:8pt; margin-top:1mm; text-align:center; }}
  .sw {{ display:inline-block; width:9px; height:9px; border-radius:50%; margin:0 4px 0 10px; vertical-align:-1px; }}
+ h3 {{ font-size:9.5pt; margin:3mm 0 1mm; }}
+ h3 .n {{ color:#777; font-weight:400; font-size:8pt; }}
+ .tgnote {{ font-size:8pt; color:#444; margin:0.5mm 0 2mm; }}
+ .tgbrk {{ break-before: page; }}
 </style></head><body>
 <h1>AnyTone D890UV – Codeplug Neuseeland Nordinsel</h1>
 <div class=sub>DL9FHX · Standort Whanganui (RF70, −39.93/175.05) ·
@@ -240,6 +299,8 @@ Entfernungen = Luftlinie in km · Stand 2026-12-11 · Modus 0 (TX: VHF 136–174
 </div>
 </div>
 {''.join(secs)}
+<div class=tgbrk></div>
+{tg_section}
 </body></html>"""
 
     hp = OUT/"codeplug-uebersicht.html"

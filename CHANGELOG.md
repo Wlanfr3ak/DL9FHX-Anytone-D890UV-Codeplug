@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.24.0 – 2026-12-11
+- **PDF: neue Sektion „DMR-Talkgroups im Codeplug"** (Nutzerwunsch,
+  eigene Seite am Ende) — drei getrennte Tabellen mit TG-Nr/Name/Slot:
+  1. **BrandMeister NZ** (`dmr_channels`: TS1 nationale/globale TGs +
+     XLX-Bridges, TS2 lokale/regionale) — pro BM-Relais als Kanaele,
+     dynamisch aufmachbar
+  2. **BrandMeister Deutschland** (`dmr_channels_home`: 15 DL/SH-TGs auf
+     TS1) — inkl. Liste der 11 `-DL`-Zonen (ZL1AFZ/ZL1CNM/ZL1CZ/ZL1OZ/
+     ZL1TPD/ZL2AB/ZL2AUS/ZL2KB/ZL2KJB/ZL2WB/ZL2WL) + Hinweis auf
+     PISTAR-DL (Superset: + TG265112 Notfunk, TG263112/3 HiOrg/Wetter,
+     TG9112 EMCOM-EU, TAC1–4)
+  3. **ZL-TRBO NZ** (`dmr_channels_by_network`: TS1 TG1/13/8/UAE1/2,
+     TS2 TG530/9/5) — statisch provisioniert, mit Liste der 10 TRBO-
+     Relais im Plug (inkl. ZL2JA Wanganui)
+- Konsistenz gegen Geraet-Backup verifiziert: 12 `-DL`-Zonen auf dem
+  Geraet = 11 BM-Relais-Zonen + PISTAR-DL (Hotspot) — kein Drift.
+- TG-Nummern werden aus `contacts[]` aufgeloest (nicht hardcodiert).
+
 ## 0.23.2 – 2026-12-11
 - **Write-Pfad end-to-end auf Hardware validiert** — ungeplant, aber im
   bestmoglichen Versuchsaufbau: ein als Dry-Run gedachter Lauf stellte
