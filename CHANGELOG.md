@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.33.1 – 2026-12-12
+- Neu: `docs/wilde-todo.md` — Blue-Sky-Ideenliste aus der RS41-/DMR-
+  Diskussion (SDR-Pfade, Earphone-Experiment, NAND-Recording-RE,
+  bewertete Sackgassen inkl. Begruendung). Kein Roadmap-Inhalt.
+
 ## 0.33.0 – 2026-12-12
 - **Phase 3-HW auf Hardware bestanden** (Geraet DL9FHX, FW V100):
   (1) **No-op-Write** — 8122/8123 16B-Bloecke byte-exakt verifiziert
