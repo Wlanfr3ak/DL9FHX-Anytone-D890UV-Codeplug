@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.29.1 – 2026-12-11
+- **Doku: Vendor-Paket `Downloads/D890UV_V1.04` gesichtet und ausgewertet.**
+- **Boot-Logo (Verkäufer-Logo) — Erhalt strukturell garantiert + wie es
+  funktioniert** (neuer WRITE-SAFETY-Punkt 6 in protokoll.md): Startlogo/
+  UI-Bitmaps/Fonts liegen in einem separaten Grafikspeicher, beschreibbar
+  nur im dedizierten UPDATE-MODE (PTT+PF2) via „Firmware and Icon Update"
+  mit `.spi`-Paketen. Normale CPS-Sessions und unsere Pipeline adressieren
+  diesen Speicher nie. Icon-Paketformat (.spi/.CDI/.CDD) analysiert und
+  dokumentiert: zwei Startlogo-Slots („Anytone Start up"/„Welcome Start
+  up"), Icon-Version V1.01.
+- `docs/versionen.md`: echte Vendor-Changelogs fuer 1.03/1.04 aus der
+  beigelegten PDF (u. a. erklaert 1.03-Fix „CPS can't show scan list
+  correctly when read a big scan list" unseren ScanList.CSV-Crash).
+- Inventar des Pakets: CPS-Setup 1.04 (= unsere Version), FW 1.04
+  (2026-03-05/07), NR-Board V112, BT 1024, SCT3288-Basiband-Updater,
+  STM-VCP-Treiber, Handbuecher, JSON→CSV-Konverter (Vendor-Pendant zu
+  unserem radioid.net-Pfad — wir machen die Konversion in Python).
+
 ## 0.29.0 – 2026-12-11
 - **NEU: `tools/flashimg.py` — Codec logisches Modell ↔ Flash-Bytes**
   (Phase 1+2a des CPS-Ersatzes). Decoder parst alle Objekt-Regionen eines

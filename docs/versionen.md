@@ -26,8 +26,8 @@ Dateiformat-Version.
 
 | Release | Datum | Highlights | Relevanz für uns |
 |---|---|---|---|
-| 1.03 | – | Auslieferungsstand vieler Geräte | – |
-| **1.04** | – | **unser Gerät**; bekannte Bugs: Online-Alert-Group-Call kaputt, fehlende TZ +9:30/+10:30, Scan-Group-Limit 50 | **fest pinnt** |
+| 1.03 | 2025-12-25 | Vendor-Changelog (liegt in `Downloads/D890UV_V1.04`): NOAA ins Hauptmenü; ARC4-Fix; MDC1200-Deviations-Fix; TX-Preamble CPS↔Gerät; **Fix „CPS can't show scan list correctly when read a big scan list"** (erklärt unseren ScanList.CSV-Crash); CPS-1.03 | – |
+| **1.04** | 2026-03-07 | Vendor-Changelog: Freq-Step-Taste; APRS/NR-Versionsinfo; APRS-Prompt-Fix; SubSpk-in-TX-Mute; VHF-RX bei AM-Fix; APRSDroid-Beacon-Fix; Auto-Backlight im Scan; **„Last Call shows callsign"-Fix**; UTC+0-Datum-Fix; NXDN-SMS-Reply-Delay; eigener AM-Freq-Step; Repeater-Whitelist-Option. NR-Board V112, Icon V1.01, SCT3288 V3_01_01A6, BT 10024 | **fest pinnt** |
 | 1.05 stable | 2026-05-21 | DMR-only; Scan-Groups 50→**100**; analog APRS-RX; TZ +9:30/+10:30 ergänzt (NZ-relevant!); DTMF VFO B; NR-Board-Recovery PF1+PF3 | Memory-Map offenbar gleich (dmr-tools v1.05-Map matcht qdmr), aber **nicht verifiziert** → Write-Whitelist bleibt V100-only |
 | 1.06c β | 2026-09-21 | DMR+NXDN; CPS „Tool → JSON Data Import/Export" für Optional Settings über D878UV/878UVII/D578UV/D168UV/D890UV | Beta; NXDN nur mit passender Hardware |
 

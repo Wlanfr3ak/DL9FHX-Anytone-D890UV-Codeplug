@@ -147,6 +147,37 @@ Verwaltung) und gilt unabhaengig von der Firmware.
 5. **Stun/Kill-Guard**: ist LocalInfo `+0x00` oder `+0x01` non-zero, darf
    **kein END** gesendet werden (END wuerde das Flag loeschen und
    LocalInfo erasen/rewriten) — Port ohne END schliessen, Power-Cycle.
+6. **Boot-Logo / UI-Grafik niemals anfassen** (Verkäufer-Logo muss
+   erhalten bleiben): Startlogo + UI-Bitmaps + Fonts liegen in einem
+   **separaten Grafikspeicher**, der ausschliesslich im dedizierten
+   UPDATE-MODE (PTT+**PF2** beim Einschalten, Display zeigt „UPDATE MODE")
+   über CPS → Tool → „Firmware and Icon Update" mit `.spi`-Paketen
+   beschrieben wird. Weder die CPS im normalen Modus noch unsere
+   Pipeline adressiert diesen Speicher jemals; er ist in keinem
+   bitmap-markierten Segment. Solange wir UPDATE-MODE nie betreten (und
+   wir betreten ihn nie), ist das Logo strukturell sicher.
+
+### Icon-Paket-Format (aus `D890UV_ICON_V101.*` analysiert)
+
+- **`.spi`** (14 B): Update-Deskriptor — u32 `0x20` (Typ/Flash-Page),
+  u16 Typ (`0x20`=Icon, FW-Pakete `0x01`), u32 Payload-Grösse; FW-`.spi`
+  hängt Modell-/Versionsstrings an („D890UV  V100" — matcht unsere
+  FW-Whitelist).
+- **`.CDI`**: Datei-Index, Einträge je ~0x116 B: Name (teilweise GBK-
+  Chinesisch: 图标.bin = Icon, 图标(选中) = „Icon (ausgewählt)"),
+  u32 Zieladresse + Grösse. Inhalt des V1.01-Pakets: `anytone.bin`
+  (Anytone-Startlogo) + Welcome-Startlogo, UI-Bitmaps (Inbox, Entwurf,
+  call_log, Roaming, NOAA, GPS …) und die Display-Fonts
+  (`UNICODE_ALL_12/16.bin`, `LATIN_UNICODE.bin`).
+- **`.CDD`**: Payload, alle `.bin` concatenated (4,2 MB — passt in
+  keinen MCU-Flash-Bereich unserer Memory-Map, weitere Bestätigung
+  für „separater Grafikspeicher"). FW-`.CDD` beginnt mit einer ARM-
+  Cortex-M-Vektortabelle (SP `0x20025ed8`, Reset `0x0800c24d`,
+  Flash-Basis `0x08000000`).
+- Es gibt **zwei Startlogo-Slots** („Anytone Start up" / „Welcome Start
+  up" laut Icon-Update-Anleitung) — das Verkäufer-Logo ersetzt eines
+  davon. Icon-Version unseres Pakets: **V1.01** (lt. FW-Changelog bei
+  1.03/1.04 unverändert).
 
 ## Memory-Map (Geraet, nicht .rdt!)
 
