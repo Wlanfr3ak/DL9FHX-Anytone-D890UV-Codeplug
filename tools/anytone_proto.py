@@ -12,25 +12,47 @@ Protokoll-Quelle (verifiziert gegen Hardware durch den qdmr-Fork):
   - lib/d890uv_codeplug.hh/cc   Memory-Map des Geraets
   - D890UV-PORT-PLAN.md         Write-Safety-Regeln (siehe unten)
 
-Wire-Protokoll (115200 8N1, USB CDC ACM, VID:PID 0483:5740):
+Wire-Protokoll (USB CDC ACM, VID:PID 0483:5740; Baud ist bei nativem CDC
+ohne Belang — anytone-cps nutzt 921600, qdmr 115200, wir 115200):
   1. Host -> "PROGRAM"          Geraet -> "QX\\x06"         (Programm-Modus)
-  2. Host -> "\\x02"            Geraet -> 'I'+model[7]+bands+version[6]+'\\x06'
-  3. Read  je 16B: Host -> 'R'+addr(BE u32)+0x10
-                    Geraet -> 'W'+addr(BE)+0x10+data[16]+sum+0x06  (24 B)
+  2. Host -> "\\x02"            Geraet -> 'I'+model[7]+band+version+trailer
+                                (16 B: "ID890UV\\x00" + Byte8=Band/Mode-Code
+                                + "V100" + 00 00 + 06)
+  3. Read: Host -> 'R'+addr(BE u32)+len(1B, 0x10..0xf0)
+           Geraet -> 'W'+addr(BE)+len+data[len]+sum+0x06  (len+8 B)
+           len wird beim Connect ausgehandelt: bis 0xf0 (240 B), Fallback
+           0x10 (codeplug-studio #793). Write bleibt IMMER 0x10 — breitere
+           Write-Frames desynchronisieren das Geraet (Hardware-belegegt).
   4. Write je 16B: Host -> 'W'+addr(BE)+0x10+data[16]+sum+0x06 (24 B)
-                    Geraet -> 0x06 (1 B ACK)
-  5. Host -> "END"              Geraet -> 1 B, dann Reboot
-  sum = Summe der Bytes addr+size+data (21 Bytes) mod 256.
+                    Geraet -> 0x06 (1 B ACK); lock-step, nie pipelinen
+  5. Host -> "END"              Geraet -> 0x06, dann Reboot; USB enumeriert
+                                nach ~20+ s Boot neu
+  sum = Summe der Bytes addr+size+data mod 256 (ohne Opcode/Trailer).
 
-WRITE-SAFETY (aus D890UV-PORT-PLAN.md, auf Hardware belegt):
+SESSION-SEMANTIK (codeplug-studio, aus Emulator-Laeufen der echten
+V1.05-Firmware — flash-sectors.md / protocol.md):
+  - Erstes 'W' in eine Erase-Unit loescht deren NICHT-live Haelfte; END
+    promoted markierte Haelften zu live. Es gibt KEIN explizites Commit.
+  - Ein 'R' nach dem ersten 'W' verhindert die Markierung der Unit; ein 'R'
+    als letzter Befehl vor END laesst END den Commit-Walk komplett
+    ueberspringen. Daher: in einer Schreib-Session NIEMALS lesen.
+  - In-Session-Reads liefern FLASH (Pre-Write-Bytes) — Readback-Verify in
+    derselben Session ist per Konstruktion ungueltig. Verify laeuft in
+    einer NEUEN Session nach END + Reboot + Re-Enumeration.
+  - Ein 'W' auf dieselbe Adresse wie das vorherige wird ACKed+ignoriert;
+    'W' unter 0x01000000 wird ACKed+fallengelassen (Ausnahme: der spezielle
+    LocalInfo-Pfad 0x04F80000 — nur fuer Range-Change, hier nicht genutzt).
+
+WRITE-SAFETY (qdmr D890UV-PORT-PLAN.md + codeplug-studio i001, Hardware-belegegt):
   - Die zwei 16B-Bloecke an +0x3fbf0 und +0x3fff0 jeder 0x40000-Erase-Unit
     sind Sektor-Management-Metadaten des Geraets. Sie zu schreiben liess ein
     reales Geraet sich mit "Program error please initialise the radio!"
     WERKSRUECKSETZEN. Dieses Tool verweigert solche Writes hart.
-  - Sparse Writes sind sicher: die Firmware macht Read-Modify-Write intern
-    (die CPS selbst schreibt Erase-Units nur zu 0,02 % voll).
-  - Ein Codeplug mit Kanaelen, aber null Zonen, brickt das Geraet
+  - Dieselbe Brick-Meldung hat weitere Ursachen: Kontakt-Index 0xFFFFFFFF
+    im Kanal-Record (+0x14), ein Codeplug mit Kanaelen aber null Zonen
     (bei raw restore nicht erreichbar — der Zustand kam vom Geraet).
+  - Vital-Regionen (Kalibrierung/LocalInfo, 0x04F00000-0x04FFFFFF) werden
+    gelesen, aber NIEMALS geschrieben — restore() ueberspringt sie hart.
 
 CLI:
   python tools/anytone_proto.py info     [--port COM3]
@@ -61,7 +83,8 @@ except ImportError:
 
 VID, PID = 0x0483, 0x5740          # STM32 Virtual COM Port (D890UV)
 BAUD = 115200
-FRAME = 16                         # Payload-Bytes pro Read/Write-Frame
+FRAME = 16                         # Payload-Bytes pro Write-Frame (fest!)
+READ_SIZE_MAX = 0xF0               # Read-Frames bis 240 B (ausgehandelt)
 ERASE_UNIT = 0x40000
 UNIT_TAIL_BLOCKS = (0x3FBF0, 0x3FFF0)   # Sektor-Management — NIEMALS schreiben
 
@@ -92,8 +115,23 @@ FIXED_SEGMENTS = [
     (0x02080000, 0x9000, "Roaming-Kanaele + Roaming-Bitmaps + Roaming-Zonen"),
     (0x01F81000, 0x0200, "VFO A/B Kanal-Records"),
     (0x04A80000, 0x2000, "Satelliten-Config (25 Sats, Kepler-Elemente)"),
+    (0x04B00000, 0x1000, "NXDN-Settings/Keys/StateMSG (+0x000/+0x200/+0x400; CPS liest sie)"),
+    (0x04B80000, 0x4000, "NXDN-RX-Group-Listen + Bitmap (@0x4BA0000)"),
+    (0x18000000, 0x1000, "NXDN-TG/Kontaktliste Kopf (Index/Set/Records/Order @0x18000000+)"),
     # Bewusst NICHT: Callsign-DB @0x07000000+ (riesig, optional) — siehe Doku.
 ]
+
+# Vital-Regionen: werkseitige RF-Kalibrierung + Identitaet. UNWIEDERBRINGLICH
+# wenn verloren — deshalb in jedem Backup doppelt gelesen und verglichen.
+# READ-ONLY fuer immer: restore() ueberspringt diese Adressen hart.
+# (codeplug-studio backup-restore.md / calibration.md, Issue #1288)
+VITAL_UNITS = [
+    (0x04F00000, "vital-tune-a",      "Kalibrierung/Tune-Bank (live)"),
+    (0x04F40000, "vital-tune-b",      "Tune obere Unit — Geraet lenkt auf LocalInfo um (as-returned)"),
+    (0x04F80000, "vital-local-info",  "LocalInfo (live): Serial +0x30, Band/Range-Code +0x03, Stun/Kill +0x00/+0x01"),
+    (0x04FC0000, "vital-local-info-b","LocalInfo obere Unit"),
+]
+VITAL_SIZE = ERASE_UNIT          # je 256 KiB
 
 BITMAP_ADDR = {
     "channels":   (0x03482A00, 4000, False),   # Bit gesetzt = belegt
@@ -117,6 +155,12 @@ class ProtoError(Exception):
     pass
 
 
+class StunKillError(ProtoError):
+    """LocalInfo Stun/Kill-Flag gesetzt: END darf NICHT gesendet werden
+    (END wuerde das Flag loeschen und LocalInfo loeschen/umschreiben).
+    Port wird ohne END geschlossen; Nutzer muss das Geraet power-cyclen."""
+
+
 class D890UV:
     """Serielle Verbindung zum Geraet im PROGRAM-Modus."""
 
@@ -127,8 +171,10 @@ class D890UV:
         self.ser = serial.Serial(port, BAUD, bytesize=8, parity="N",
                                  stopbits=1, timeout=1.0)
         self.info = None
+        self.read_size = FRAME
         self._enter_program()
         self._identify()
+        self._negotiate_read_size()
 
     @staticmethod
     def detect():
@@ -166,33 +212,57 @@ class D890UV:
         if resp[0:1] != b"I" or resp[15] != 0x06:
             raise ProtoError("Identify fehlgeschlagen: %r" % resp)
         model = resp[1:8].split(b"\0")[0].decode("ascii", "replace").strip()
-        bands = resp[8]
+        bands = resp[8]   # Band-/Mode-Code (sanitisierte Kopie von
+                          # LocalInfo+0x03; 0=Commercial Europe …)
         version = resp[9:15].split(b"\0")[0].decode("ascii", "replace").strip()
         if model != "D890UV":
             raise ProtoError("Unerwartetes Geraet: %r (erwartet D890UV)" % model)
         self.info = {"model": model, "bands": bands, "version": version}
 
-    def read_block(self, addr):
-        req = b"R" + struct.pack(">I", addr) + bytes([FRAME])
-        resp = self._xfer(req, 24)
+    def _read_frame(self, addr, size):
+        """Ein Read-Frame mit size Bytes Payload (0x10..0xf0)."""
+        if not (FRAME <= size <= READ_SIZE_MAX) or size % FRAME:
+            raise ProtoError("Read-Framegroesse %d unzulaessig" % size)
+        req = b"R" + struct.pack(">I", addr) + bytes([size])
+        resp = self._xfer(req, size + 8)
         if resp[0:1] != b"W":
             raise ProtoError("Read@%08x: cmd %r" % (addr, resp[0:1]))
         if struct.unpack(">I", resp[1:5])[0] != addr:
             raise ProtoError("Read@%08x: falsche Echo-Adresse" % addr)
-        if resp[5] != FRAME:
-            raise ProtoError("Read@%08x: size %d" % (addr, resp[5]))
-        if sum(resp[1:22]) % 256 != resp[22]:
+        if resp[5] != size:
+            raise ProtoError("Read@%08x: size %d != %d" % (addr, resp[5], size))
+        if sum(resp[1:size + 6]) % 256 != resp[size + 6]:
             raise ProtoError("Read@%08x: Checksumme falsch" % addr)
-        if resp[23] != 0x06:
-            raise ProtoError("Read@%08x: ACK %02x" % (addr, resp[23]))
-        return resp[6:22]
+        if resp[size + 7] != 0x06:
+            raise ProtoError("Read@%08x: ACK %02x" % (addr, resp[size + 7]))
+        return resp[6:size + 6]
+
+    def _negotiate_read_size(self):
+        """Read-Framegroesse aushandeln: 0xf0 probieren, Fallback 0x10.
+
+        Probe gegen eine 16B-Baseline am LocalInfo-Start (codeplug-studio
+        #793). Bei jedem Fehler konservativ 0x10."""
+        self.read_size = FRAME
+        try:
+            base = self._read_frame(0x04F80000, FRAME)
+            big = self._read_frame(0x04F80000, READ_SIZE_MAX)
+            if big[:FRAME] == base:
+                self.read_size = READ_SIZE_MAX
+        except ProtoError:
+            pass
+
+    def read_block(self, addr):
+        return self._read_frame(addr, FRAME)
 
     def read(self, addr, nbytes, progress=None):
         if addr % FRAME or nbytes % FRAME:
             raise ProtoError("Read: addr/size muessen 16-aligned sein")
         out = bytearray()
-        for off in range(0, nbytes, FRAME):
-            out += self.read_block(addr + off)
+        off = 0
+        while off < nbytes:
+            n = min(self.read_size, nbytes - off)
+            out += self._read_frame(addr + off, n)
+            off += n
             if progress and off % 0x1000 == 0:
                 progress(addr + off, nbytes)
         return bytes(out)
@@ -230,6 +300,12 @@ class D890UV:
                 print("WARN: END/Reboot: %s" % e, file=sys.stderr)
         self.ser.close()
 
+    def abandon(self):
+        """Port schliessen OHNE END (Stun/Kill-Guard oder abgebrochene
+        Schreib-Session). Markierte Units bleiben pending, bis eine spaetere
+        Schreib-Session mit END sie committed — kein Datenverlust."""
+        self.ser.close()
+
     # -- Bitmaps ---------------------------------------------------------
     @staticmethod
     def bitmap_bits(buf, count, inverted):
@@ -238,6 +314,21 @@ class D890UV:
             bit = (buf[i // 8] >> (i % 8)) & 1
             bits.append((not bit) if inverted else bool(bit))
         return bits
+
+
+def reconnect(port=None, timeout=90):
+    """Nach END/Reboot: auf USB-Re-Enumeration warten (~20+ s Boot) und eine
+    frische PROGRAM-Session aufbauen."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            if port is None:
+                port = D890UV.detect()
+            return D890UV(port)
+        except (ProtoError, serial.SerialException, OSError):
+            time.sleep(2)
+    raise ProtoError("Geraet nach Reboot nicht wieder enumeriert "
+                     "(%ds Timeout)" % timeout)
 
 
 # ------------------------------------------------------------- Segment-Plan
@@ -365,10 +456,29 @@ def verify_ranges(dev, ranges):
     return bad
 
 
-def backup(dev, path):
+def stun_kill_guard(dev):
+    """LocalInfo +0x00/+0x01 pruefen (Stun/Kill-Flags). Wenn gesetzt: END
+    wuerde das Flag loeschen und LocalInfo loeschen/umschreiben — Session
+    muss OHNE END enden (Power-Cycle durch den Nutzer).
+    (codeplug-studio backup-restore.md, Issue #1288)"""
+    li = dev.read_block(0x04F80000)
+    if li[0] or li[1]:
+        raise StunKillError(
+            "LocalInfo Stun/Kill-Flag gesetzt (+0x00=%02x +0x01=%02x). "
+            "Session wird OHNE END beendet — bitte Geraet aus- und wieder "
+            "einschalten." % (li[0], li[1]))
+
+
+def backup(dev, path, with_vital=True):
+    stun_kill_guard(dev)
     segs, bm = build_segment_plan(dev, lambda m: print("  " + m))
+    if with_vital:
+        segs += [(addr, VITAL_SIZE, "vital:%s — %s" % (name, desc))
+                 for addr, name, desc in VITAL_UNITS]
     total = sum(s[1] for s in segs)
-    print("  %d Segmente, %.1f KB zu lesen" % (len(segs), total / 1024))
+    print("  %d Segmente, %.1f KB zu lesen (read-size %d B)"
+          % (len(segs), total / 1024, dev.read_size))
+    vital_first = {}
     payload = bytearray()
     manifest = {
         "created": datetime.datetime.now().isoformat(timespec="seconds"),
@@ -380,12 +490,24 @@ def backup(dev, path):
     t0 = time.time()
     for n, (addr, size, desc) in enumerate(segs):
         data = dev.read(addr, size)
+        if desc.startswith("vital:"):
+            # Vital = unwiederbringlich: zweites Lesen, Mismatch = laut fail
+            again = dev.read(addr, size)
+            if again != data:
+                raise ProtoError(
+                    "Vital-Unit 0x%08x instabil (zwei Reads verschieden) — "
+                    "KEIN Backup geschrieben!" % addr)
+            vital_first[addr] = hashlib.sha256(data).hexdigest()
         payload += data
         manifest["segments"].append(
             {"addr": addr, "size": size, "desc": desc,
              "sha256": hashlib.sha256(data).hexdigest()[:16]})
         if n % 20 == 0:
             print("  [%3d/%d] 0x%08x +%#x %s" % (n, len(segs), addr, size, desc))
+    if with_vital:
+        for addr, name, _ in VITAL_UNITS:
+            print("  vital %-19s sha256=%s"
+                  % (name, vital_first.get(addr, "?")))
     js = json.dumps(manifest, indent=1).encode()
     with open(path, "wb") as f:
         f.write(MAGIC + struct.pack("<I", len(js)) + js + payload)
@@ -418,15 +540,26 @@ def restore(dev, path, dry_run=False):
     print("  Image: %s v%s, %s, %d Segmente"
           % (manifest["model"], manifest["version"],
              manifest["created"], len(segs)))
-    total = sum(len(d) for _, d, _ in segs)
+    vital_skipped = 0
+    write_segs = []
+    for addr, data, desc in segs:
+        if 0x04F00000 <= addr < 0x05000000 or desc.startswith("vital:"):
+            vital_skipped += 1      # Kalibrierung/LocalInfo NIEMALS schreiben
+            continue
+        write_segs.append((addr, data, desc))
+    if vital_skipped:
+        print("  %d Vital-Segmente uebersprungen (read-only: Kalibrierung/"
+              "LocalInfo werden nie geschrieben)" % vital_skipped)
+    total = sum(len(d) for _, d, _ in write_segs)
     print("  %.1f KB zu schreiben%s" % (total / 1024,
                                         " (DRY RUN)" if dry_run else ""))
     t0 = time.time()
     written = skipped = 0
-    for n, (addr, data, desc) in enumerate(segs):
+    written_ranges = []
+    for n, (addr, data, desc) in enumerate(write_segs):
         if n % 20 == 0:
-            print("  [%3d/%d] 0x%08x +%#x %s" % (n, len(segs), addr,
-                                               len(data), desc))
+            print("  [%3d/%d] 0x%08x +%#x %s" % (n, len(write_segs), addr,
+                                                 len(data), desc))
         for off in range(0, len(data), FRAME):
             a = addr + off
             if a % ERASE_UNIT in UNIT_TAIL_BLOCKS:
@@ -435,9 +568,11 @@ def restore(dev, path, dry_run=False):
             if not dry_run:
                 dev.write_block(a, data[off:off + FRAME])
             written += 1
+        written_ranges.append((addr, data))
     dt = time.time() - t0
     print("  fertig: %d Bloecke geschrieben, %d Sektor-Tail-Bloecke "
           "uebersprungen, %.0f s" % (written, skipped, dt))
+    return written_ranges
 
 
 # ----------------------------------------------------------------------- CLI
@@ -509,7 +644,11 @@ def main(argv):
             fw_guard(dev, force=True)
             auto_backup(dev, "pre-write")
             dev.write(addr, data, _progress)
-            print("  geschrieben.")
+            print("  geschrieben. END+Reboot — Verify laeuft in einer NEUEN "
+                  "Session (In-Session-Reads waeren ungueltig und ein R "
+                  "nach W verhindert den Commit!):")
+            dev.close(reboot=True)
+            dev = reconnect(port)
             if verify_ranges(dev, [(addr, data)]):
                 print("!!! VERIFIKATION FEHLGESCHLAGEN — Backup liegt bereit.")
                 return 1
@@ -525,14 +664,21 @@ def main(argv):
             _, img_segs = load_image(args[0])
             print("Referenz-Gegenpruefung (frisches Backup vs. Image):")
             diff_report("geraet-jetzt", ref_segs, "image-ziel", img_segs)
-            restore(dev, args[0])
-            if verify_ranges(dev, [(a, d) for a, d, _ in img_segs]):
+            written_ranges = restore(dev, args[0])
+            print("  END+Reboot — Verify in neuer Session:")
+            dev.close(reboot=True)
+            dev = reconnect(port)
+            if verify_ranges(dev, written_ranges):
                 print("!!! VERIFIKATION FEHLGESCHLAGEN — Backup: " + ref)
                 return 1
             print("Restore verifiziert. Pre-Write-Backup: " + ref)
         else:
             print("Unbekanntes Kommando: %s" % cmd)
             return 1
+    except StunKillError as e:
+        print("!!! %s" % e, file=sys.stderr)
+        dev.abandon()               # KEIN END — Nutzer power-cyclet
+        return 2
     finally:
         dev.close(reboot=True)
     return 0

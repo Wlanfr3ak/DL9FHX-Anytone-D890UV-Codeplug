@@ -1,5 +1,53 @@
 # Changelog
 
+## 0.23.0 – 2026-12-11
+- **Internet-Recherche ausgewertet** (Nutzerauftrag „Backups/Codeplugs/
+  Versionen ueberblicken"): neue Doku **`docs/versionen.md`** — drei
+  Versions-Namespaces (FW-Revision V100/V101/V102 vs. FW-Release 1.03–
+  1.06c vs. .rdt-Dateiformat V1220/V123x/V1320), FW-Changelog-Tabelle,
+  **authoritative Band-Code-Tabelle 0–18** (LocalInfo+0x03; Ident-Byte 8;
+  TX-Enforcement an PTT), Drittprojekte (qdmr-Fork, **codeplug-studio**
+  mit Emulator-Laeufen der echten V1.05-Firmware, dmr-tools v1.05-Map,
+  AesApp WebCPS, MM9PDY-Mod), oeffentliche Referenz-Codeplugs und eine
+  **Risikomatrix** („was kann schiefgehen" → Schutz). Projekt-Constraint
+  dokumentiert: Geraet bleibt auf FW 1.04 (Verkaeufer-Absprache).
+- **Kritischer Fix in anytone_proto.py: Cross-Session-Verify.** Die
+  Forschung (codeplug-studio flash-sectors/protocol) belegt: ein `R` nach
+  dem ersten `W` in derselben PROGRAM-Session verhindert die Unit-
+  Markierung; ein `R` als letzter Befehl vor END laesst END den Commit-
+  Walk komplett ueberspringen — Writes werden nie committed. Zudem liefern
+  In-Session-Reads FLASH (Pre-Write-Bytes) — Readback-Verify waere per
+  Konstruktion ungueltig. `write`/`restore` schreiben jetzt, senden
+  END+Reboot, warten auf USB-Re-Enumeration (~20+ s Boot) und verifizieren
+  in einer **neuen** Session (`reconnect()`).
+- **Read-Negotiation bis 0xf0 (240 B/Frame)**: Probe gegen 16-B-Baseline
+  am LocalInfo-Start beim Connect, Fallback 0x10 bei jedem Fehler
+  (codeplug-studio #793). Backup ~4–5× schneller (~2–3 s je 256-KiB-Unit).
+  Write bleibt hart bei 16 B (breitere Write-Frames desynchronisieren das
+  Geraet — Hardware-belegt); Writes lock-step, nie pipelined.
+- **Vital-Backup eingebaut** (codeplug-studio #1288-Konzept): die vier
+  Vital-Units `0x04F00000/0x04F40000/0x04F80000/0x04FC0000`
+  (werksindividuelle RF-**Kalibrierung** + **LocalInfo**/Serial/Band-Code/
+  Stun-Kill — unwiederbringlich bei Verlust) werden in jedem Backup
+  **zweimal gelesen und verglichen** (instabiler Read = harter Fehler,
+  kein Backup). `restore()` ueberspringt Vital-Segmente hart — sie werden
+  NIEMALS geschrieben.
+- **Stun/Kill-Guard**: ist LocalInfo +0x00/+0x01 non-zero, wird die Session
+  ohne END beendet (`abandon()`) — END wuerde das Flag loeschen und
+  LocalInfo erasen/rewriten; Nutzer power-cyclet. Exit-Code 2.
+- **Backup-Abdeckung erweitert**: NXDN-Settings (`0x04B00000`), NXDN-RX-
+  Gruppen (`0x04B80000`+Bitmap), NXDN-Listenkopf (`0x18000000`) — die CPS
+  liest dieselben Regionen.
+- Doku: `docs/protokoll.md` um „Session-Semantik" (END-Commit-Walk, A/B-
+  Haelften, R-nach-W-Hazard, In-Session-Read-Verbot), Baudrate-ohne-Belang
+  (nativer CDC), USB-Framing/2-KiB-Ring und die neuen Safety-Regeln
+  erweitert; `docs/bandsperre.md` Nachtrag mit Verweis auf die
+  authoritative Band-Tabelle.
+- Tests: **36/36 PASS** (neu: Negotiation+Fallback, variable Read-Groessen,
+  Vital-Skip, Vital-Doppelread-Mismatch, Stun/Kill).
+- Quelle der neuen Fakten: `C:\Users\fabia\cps-studio-ref` (Clone von
+  pskillen/codeplug-studio, docs/reference/radios/anytone/at-d890uv/).
+
 ## 0.22.0 – 2026-12-11
 - **Good-Practice-Regel fest in anytone_proto.py eingebaut** (Nutzer-
   Vorgabe „nie etwas kaputt machen"): vor JEDEM schreibenden Zugriff

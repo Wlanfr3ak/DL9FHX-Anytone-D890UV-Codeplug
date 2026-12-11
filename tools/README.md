@@ -124,7 +124,8 @@ Workaround: Scanlisten binaer in ein gespeichertes .rdt injizieren.
 ## anytone_proto.py – direkter Geraete-Zugriff ohne CPS (Linux-tauglich)
 
 Komplettes Lesen/Schreiben des Geraets in reinem Python (pyserial),
-plattformunabhaengig. Protokoll + Memory-Map: `docs/protokoll.md`.
+plattformunabhaengig. Protokoll + Memory-Map: `docs/protokoll.md`;
+Versionslandschaft + Risiken: `docs/versionen.md`.
 
     pip install pyserial
 
@@ -140,8 +141,16 @@ plattformunabhaengig. Protokoll + Memory-Map: `docs/protokoll.md`.
 - **Write-Safety eingebaut**: Writes auf die Sektor-Management-Bloecke
   (+0x3fbf0/+0x3fff0 je 0x40000-Unit) werden hart verweigert — sie
   factory-resetten das Geraet (auf Hardware belegt, s. protokoll.md).
+  Vital-Regionen (Kalibrierung/LocalInfo, 0x04F00000+) werden nie
+  geschrieben; Restore ueberspringt sie hart.
+- **Backup = alles**: jedes Backup enthaelt die Vital-Units (doppelt
+  gelesen + verglichen) und alle bitmap-belegten + festen Segmente inkl.
+  NXDN; vor jedem Write/Restore laeuft das Pflicht-Backup automatisch.
+- **Verify cross-session**: nach dem Schreiben END+Reboot, Verify erst in
+  einer NEUEN Session — ein R-nach-W in der Schreib-Session wuerde den
+  Commit verhindern (s. protokoll.md „Session-Semantik").
 - Offline-Selbsttest (kein Geraet noetig):
-  `python tools/test_anytone_proto.py` (18 Checks, Mock-Serial).
+  `python tools/test_anytone_proto.py` (36 Checks, Mock-Serial).
 - Hinweis: das Image ist ein **raw Memory-Dump** — das Geraete-Layout
   (UTF-16, Bitmaps, feste Strides), nicht das .rdt-Dateiformat.
   Restore ist byte-identisch zurueckschreibbar; logische Edits

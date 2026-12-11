@@ -9,16 +9,22 @@ unabhaengig (Linux `/dev/ttyACM*`, Windows `COMx`, macOS).
 | Quelle | Was | Grad |
 |---|---|---|
 | qdmr-Fork `ranzbak/qdmr`, Branch `d890uv-support` | `lib/anytone_interface.cc` (Wire-Protokoll), `lib/d890uv_codeplug.hh/cc` (Memory-Map), `D890UV-PORT-PLAN.md` (usbmon-Captures der Hersteller-CPS, Write-Safety auf Hardware belegt) | **auf echter Hardware verifiziert** |
+| **codeplug-studio** (pskillen), `docs/reference/radios/anytone/at-d890uv/` | Session-Semantik aus **Emulator-Laeufen der echten V1.05-Firmware** (END-Commit-Walk, R-nach-W-Hazard, A/B-Haelften), 0xf0-Read-Negotiation, Vital-Backup-Konzept, Band-Code-Tabelle | Emulator + Hardware-Runs |
 | Ghidra-Analyse der CPS (`docs/ghidra-re.md`) | `ModComm.bas`-Gates, mit denen der Fork die Adressen im CPS-Binary kreuzverifiziert hat | verifiziert |
-| Eigene Verifikation | `tools/test_anytone_proto.py` (Mock-Serial, 18 Checks) + Hardware-Backup/Restore | offline PASS, HW s. unten |
+| Eigene Verifikation | `tools/test_anytone_proto.py` (Mock-Serial, 36 Checks) + Hardware-Backup/Restore | offline PASS, HW s. unten |
 
 ## Transport
 
 - USB CDC ACM („Virtual COM Port"), **VID:PID `0483:5740`** — ST-Generic-
   VID (nicht AnyTones eigener `2e3c`!), identisch zur OpenRTX-Firmware;
   Unterscheidung nur per Probe (AnyTone-Handshake).
-- **115200 baud, 8N1**, keine Flusskontrolle. Port enumeriert nur bei
-  eingeschaltetem Geraet.
+- **Baudrate ohne Belang** (nativer ST-CDC, kein Bridge-Chip) — anytone-cps
+  nutzt 921600, qdmr 115200, wir 115200. 8N1, keine Flusskontrolle.
+  Port enumeriert nur bei eingeschaltetem Geraet.
+- USB-Framing: das Geraet reassembliert OUT-Pakete in einem 2-KiB-Ring und
+  schneidet Frames per Opcode (W=24 B, R=6 B) — gesplittete Host-Writes
+  sind harmlos. Nie mehr als ~2 KiB in flight; Writes strikt lock-step
+  (ein ACK abwarten, nie pipelinen — ACKs koennen sonst verlorengehen).
 - Linux: Nutzer in Gruppe `dialout` (oder udev-Regel), Port `/dev/ttyACM0`.
 
 ## Frame-Protokoll
@@ -33,27 +39,66 @@ der Kommentar im `.hh` („little-endian") ist falsch/veraltet).
 
 2) Identify (im Programm-Modus):
    Host -> "\x02" (1 B)
-   Geraet -> 'I' + model[7] + bands(u8) + version[6] + '\x06'  (16 B)
-             bei uns: model="D890UV", version z. B. "1.04"
+   Geraet -> 16 B:  'I'+'D890UV\0' + byte8 + 'V100' + 00 00 + '\x06'
+             byte8 = Band-/Mode-Code (sanitisierte Kopie von
+             LocalInfo+0x03; bei uns 0x00 = Mode 0 Commercial Europe).
+             Im Bootloader-Modus (FW-Update) ist byte8 = 0x00 und die
+             Framing-Regeln anders — wir betreten diesen Modus nie.
 
-3) Read (je 16 Bytes Payload):
-   Host -> 'R' + addr(u32 BE) + 0x10                        (6 B)
-   Geraet -> 'W' + addr(u32 BE) + 0x10 + data[16] + sum + 0x06 (24 B)
-   sum = Summe(addr|size|data, 21 B) mod 256; ACK-Byte = 0x06
+3) Read (Payload len = 0x10..0xf0, beim Connect ausgehandelt):
+   Host -> 'R' + addr(u32 BE) + len                         (6 B)
+   Geraet -> 'W' + addr(u32 BE) + len + data[len] + sum + 0x06 (len+8 B)
+   sum = Summe(addr|size|data) mod 256; ACK-Byte = 0x06
+   Negotiation (codeplug-studio #793): 0xf0 gegen eine 16-B-Baseline am
+   LocalInfo-Start probieren; bei jedem Fehler Fallback 0x10. Write bleibt
+   IMMER 0x10 — breitere Write-Frames desynchronisieren das Geraet
+   (Hardware-belegt: Radio hoert auf zu antworten, nichts committed).
 
-4) Write (je 16 Bytes Payload):
+4) Write (je 16 Bytes Payload, fest!):
    Host -> 'W' + addr(u32 BE) + 0x10 + data[16] + sum + 0x06 (24 B)
    Geraet -> 0x06 (1 B ACK)
+   Sonderfaelle (Firmware-Emulation belegt): ein 'W' auf die selbe Adresse
+   wie das vorherige wird ACKed+ignoriert; 'W' unter 0x01000000 wird
+   ACKed+fallengelassen (Ausnahme: spezieller LocalInfo-Pfad 0x04F80000,
+   nur fuer Range-Change — von uns nicht genutzt).
 
 5) Ende:
    Host -> "END" (3 B)
-   Geraet -> 1 B, dann rebootet das Geraet
+   Geraet -> bare 0x06, dann rebootet das Geraet; USB enumeriert nach
+             ~20+ s Boot neu. END nach einem erfolgreichen Upload ist die
+             Beendigung; nach fehlgeschlagenen/abgebrochenen Uploads oder
+             bei gesetztem Stun/Kill-Flag wird END NICHT gesendet
+             (abandon), Nutzer power-cyclet.
 ```
 
 Randbedingungen: Adressen und Laengen muessen **16-aligned** sein;
 Timeout je Frame 1 s (qdmr) — das Tool toleriert 5 s gesamt.
-Durchsatz: 29 Bytes Wire-Overhead+Richtungswechsel je 16 B Payload —
-Vollbackup (~700–900 KB) dauert grob 2–3 Minuten.
+Durchsatz mit 0xf0-Frames: ~97 % Netto — 256 KiB in ~2–3 s
+(codeplug-studio-Messung); Vollbackup inkl. Vital (~2 MB, Vital doppelt
+gelesen) grob 1–2 Minuten. Mit 16-B-Fallback ~4–5× langsamer.
+
+## Session-Semantik (kritisch — aus Emulator-Laeufen der echten Firmware)
+
+Die Firmware verwaltet je `0x40000`-Erase-Unit zwei Haelften (live /
+non-live); PC-Writes landen in der non-live Haelfte:
+
+1. Das **erste `W`** in eine Unit loescht deren non-live Haelfte — Bytes,
+   die der Host nie sendet, lesen danach `FF`. (Deshalb reicht „sparse":
+   das erste W erased, unsere Writes fuellen, END promoted.)
+2. **Verlassen** einer Unit schreibt den PC-Marker (`22 33 44 55` an
+   `+0x3FBF4`); **`END`** walked alle Baenke und promoted jede markierte
+   Haelfte zu live. Es gibt **kein** separates Commit-/Erase-/Swap-
+   Kommando (voller CPS-Capture: 19.960 Frames, null unbekannte).
+3. **`R` nach dem ersten `W`** in derselben Session verhindert die
+   Markierung der aktuellen Unit; ein `R` als **letzter Befehl vor END**
+   laesst END den Commit-Walk komplett ueberspringen → **Writes werden
+   nie committed**. Konsequenz: in Schreib-Sessions niemals lesen.
+4. **In-Session-Reads liefern FLASH (Pre-Write-Bytes)** — Readback-Verify
+   in derselben Session ist per Konstruktion ungueltig. Verify laeuft
+   daher in einer **neuen Session nach END + Reboot + Re-Enumeration**
+   (so implementiert in `anytone_proto.py`).
+5. Abandoned Sessions (kein END) lassen markierte Units pending — eine
+   spaetere Schreib-Session mit END committed sie dann. Kein Datenverlust.
 
 ## Firmware-Kompatibilitaet (wichtig!)
 
@@ -91,7 +136,17 @@ Verwaltung) und gilt unabhaengig von der Firmware.
 3. **Kanaele ohne Zonen = Brick**: ein Codeplug mit Kanaelen, aber null
    Zonen, ist ein invalider Zustand — gleiche Brick-Meldung. Bei raw
    Restore unmoeglich (Zustand stammt vom Geraet), bei kuenftiger
-   Codeplug-Generierung zwingend pruefen.
+   Codeplug-Generierung zwingend pruefen. Weitere Hardware-belegeegte
+   Ursachen derselben Meldung: Kanal-Kontakt-Index `0xFFFFFFFF` an
+   Record+0x14 (boot-check) und die Sektor-Marker aus (1). Recovery immer:
+   On-Radio-Init + voller Codeplug aus der **offiziellen CPS**.
+4. **Vital-Regionen niemals schreiben** (`0x04F00000`–`0x04FFFFFF`):
+   Kalibrierung (werksindividuell, unwiederbringlich) + LocalInfo
+   (Identitaet/Serial/Stun-Kill/Band-Code). `restore()` ueberspringt
+   diese hart; das Backup liest sie doppelt (s. unten).
+5. **Stun/Kill-Guard**: ist LocalInfo `+0x00` oder `+0x01` non-zero, darf
+   **kein END** gesendet werden (END wuerde das Flag loeschen und
+   LocalInfo erasen/rewriten) — Port ohne END schliessen, Power-Cycle.
 
 ## Memory-Map (Geraet, nicht .rdt!)
 
@@ -147,8 +202,15 @@ Bit-Kodierung: Eintrag `i` → Byte `i/8`, Bit `i%8` (LSB-first).
 | `0x03880000` | Airband-Kanaele (256); Zonen (16) @`0x03888000` | |
 | `0x02080000` | Roaming-Kanaele (250×0x40); Zonen (64) @`0x02085000` | |
 | `0x04a80000` | Satelliten-Config (25 Sats, Kepler-Elemente) | |
+| `0x04b00000` | NXDN-Settings/Keys/State-Messages (+0x000/+0x200/+0x400) | |
+| `0x04b80000` / `0x04ba0000` | NXDN-RX-Group-Listen + Bitmap | |
 | `0x04c80000` | TG-Whitelist — CPS schreibt sie, das Geraet ignoriert sie (werkzurueckgesetzt = erased) | |
+| **`0x04f00000`** | **Vital: Kalibrierung/Tune-Bank (live)** — Oszillator-Trim, Power-Referenzen/-Tabellen, Squelch-/Meter-Referenzen, Tracking-Filter, DC-Offsets. Werksindividuell, **unwiederbringlich**. Live-Marker `55 55 AA AA` an +0x3FFFC | READ-ONLY |
+| `0x04f40000` | Vital: Tune obere Unit — das Geraet **lenkt Reads auf LocalInfo um** (as-returned, keine B-Kopie) | READ-ONLY |
+| **`0x04f80000`** | **Vital: LocalInfo (live)** — Serial @+0x30, Band/Range-Code @+0x03, Stun/Kill @+0x00/+0x01, Band-Passwort @+0x0B | READ-ONLY |
+| `0x04fc0000` | Vital: LocalInfo obere Unit | READ-ONLY |
 | `0x07000000`+ | Callsign-DB (Limits @+0x0, ContactMap @+0x80000, Daten @+0x900000) — **wird von anytone_proto v1 nicht gelesen** (riesig) | |
+| `0x18000000`+ | NXDN-TG/Kontaktliste (Index/Set/Records/Order, 4 Units) — Kopf wird gelesen | |
 
 Limits: 4000 Kanaele (128/Bank), 250 Zonen, 250 Radio-IDs, 250
 RX-Gruppen, 100 valide Scanlisten à 100 Member, 250 Roaming-Kanaele,
@@ -190,21 +252,32 @@ laeuft automatisch:
 1. **Pflicht-Vollbackup** des Geraets nach
    `export/geraet-backups/YYYY-MM-DD_HHMMSS_D890UV_<fw>_pre-write|pre-restore.img`
    — die Sicherung, mit der nichts unwiederbringlich kaputt geht.
+   **Inklusive der vier Vital-Units** (Kalibrierung + LocalInfo, je
+   256 KiB), die jeweils **zweimal gelesen und verglichen** werden —
+   ein instabiler Read ist ein harter Fehler, kein Backup wird
+   geschrieben. Vor jedem Backup laeuft der Stun/Kill-Guard.
 2. **Referenz-Gegenpruefung** (bei `restore`): das frische Backup (= exakter
    Geraetezustand) wird byteweise gegen das Ziel-Image gediffed und die
    Anzahl/Beispiele der Unterschiede ausgegeben, bevor irgendetwas
    geschrieben wird.
-3. **Re-Read-Verifikation** nach dem Schreiben: jeder geschriebene
-   16-B-Block wird erneut gelesen und mit den Solldaten verglichen;
+3. **Re-Read-Verifikation** nach dem Schreiben **in einer neuen Session**
+   (END + Reboot + Re-Enumeration; In-Session-Reads waeren ungueltig und
+   ein R-nach-W verhindert den Commit — s. Session-Semantik): jeder
+   geschriebene 16-B-Block wird gelesen und mit den Solldaten verglichen;
    bei Mismatch endet das Tool mit Fehlercode + Hinweis aufs Backup.
 
 Damit ist jede Schreiboperation jederzeit rueckabwickelbar: der Stand
 vorher liegt als Image, der Stand nachher ist verifiziert.
 
+Hinweis Sensitivitaet: ein Backup-Image enthaelt ggf. den BrandMeister-
+AirSecurity-Seed (Settings +0x220..+0x23F) und die Geraete-Serial —
+Images nicht oeffentlich teilen.
+
 ## Verifikationsstand
 
-- Offline: `tools/test_anytone_proto.py` — 18/18 PASS (Frames,
+- Offline: `tools/test_anytone_proto.py` — 36/36 PASS (Frames,
   Checksummen, invertierte Bitmaps, Segmentplan, Image-Roundtrip,
-  Tail-Guard).
+  Tail-Guard, Read-Size-Negotiation + Fallback, Vital-Skip im Restore,
+  Vital-Doppelread-Mismatch, Stun/Kill-Guard, Diff/Verify).
 - Hardware: ausstehend — sobald das Geraet eingeschaltet ist:
   `info` + `backup` + Bytevergleich gegen CPS-Export.

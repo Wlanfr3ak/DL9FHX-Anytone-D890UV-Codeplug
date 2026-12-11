@@ -93,3 +93,14 @@ Der Codeplug muss **dieselbe Band** tragen wie das Gerät:
 - PTT auf PRS/ZL-Relais/Seefunk → kein „TX Freq Error" mehr.
 - `Settings → Device Info → Freq Range` zeigt Mode-Bereich.
 - Kalibrierung unverändert (eigener Flash-Bereich).
+
+## Nachtrag 2026-12-11: authoritative Firmware-Tabelle
+
+codeplug-studio (`band-code.md`) hat die Band-Tabelle aus der Stock-
+Firmware selbst gelesen — dort liegt der Code in **LocalInfo+0x03**
+(`0x04F80003`); das Identify-Byte 8 ist die sanitisierte Kopie. Volle
+Tabelle 0–18 mit TX/RX-Grenzen + CPS-Captions: **`docs/versionen.md` §3**.
+Wichtig: TX wird an PTT erzwungen (RX immer voll), die CPS kann die Range
+nie schreiben (kein Codeplug-Wert — nur LocalInfo-Write), und ein
+Range-Change wiped beim nächsten Boot Kanäle/Zonen/Scanlisten/Settings —
+exakt unser damaliges Verhalten.

@@ -17,13 +17,21 @@ import anytone_proto as ap
 
 
 class MockSerial:
-    """Simuliert das Geraet: PROGRAM/identify/read/write/END."""
+    """Simuliert das Geraet: PROGRAM/identify/read (variabel)/write/END."""
+
+    corrupt_big_reads = False   # True -> grosse Read-Frames mit falscher Summe
+    unstable_vital = False      # True -> Vital-Reads flackern (2. Read anders)
 
     def __init__(self):
         self.memory = {}
         self.written = []
         self.inbuf = bytearray()
         self.is_open = True
+        self.read_count = 0
+        self.vital_seen = set()
+        # Stun/Kill-Flags in LocalInfo sind 0 (gesund)
+        self.memory[0x04F80000] = 0
+        self.memory[0x04F80001] = 0
 
     # serial-API ------------------------------------------------------
     def reset_input_buffer(self):
@@ -39,11 +47,23 @@ class MockSerial:
             self.inbuf += b"\x06"
         elif data[:1] == b"R":
             addr = struct.unpack(">I", data[1:5])[0]
+            size = data[5]
+            self.read_count += 1
             payload = bytes(self.memory.get(addr + i, 0xFF)
-                            for i in range(16))
-            resp = bytearray(b"W" + struct.pack(">I", addr) + b"\x10"
+                            for i in range(size))
+            vital_bulk = (0x04F00000 <= addr < 0x04F80000
+                          or 0x04FC0000 <= addr < 0x05000000)
+            if (self.unstable_vital and size > 16 and vital_bulk
+                    and addr not in self.vital_seen):
+                # erstes Lesen einer Bulk-Adresse verfaelscht, zweites nicht
+                # -> der Pass-1/Pass-2-Vergleich in backup() muss anschlagen
+                self.vital_seen.add(addr)
+                payload = bytes([payload[0] ^ 0x01]) + payload[1:]
+            resp = bytearray(b"W" + struct.pack(">I", addr) + bytes([size])
                              + payload)
-            resp.append(sum(resp[1:22]) % 256)
+            resp.append(sum(resp[1:size + 6]) % 256)
+            if self.corrupt_big_reads and size > 16:
+                resp[-1] ^= 0xFF   # Checksumme verderben
             resp.append(0x06)
             self.inbuf += resp
         elif data[:1] == b"W":
@@ -68,12 +88,14 @@ class MockSerial:
         self.is_open = False
 
 
-def make_dev():
+def make_dev(mock_cls=MockSerial):
     dev = ap.D890UV.__new__(ap.D890UV)
-    dev.ser = MockSerial()
+    dev.ser = mock_cls()
     dev.port_name = "MOCK"
+    dev.read_size = ap.FRAME
     dev._enter_program()
     dev._identify()
+    dev._negotiate_read_size()
     return dev
 
 
@@ -256,6 +278,86 @@ def main():
     ndiff = ap.diff_report("A", segsA, "B", segsB)
     sys.stdout = old
     check("diff_report zaehlt", ndiff == 1)
+
+    # 13. Read-Size-Negotiation: 0xf0 wenn mock gross kann, 0x10-Fallback sonst
+    check("negotiate 0xf0", dev.read_size == ap.READ_SIZE_MAX)
+
+    class SmallOnlyMock(MockSerial):
+        corrupt_big_reads = True
+    devs = make_dev(SmallOnlyMock)
+    check("negotiate fallback 0x10", devs.read_size == ap.FRAME)
+    # kleine Reads bleiben korrekt
+    for i in range(16):
+        devs.ser.memory[0x03500100 + i] = i
+    blk = devs.read(0x03500100, 32)
+    check("fallback read korrekt", blk[:16] == bytes(range(16)))
+
+    # 13b. grosser variabler Read ueber Frame-Grenzen (nicht vielfaches von 0xf0)
+    devv = make_dev()
+    for i in range(64):
+        devv.ser.memory[0x03500200 + i] = i & 0xFF
+    rd = devv.read(0x03500200, 0x120)   # 0x120 = 288 = 1x0xf0 + 0x30
+    check("variabler read 0x120", len(rd) == 0x120
+          and rd[:64] == bytes(range(64)))
+
+    # 14. restore: Vital-Segmente werden hart uebersprungen
+    dev6 = make_dev()
+    vd = bytes(0x20)
+    nd = bytes(range(16))
+    man = {"created": "t", "model": "D890UV", "version": "1.04", "bands": 0,
+           "segments": [
+               {"addr": 0x04F00000, "size": len(vd), "desc": "vital:vital-tune-a",
+                "sha256": hashlib.sha256(vd).hexdigest()[:16]},
+               {"addr": 0x03500000, "size": len(nd), "desc": "settings",
+                "sha256": hashlib.sha256(nd).hexdigest()[:16]}]}
+    js = json.dumps(man).encode()
+    with tempfile.NamedTemporaryFile(delete=False, suffix=".img") as f:
+        f.write(ap.MAGIC + struct.pack("<I", len(js)) + js + vd + nd)
+        vpath = f.name
+    buf = io.StringIO(); old = sys.stdout; sys.stdout = buf
+    wr = ap.restore(dev6, vpath, dry_run=True)
+    sys.stdout = old
+    os.unlink(vpath)
+    out = buf.getvalue()
+    check("restore vital-skip gemeldet", "Vital-Segmente uebersprungen" in out)
+    check("restore vital: nur 1 range geschrieben", len(wr) == 1
+          and wr[0][0] == 0x03500000)
+
+    # 15. Vital-Doppelread: instabile Unit -> harter Fehler, kein Backup
+    class UnstableMock(MockSerial):
+        unstable_vital = True
+    dev7 = make_dev(UnstableMock)
+    for base, ln in ((0x03482A00, 512), (0x03980000, 1264),
+                     (0x03482C00, 32), (0x03482C60, 32),
+                     (0x03701510, 32)):
+        for i in range(ln):
+            dev7.ser.memory[base + i] = 0xFF if base == 0x03980000 else 0
+    ap.BACKUP_DIR = tempfile.mkdtemp()
+    try:
+        buf = io.StringIO(); old = sys.stdout; sys.stdout = buf
+        err = None
+        try:
+            ap.backup(dev7, os.path.join(ap.BACKUP_DIR, "x.img"))
+        except ap.ProtoError as e:
+            err = e
+        finally:
+            sys.stdout = old
+        check("vital instabil erkannt",
+              err is not None and "instabil" in str(err))
+    finally:
+        ap.BACKUP_DIR = olddir
+
+    # 16. Stun/Kill-Guard: Flag gesetzt -> StunKillError
+    dev8 = make_dev()
+    dev8.ser.memory[0x04F80000] = 1
+    try:
+        ap.stun_kill_guard(dev8)
+        check("stun/kill erkannt", False)
+    except ap.StunKillError as e:
+        check("stun/kill erkannt", "Stun/Kill" in str(e))
+    dev8.ser.memory[0x04F80000] = 0
+    ap.stun_kill_guard(dev8)
+    check("stun/kill gesund pass", True)
 
     print()
     print("ERGEBNIS:", "ALLE PASS" if fails == 0 else "%d FAILS" % fails)
