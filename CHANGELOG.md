@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.34.0 – 2026-12-12
+- **Region-Onboarding 1: OptionalSettings + APRS/GPS** — neuer Codec
+  `tools/settings.py` fuer die Settings-Region `0x03500000`+`0x2600`:
+  - Decode/Encode der Bloecke OptionalSettings Main (63 typisierte Felder:
+    Tasten, Toene, Display, Timer, DMR-Hangtimes, Sprache, Auto-Repeater),
+    Power-On-Lines + Passwort (Ext), APRS Global-Config (Intervalle,
+    Fix-Position, 8 Report-Slots mit VFO-Sentinels + BCD-TGs, Sending-Text),
+    32 Receive-Filter, GPS-Info-Text, 32 GPS-Roaming-Zoneneintraege,
+    8 Beacon-Namen; ZoneA/B + DTMF + unmodellierte Bytes als Passthrough.
+  - **Golden-Test byte-exakt** gegen HW-Backup 2026-12-11_034340 (0 Diff,
+    doppelter Roundtrip stabil); Feldwerte decken sich mit den CPS-CSVs
+    (Manual-TX 40, TG 5057, Fix-Position NZ, GPS-Roaming 30 aktive Zonen,
+    Minuten ganzzahlig gerundet).
+  - Layout kreuzverifiziert mit cps-studio-ref (settingsFields.ts/aprs.md/
+    constants.ts) — Offsets identisch zu den HW-Bytes.
+  - **Write-enable**: `minwrite.py write --settings overrides.json` —
+    Overrides auf frisch gelesenen Stand, Diff-Subset-Guard als Code
+    (`assert_settings_write_permitted`: nur ALLOWED_WRITE_OFFSETS;
+    Never-Patch-State-Bytes, ZoneA/B-Tabellen und unmodellierte APRS-Bytes
+    sind ausgeschlossen), Passwort-Paarregel (Enable+Digits nur gemeinsam).
+    End-to-End-Simulationstest: nur Erase-Unit 0x3500000 beruehrt,
+    Co-Residenten erhalten, Verify byte-exakt. HW-Test beim naechsten
+    angeschlossenen Geraet.
+  - CLI `settings.py decode <backup.img>` zur Inspektion.
+  - Doku: Layout-Tabellen in docs/flash-layout.md; Fund: Geraet-Fix-
+    Position steht auf N/0 statt S/80 vs. CPS-CSV (CPS-Uebernahme
+    unvollstaendig — erhalten, nicht korrigiert).
+- Tests: 77/77 gruen (19 flashimg + 13 csv2model + 25 minwrite +
+  20 settings).
+
 ## 0.33.1 – 2026-12-12
 - Neu: `docs/wilde-todo.md` — Blue-Sky-Ideenliste aus der RS41-/DMR-
   Diskussion (SDR-Pfade, Earphone-Experiment, NAND-Recording-RE,

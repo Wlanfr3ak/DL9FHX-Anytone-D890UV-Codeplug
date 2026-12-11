@@ -154,7 +154,8 @@ def build_write_plan(writes, read_unit):
 
 
 # -------------------------------------------------------- Session-Ablauf
-def write_model(dev, model, status=lambda m: None, dry_run=False):
+def write_model(dev, model, status=lambda m: None, dry_run=False,
+                settings_overrides=None):
     """Kompletter Schreib-Ablauf auf einem verbundenen Geraet.
 
     Reihenfolge erzwingt die Session-Semantik: erst alle Reads, dann
@@ -167,6 +168,27 @@ def write_model(dev, model, status=lambda m: None, dry_run=False):
         a0 = addr & ~(FRAME - 1)
         a1 = (addr + n + FRAME - 1) & ~(FRAME - 1)
         return dev.read(a0, a1 - a0)[addr - a0: addr - a0 + n]
+
+    # Settings (Region-Onboarding 1): frisch lesen, Overrides anwenden,
+    # Diff-Subset-Guard — alles noch vor dem ersten Write. Das ganze
+    # 0x2600-Segment liegt in Erase-Unit 0x3500000; RMW erhaelt die
+    # Co-Residenten (Passwort-State, ZoneA/B, DTMF) per Konstruktion.
+    if settings_overrides:
+        from settings import (SETTINGS_BASE, SETTINGS_LEN, decode_settings,
+                              apply_overrides, encode_settings,
+                              assert_settings_write_permitted)
+        seg_raw = read_span(SETTINGS_BASE, SETTINGS_LEN)
+        sm = decode_settings(seg_raw)
+        apply_overrides(sm, settings_overrides)
+        new_seg = encode_settings(sm)
+        assert_settings_write_permitted(seg_raw, new_seg)
+        if new_seg != seg_raw:
+            writes.append((SETTINGS_BASE, new_seg))
+            status("Settings: %d Bytes geaendert (Unit 0x3500000)"
+                   % sum(1 for i in range(SETTINGS_LEN)
+                         if new_seg[i] != seg_raw[i]))
+        else:
+            status("Settings bereits auf Zielstand")
 
     # Phase 0: Diff — nur geaenderte Regionen schreiben (alle Reads
     # strikt vor dem ersten Write, Session-Semantik)
@@ -238,10 +260,17 @@ def cmd_plan(import_set):
     return 0
 
 
-def cmd_write(import_set, port=None, dry_run=False, yes=False):
+def cmd_write(import_set, port=None, dry_run=False, yes=False,
+              settings_path=None):
     import anytone_proto as proto
     model = _load_model(import_set)
     validate_model(model)
+    settings_overrides = None
+    if settings_path:
+        import json
+        settings_overrides = json.load(open(settings_path, encoding="utf-8"))
+        print("Settings-Overrides: %d Felder aus %s"
+              % (len(settings_overrides), settings_path))
     print("Guards OK. Verbinde…")
     dev = proto.D890UV(port)
     try:
@@ -251,7 +280,8 @@ def cmd_write(import_set, port=None, dry_run=False, yes=False):
         bak = proto.auto_backup(dev, reason="pre-minwrite")
         print("Backup: %s" % bak)
         blocks = write_model(dev, model, status=lambda m: print(m),
-                             dry_run=dry_run)
+                             dry_run=dry_run,
+                             settings_overrides=settings_overrides)
         if dry_run:
             print("DRY-RUN: nichts geschrieben, Session wird ohne END "
                   "abgebrochen.")
@@ -296,10 +326,13 @@ def main(argv):
     w.add_argument("--dry-run", action="store_true")
     w.add_argument("--yes", action="store_true",
                    help="wirklich committen (END senden)")
+    w.add_argument("--settings", metavar="OVERRIDES.json",
+                   help="Settings-Feld-Overrides (Region-Onboarding 1)")
     args = ap.parse_args(argv[1:])
     if args.cmd == "plan":
         return cmd_plan(args.import_set)
-    return cmd_write(args.import_set, args.port, args.dry_run, args.yes)
+    return cmd_write(args.import_set, args.port, args.dry_run, args.yes,
+                     args.settings)
 
 
 if __name__ == "__main__":

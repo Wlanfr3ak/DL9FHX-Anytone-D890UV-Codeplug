@@ -140,7 +140,69 @@ Weitere CPS-Konventionen (empirisch):
 
 ## Grenzen des Modells (bewusst nicht abgedeckt)
 
-Encryption-Keys, NXDN, Roaming, APRS-Systeme, FM/AM-RX-Kanäle, Messages,
-Optional-Settings: werden vom CPS-Ersatz **niemals geschrieben** (Minimal-Diff-
+Encryption-Keys, NXDN, Roaming, FM/AM-RX-Kanäle, Messages:
+werden vom CPS-Ersatz **niemals geschrieben** (Minimal-Diff-
 Strategie in Phase 3). Werden sie später benötigt, kommt jede Region mit einem
 eigenen Golden-Test hinzu.
+
+## Settings-Region `0x03500000`+`0x2600` (Region-Onboarding 1, v0.34.0)
+
+Codec: `tools/settings.py` — Byte-exakter Roundtrip gegen HW-Backup
+2026-12-11_034340 belegt (Golden-Test). Das komplette Segment liegt in
+**einer** Erase-Unit (`0x3500000`); RMW erhält alle Co-Residenten.
+Layout-Quellen: empirisch gegen Geräte-Backup + CPS-CSVs verifiziert,
+kreuzverifiziert mit cps-studio-ref (`at-d890uv/settingsFields.ts`,
+`aprs.md`, `constants.ts` — Offsets decken sich 1:1 mit den HW-Bytes).
+
+| Offset | Länge | Inhalt |
+|---|---|---|
+| `+0x0000` | 0x200 | **OptionalSettings Main** — 63 typisierte Felder (s. `FIELD_LAYOUT`): Tastenbelegung kurz/lang `+0x10..14`/`+0x41..45`, Töne, Display/Farben, Timer, DMR-Hangtimes, Sprache `+0x05`, Passwort-Enable `+0x07`, Auto-Repeater-Bereiche (le32, 10-Hz-Einheiten: `13600000`/`17400000` = 136/174 MHz), `+0x110` Bitfeld (Kanaltyp/TS/CC-Anzeige) |
+| `+0x0400` | 0x200 | ZoneA-Kanaltabelle — **gehört zum Codeplug-Write, nie von Settings-Writes berührt** |
+| `+0x0600` | 0x200 | ZoneB-Kanaltabelle — dto. |
+| `+0x0800` | 0x100 | DTMF-ID-Liste (unmodelliert, Passthrough) |
+| `+0x0900` | 0x20 | Power-On-Line 1, UTF-16LE (`'WELCOME'`) |
+| `+0x0920` | 0x20 | Power-On-Line 2, UTF-16LE (`'ANYTONE'`) |
+| `+0x0940` | 8 | Power-On-Passwort: ASCII-Ziffern, NUL-terminiert (Prefix-Match!) |
+| `+0x0960` | 0xA0 | Ext-Tail (unmodelliert) |
+| `+0x1000` | 0x260 | **APRS Global-Config** (s. unten) |
+| `+0x1280` | 0x42 | GPS-Info-Text (UTF-16LE; wird an Positionsmeldung angehängt, wenn Main `+0x53`≠0) |
+| `+0x1300` | 0x100 | **32× APRS-Receive-Filter** à 8 B: `[enabled, 6×ASCII Callsign, ssid]` |
+| `+0x2000` | 32×0x20 | **GPS-Roaming** (Zonenautomatik): `[on, zone, latDeg, latMin, latMin2, N/S(1=S), lonDeg, lonMin, lonMin2, E/W(0=E), 0, 0, radius le16, …]` — Minuten nur ganzzahlig (CPS rundet; 55.95→56) |
+| `+0x2400` | 8×0x22 | APRS-Beacon-Namen, UTF-16LE |
+
+**Never-Patch-Offsets im Main** (Geräte-Zustand, keine Settings — Guard als
+Code in `settings.py`): `0x15, 0x16, 0x1D–0x21, 0x2C, 0x4E, 0x6F, 0x70,
+0xDB, 0x13E–0x140, 0x14E–0x150`.
+
+### APRS Global-Config (`+0x1000`, relativ zum Block)
+
+| Offset | Feld | Kodierung |
+|---|---|---|
+| `0x0A` | Manual TX Interval | u8 Sekunden (HW: 40) |
+| `0x0B` | Auto TX Interval | Wire-Code k: `(k+3)×15` s, 0=aus |
+| `0x0C` | Support Roaming | u8 |
+| `0x0D` | Fixed Location Beacon | 0=aus, 1=Beacon-Slot 1 |
+| `0x0E–0x11` | Fix-Lat | deg, minInt, minMark, N/S (1=S) |
+| `0x12–0x15` | Fix-Lon | deg, minInt, minMark, E/W (0=E) |
+| `0x40+2i` | Report-Kanal Slot i (0–7) | u16 LE, 0-basiger Kanalindex; Sentinels `0x0FA0/0x0FA1/0x0FA2/0xFFFF` = VFO-A/VFO-B/Current/none (CPS-No. = Index+1: `4001`→VFO-A) |
+| `0x50+4i` | Report-TG Slot i | BCD-as-hex u32 BE (Dezimalziffern als Nibbles: `00 00 50 57`→5057) |
+| `0x70+i` | Call-Type Slot i | 0 private, 1 group |
+| `0x79+i` | Timeslot Slot i | 0 current, 1 TS1, 2 TS2 |
+| `0x200` | Sending-Text | UTF-16LE, 0x20 B (`'DL9FHX D890UV'`) |
+| Rest | TX-Frequenzen 1–8 (BCD `14 45 75`=144.575 MHz), Töne, Digipeater-Pfad, Symbol, Beacon 2–8, Höhe | **unmodelliert — RMW-Passthrough** |
+
+### Write-enable (Settings)
+
+`minwrite.py write --settings overrides.json`: Feld-Overrides werden auf den
+**frisch gelesenen** Settings-Stand angewendet, das Ergebnis läuft durch den
+Diff-Subset-Guard (`assert_settings_write_permitted`: Differenz darf nur in
+`ALLOWED_WRITE_OFFSETS` liegen — deckt Never-Patch, ZoneA/B und unmodellierte
+Bytes ab) und erst dann in den normalen RMW-Write-Plan. Passwort-Paarregel:
+Enable-Byte und Digits werden nur gemeinsam geschrieben (nie aktives Prompt
+ohne tippbare Digits). Override-Keys: Main-Feldname, `line1`/`line2`,
+`password`+`powerOnPasswordEnabled`, `aprs.*`/`aprs.slot<N>.*`,
+`gpsroam<N>.*`, `filter<N>.*`, `beacon<N>`.
+
+Beobachtete Abweichung Gerät ↔ CPS-CSV (erhalten, nicht „korrigiert"):
+Fix-Position auf dem Gerät steht auf **N** statt S und minMark 0 statt 80 —
+die CPS hat die APRS.CSV-Werte offenbar nicht vollständig übernommen.

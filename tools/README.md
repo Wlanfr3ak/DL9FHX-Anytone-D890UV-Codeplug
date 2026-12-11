@@ -227,3 +227,25 @@ schreibt gar nichts. Pflicht-Backup vor jedem Write via
 `auto_backup()`. Tests: `python tools/test_csv2model.py` … `test_minwrite.py`
 (21 Tests inkl. Golden-No-op-Simulation: Plan gegen das echte Backup =
 byte-exakt der CPS-Zustand, 0 Mismatches).
+
+## settings.py – Settings-Codec (Region-Onboarding 1)
+
+Decode/Encode der Settings-Region `0x03500000`+`0x2600` (OptionalSettings
+Main/Ext, APRS Global-Config, Receive-Filter, GPS-Info-Text, GPS-Roaming,
+Beacon-Namen). Byte-exakter Golden-Roundtrip gegen HW-Backup;
+Layout in docs/flash-layout.md.
+
+    python tools/settings.py decode export/geraet-backups/<backup>.img
+
+**Write-enable** (mit `minwrite write --settings overrides.json`): Overrides
+werden auf den frisch gelesenen Geraetestand angewendet; ein Diff-Subset-
+Guard erzwingt, dass nur erlaubte Offsets differieren (Never-Patch-State,
+ZoneA/B-Tabellen und unmodellierte Bytes sind ausgeschlossen); Passwort-
+Paarregel (Enable+Digits nur gemeinsam). Override-Keys:
+
+    {"line1": "DMR-NZ", "aprs.manual_tx_interval": 30,
+     "aprs.slot1.tg": 262994, "gpsroam1.radius_m": 20000,
+     "powerOnPasswordEnabled": false, "password": ""}
+
+Tests: `python tools/test_settings.py` (20 Tests inkl. Golden + End-to-End-
+Simulation des Write-Pfads).
