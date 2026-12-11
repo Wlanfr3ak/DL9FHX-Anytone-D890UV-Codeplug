@@ -820,13 +820,18 @@ def gen_csvs(selected, cfg, outdir):
             elif svc == "dmr":
                 # eine Zone je Relais, alle TG-Kanaele aus dmr_channels-Profil;
                 # RX-Gruppe je Relais, damit ein Kanal alle seine TGs hoert.
-                # Zonenname aus dem Rufzeichen (eindeutig je Relais).
+                # Zonenname = Rufzeichen + Ort (z. B. "ZL2JA WANGANUI") -
+                # 16-Zeichen-Budget, Ort wird gekuerzt; Locator-Anhaenge
+                # ("Hamilton RF72pe") werden aus dem Ort entfernt.
                 # Scanliste je Region+Netz (z. B. "NZ-NORD TRBO" vs.
                 # "NZ-NORD BM"): Netze nicht im selben Scan mischen.
-                z = norm_name(e.get("callsign") or e["name"])[:13]
+                call = e.get("callsign") or e["name"]
+                city = re.sub(r"\s*[a-zA-Z]{2}\d{2}[a-zA-Z]{2}$", "",
+                              (e.get("city") or "").strip())
+                z = norm_name(f"{call} {city}".strip())[:16]
                 net_tag = NET_TAG.get(e.get("network") or "", "")
                 sl = norm_name(f"{e.get('region','')} {net_tag or 'DMR'}".strip())[:13]
-                rxg = norm_name(f"RX {z}")[:16]
+                rxg = norm_name(f"RX {call}")[:16]
                 rx_groups.setdefault(rxg, set())
                 first_ch = True  # nur ein Kanal je Relais in die Scanliste
                 prof = dmr_prof_by_net.get(e.get("network")) or \
@@ -857,8 +862,9 @@ def gen_csvs(selected, cfg, outdir):
                 if (home.get("enabled") and
                         (e.get("network") or "") in
                         set(home.get("networks") or [])):
-                    zdl = norm_name(f"{z}{home.get('zone_suffix', '-DL')}")[:13]
-                    rxgdl = norm_name(f"RX {zdl}")[:16]
+                    zdl = norm_name(
+                        f"{call}{home.get('zone_suffix', '-DL')} {city}".strip())[:16]
+                    rxgdl = norm_name(f"RX {call}{home.get('zone_suffix', '-DL')}")[:16]
                     rx_groups.setdefault(rxgdl, set())
                     slot_h = home.get("slot", 1)
                     for tgname in home.get("talkgroups") or []:
@@ -870,7 +876,10 @@ def gen_csvs(selected, cfg, outdir):
                                    "private_call": "Private Call",
                                    "all_call": "All Call"}[
                                        c.get("call_type", "group_call")]
-                        cname = norm_name(f"{zdl}-{c['id']}")[:16]
+                        # Kanalname kompakt aus Rufzeichen+Suffix (zdl
+                        # enthaelt den Ort -> wuerde die TG-Nr. abschneiden)
+                        zbase = norm_name(f"{call}{home.get('zone_suffix', '-DL')}")
+                        cname = norm_name(f"{zbase}-{c['id']}")[:16]
                         # kein Scan: DL-Zone nur fuer gezieltes QSO
                         add_ch(svc, zdl, cname, e["rx_freq"], e["tx_freq"],
                                "D-Digital", scan_in=False,

@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.26.0 – 2026-12-11
+- **Zonennamen mit Ort** (Nutzerwunsch): DMR-Zonen heißen jetzt
+  `<CALL> <ORT>` statt nur `<CALL>` — z. B. `ZL2JA WHANGANUI`,
+  `ZL1TPD TAURANGA`; Heimat-Zonen `<CALL>-DL <ORT>` (`ZL2AB-DL NEW PLY`).
+  Budget 16 Zeichen (CPS-Feld), Ort wird gekürzt; Locator-Anhänge im
+  `city`-Feld („Hamilton RF72pe") werden vorher entfernt. Analog-Kanal-
+  namen trugen den Ort bereits.
+- **Kanalnamen in `-DL`-Zonen** bleiben kompakt (`ZL2JA-DL-530`) —
+  werden aus Rufzeichen+Suffix gebaut, nicht aus dem Zonennamen
+  (sonst würde die TG-Nummer im 16-Zeichen-Feld abgeschnitten).
+- **RX-Gruppen** heißen jetzt `RX <CALL>` (statt `RX <zone>`) — kurz
+  und eindeutig, unabhängig von Ort-Kürzung.
+- Verhalten bei Mehrfach-Rufzeichen unverändert korrekt: gleicher Call
+  + gleicher Ort mergen in eine Zone (ZL1OZ 438.625+439.650 →
+  29 Kanäle), verschiedene Orte bleiben getrennt (ZL2WA Wellington /
+  Porirua).
+- `mkprint.py`: `-DL`-Zonenliste in der PDF nutzt dieselbe Namenslogik
+  (inkl. `re`-Import-Fix); PDF regeneriert, Liste verifiziert.
+- Neu-Build NZ: 46 Zonen (inkl. PISTAR/PISTAR-DL), 12 Scanlisten
+  unverändert befüllt.
+
 ## 0.25.1 – 2026-12-11
 - **Echte GitHub-Releases nachträglich angelegt** (gh-CLI 2.106.1,
   authentifiziert als Wlanfr3ak): v0.18.1 bis v0.25.0 — jeweils Titel

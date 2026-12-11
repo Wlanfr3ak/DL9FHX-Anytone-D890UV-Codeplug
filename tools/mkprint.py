@@ -11,7 +11,7 @@ Aufruf:
 Ausgabe:
     export/codeplug-nz/print/codeplug-uebersicht.pdf (+ .html)
 """
-import csv, json, math, sys, subprocess
+import csv, json, math, re, sys, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -161,11 +161,15 @@ def main():
     home = cfg.get("dmr_channels_home") or {}
     if home.get("enabled"):
         rows = tg_rows(home.get("talkgroups") or [], home.get("slot", 1))
-        # -DL-Zonen = BrandMeister-Relais im gebauten Plug
+        # -DL-Zonen = BrandMeister-Relais im gebauten Plug; Zonenname wie
+        # im Generator: "<CALL>-DL <ORT>" (16 Zeichen, Ort gekuerzt)
+        from cpsgen import norm_name as _norm_name
         sfx = home.get("zone_suffix", "-DL")
-        bm_relays = sorted({(e.get("callsign") or e["name"].split()[0]) + sfx
-                            for e in by_svc.get("dmr", [])
-                            if e.get("network") == "BrandMeister"})
+        bm_relays = sorted(
+            {_norm_name(f"{(e.get('callsign') or e['name'].split()[0])}{sfx} "
+                        f"{re.sub(r'[a-zA-Z]{2}\\d{2}[a-zA-Z]{2}$', '', (e.get('city') or '').strip())}".strip())[:16]
+             for e in by_svc.get("dmr", [])
+             if e.get("network") == "BrandMeister"})
         tg_secs.append("<h3>BrandMeister Deutschland – „Nachhause\"-Zonen "
                        "<span class=n>(je BM-Relais eine Zone "
                        "<code>&lt;CALL&gt;%s</code>, TS%d)</span></h3>"

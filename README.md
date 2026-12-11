@@ -47,6 +47,9 @@ inkl. Pflicht-Backup vor jedem Schreibzugriff.
   bekommt eine Extra-Zone `<CALL>-DL` mit den DL/SH-Talkgroups auf TS1
   (TG262 DL, HH-SH, OH-Nord/Süd …) – dynamisches Aufmachen beliebiger
   TGs funktioniert nur auf BM, nicht auf ZL-TRBO
+- **Zonennamen mit Ort:** DMR-Zonen heißen `<CALL> <ORT>` (z. B.
+  `ZL2JA WANGANUI`, `-DL`-Zonen `ZL2AB-DL NEW PLY`) – im 16-Zeichen-Feld
+  smart gekürzt
 - **Pi-Star-Hotspot** als eigene Zonen (`PISTAR` ZL-Profil / `PISTAR-DL`
   Heimat-Profil) auf 438.800 MHz
 - **DMR-Quellen kombiniert:** DARC-Relaisliste + radioid.net (Letztere
