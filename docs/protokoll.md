@@ -182,6 +182,25 @@ python tools/anytone_proto.py segments              # Segmenttabelle
 Port wird per VID:PID auto-detektiert; `--port COM3` bzw.
 `--port /dev/ttyACM0` erzwingt einen Port.
 
+### Good-Practice-Regel (fest eingebaut, nicht abschaltbar)
+
+**Vor jedem schreibenden Zugriff** (`write`, `restore` ohne `--dry-run`)
+laeuft automatisch:
+
+1. **Pflicht-Vollbackup** des Geraets nach
+   `export/geraet-backups/YYYY-MM-DD_HHMMSS_D890UV_<fw>_pre-write|pre-restore.img`
+   — die Sicherung, mit der nichts unwiederbringlich kaputt geht.
+2. **Referenz-Gegenpruefung** (bei `restore`): das frische Backup (= exakter
+   Geraetezustand) wird byteweise gegen das Ziel-Image gediffed und die
+   Anzahl/Beispiele der Unterschiede ausgegeben, bevor irgendetwas
+   geschrieben wird.
+3. **Re-Read-Verifikation** nach dem Schreiben: jeder geschriebene
+   16-B-Block wird erneut gelesen und mit den Solldaten verglichen;
+   bei Mismatch endet das Tool mit Fehlercode + Hinweis aufs Backup.
+
+Damit ist jede Schreiboperation jederzeit rueckabwickelbar: der Stand
+vorher liegt als Image, der Stand nachher ist verifiziert.
+
 ## Verifikationsstand
 
 - Offline: `tools/test_anytone_proto.py` — 18/18 PASS (Frames,

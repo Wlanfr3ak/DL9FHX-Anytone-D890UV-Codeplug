@@ -45,7 +45,10 @@ Image-Format (.img): 8B Magic "D890IMG1" + u32LE json_len + JSON-Manifest
 (Segmente in Manifest-Reihenfolge konkateniert).
 """
 
+import datetime
+import hashlib
 import json
+import os
 import struct
 import sys
 import time
@@ -293,9 +296,76 @@ def build_segment_plan(dev, status=lambda m: None):
 
 
 # ------------------------------------------------------------ Image-Format
+BACKUP_DIR = os.path.join("export", "geraet-backups")
+
+
+def auto_backup(dev, reason=""):
+    """Pflicht-Backup vor jedem Write/Restore (Good-Practice-Regel).
+
+    Name automatisch: YYYY-MM-DD_HHMMSS_D890UV_<fw>[_reason].img unter
+    export/geraet-backups/ (export/ ist gitignored). Liefert den Pfad.
+    """
+    ver = (dev.info or {}).get("version", "unbekannt")
+    ts = datetime.datetime.now().strftime("%Y-%m-%d_%H%M%S")
+    name = "%s_D890UV_%s%s.img" % (ts, ver,
+                                   ("_" + reason) if reason else "")
+    os.makedirs(BACKUP_DIR, exist_ok=True)
+    path = os.path.join(BACKUP_DIR, name)
+    print("Pflicht-Backup vor dem Schreiben ->", path)
+    backup(dev, path)
+    return path
+
+
+def image_addr_map(segs):
+    """addr->byte-Map ueber alle Segmente (fuer Diffs)."""
+    m = {}
+    for addr, data, _ in segs:
+        for i, b in enumerate(data):
+            m[addr + i] = b
+    return m
+
+
+def diff_report(label_a, segs_a, label_b, segs_b, limit=10):
+    """Vergleicht zwei Segmentlisten byteweise; gibt Zusammenfassung."""
+    ma, mb = image_addr_map(segs_a), image_addr_map(segs_b)
+    keys = set(ma) | set(mb)
+    diff = sorted(k for k in keys if ma.get(k) != mb.get(k))
+    only_a = sum(1 for k in keys if k in ma and k not in mb)
+    only_b = sum(1 for k in keys if k in mb and k not in ma)
+    print("Diff %s vs %s: %d Bytes unterschiedlich "
+          "(nur %s: %d, nur %s: %d)"
+          % (label_a, label_b, len(diff), label_a, only_a, label_b, only_b))
+    for k in diff[:limit]:
+        print("    0x%08x: %s -> %s"
+              % (k, ma.get(k), mb.get(k)))
+    return len(diff)
+
+
+def verify_ranges(dev, ranges):
+    """Re-Read-Verifikation nach dem Schreiben: Geraet == geschriebene Daten.
+
+    ranges: Liste (addr, bytes). Sektor-Tail-Bloecke wurden nicht
+    geschrieben und werden hier uebersprungen."""
+    bad = 0
+    checked = 0
+    for addr, data in ranges:
+        for off in range(0, len(data), FRAME):
+            a = addr + off
+            if a % ERASE_UNIT in UNIT_TAIL_BLOCKS:
+                continue
+            got = dev.read_block(a)
+            checked += 1
+            if got != data[off:off + FRAME]:
+                bad += 1
+                if bad <= 5:
+                    print("    MISMATCH 0x%08x: geraet=%s soll=%s"
+                          % (a, got.hex(), data[off:off + FRAME].hex()))
+    print("Verifikation: %d Bloecke geprueft, %d Mismatches"
+          % (checked, bad))
+    return bad
+
+
 def backup(dev, path):
-    import hashlib
-    import datetime
     segs, bm = build_segment_plan(dev, lambda m: print("  " + m))
     total = sum(s[1] for s in segs)
     print("  %d Segmente, %.1f KB zu lesen" % (len(segs), total / 1024))
@@ -437,14 +507,29 @@ def main(argv):
                 print("Raw-Write ohne Image-Kontext — nur mit --force.")
                 return 1
             fw_guard(dev, force=True)
+            auto_backup(dev, "pre-write")
             dev.write(addr, data, _progress)
             print("  geschrieben.")
+            if verify_ranges(dev, [(addr, data)]):
+                print("!!! VERIFIKATION FEHLGESCHLAGEN — Backup liegt bereit.")
+                return 1
         elif cmd == "backup":
             backup(dev, args[0])
         elif cmd == "restore":
-            if "--dry-run" not in opts:
-                fw_guard(dev, force="--force" in opts)
-            restore(dev, args[0], dry_run="--dry-run" in opts)
+            if "--dry-run" in opts:
+                restore(dev, args[0], dry_run=True)
+                return 0
+            fw_guard(dev, force="--force" in opts)
+            ref = auto_backup(dev, "pre-restore")
+            _, ref_segs = load_image(ref)
+            _, img_segs = load_image(args[0])
+            print("Referenz-Gegenpruefung (frisches Backup vs. Image):")
+            diff_report("geraet-jetzt", ref_segs, "image-ziel", img_segs)
+            restore(dev, args[0])
+            if verify_ranges(dev, [(a, d) for a, d, _ in img_segs]):
+                print("!!! VERIFIKATION FEHLGESCHLAGEN — Backup: " + ref)
+                return 1
+            print("Restore verifiziert. Pre-Write-Backup: " + ref)
         else:
             print("Unbekanntes Kommando: %s" % cmd)
             return 1

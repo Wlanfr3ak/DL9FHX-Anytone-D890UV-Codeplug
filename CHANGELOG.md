@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.22.0 – 2026-12-11
+- **Good-Practice-Regel fest in anytone_proto.py eingebaut** (Nutzer-
+  Vorgabe „nie etwas kaputt machen"): vor JEDEM schreibenden Zugriff
+  (`write`/`restore`, nicht bei `--dry-run`) laeuft automatisch
+  1. ein **Pflicht-Vollbackup** — automatisch benannt
+     `export/geraet-backups/YYYY-MM-DD_HHMMSS_D890UV_<fw>_pre-write|pre-restore.img`
+     (export/ ist gitignored),
+  2. die **Referenz-Gegenpruefung** bei restore: frisches Backup
+     (= exakter Geraetezustand) wird gegen das Ziel-Image byteweise
+     gediffed und die Differenzen VOR dem Schreiben ausgegeben,
+  3. die **Re-Read-Verifikation** nach dem Schreiben: jeder Block wird
+     erneut gelesen und mit den Solldaten verglichen; Mismatch =
+     Fehlercode + Backup-Hinweis. Sektor-Tail-Bloecke werden in allen
+     Pfaden konsistent uebersprungen.
+- Neue Helfer: `auto_backup`, `diff_report`, `verify_ranges`,
+  `image_addr_map`; Selbsttest erweitert (26/26 PASS, u. a. Name-
+  Schema, Image-Validitaet, Mismatch-Erkennung).
+- `docs/protokoll.md`: Abschnitt „Good-Practice-Regel" dokumentiert.
+
 ## 0.21.1 – 2026-12-11
 - **Firmware-Guard fuer anytone_proto.py**: Write-Pfade (`write`,
   `restore`) verweigern jetzt hart auf unverifizierten Firmware-

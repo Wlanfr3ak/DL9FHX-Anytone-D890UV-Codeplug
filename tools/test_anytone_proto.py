@@ -219,6 +219,44 @@ def main():
     out = buf.getvalue()
     check("restore dry-run tail-skip", "2 Sektor-Tail-Bloecke" in out)
 
+    # 10. auto_backup: Datei mit Datumsname + valides Image
+    import glob, re
+    dev5 = make_dev()
+    # Bitmaps nullen, sonst liest der Mock 4000 Kanaele
+    for base, ln in ((0x03482A00, 512), (0x03980000, 1264),
+                     (0x03482C00, 32), (0x03482C60, 32),
+                     (0x03701510, 32)):
+        for i in range(ln):
+            dev5.ser.memory[base + i] = 0xFF if base == 0x03980000 else 0
+    olddir = ap.BACKUP_DIR
+    ap.BACKUP_DIR = tempfile.mkdtemp()
+    try:
+        p = ap.auto_backup(dev5, "pre-restore")
+        base = os.path.basename(p)
+        ok = bool(re.match(r"\d{4}-\d{2}-\d{2}_\d{6}_D890UV_V100_pre-restore\.img", base))
+        check("auto_backup name", ok)
+        m, s = ap.load_image(p)
+        check("auto_backup valides image", m["model"] == "D890UV" and len(s) > 0)
+    finally:
+        ap.BACKUP_DIR = olddir
+
+    # 11. verify_ranges: Match und Mismatch
+    data16 = bytes(range(16))
+    for i, b in enumerate(data16):
+        dev5.ser.memory[0x03500000 + i] = b
+    check("verify match", ap.verify_ranges(dev5, [(0x03500000, data16)]) == 0)
+    wrong = bytes([x ^ 1 for x in data16])
+    check("verify mismatch erkannt", ap.verify_ranges(dev5, [(0x03500000, wrong)]) == 1)
+
+    # 12. diff_report
+    segsA = [(0x1000, bytes([1, 2, 3]), "a")]
+    segsB = [(0x1000, bytes([1, 9, 3]), "b")]
+    import io as _io
+    buf = _io.StringIO(); old = sys.stdout; sys.stdout = buf
+    ndiff = ap.diff_report("A", segsA, "B", segsB)
+    sys.stdout = old
+    check("diff_report zaehlt", ndiff == 1)
+
     print()
     print("ERGEBNIS:", "ALLE PASS" if fails == 0 else "%d FAILS" % fails)
     return 1 if fails else 0
