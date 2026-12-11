@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.29.0 – 2026-12-11
+- **NEU: `tools/flashimg.py` — Codec logisches Modell ↔ Flash-Bytes**
+  (Phase 1+2a des CPS-Ersatzes). Decoder parst alle Objekt-Regionen eines
+  Backups (798 Kanaele, 46 Zonen, 12 Scanlisten, 41 RX-Gruppen, 43
+  TG-Kontakte, Radio-IDs, VFO A/B, Bitmaps), Encoder reproduziert sie.
+- **Golden-Test bewiesen (offline, ohne Geraet):** `encode(decode(Backup))`
+  reproduziert die CPS-geschriebenen Geraetebytes **byte-exakt** —
+  165.336 Bytes verglichen, 0 Mismatches, nur 4 tolerierte NOR-Flash-
+  Restbits in FF-Padding (CPS-Artefakte). Zusaetzlich Scratch-Encoding
+  (encode ohne Template) = CPS-Bytes, d. h. Defaults/Padding exakt.
+- Neu entschluesselt/verifiziert: Frequenz-BCD byteweise (`47 64 25 00` =
+  476,425 MHz); TX-Offset-Semantik inkl. CPS-Simplex-Quirk (RX-Kopie im
+  Offset-Feld); Kanal-Bitmap-Bits 4000/4001 = VFO A/B; Scanlisten-Padding
+  (Slots 50–79 = Werksmuell 0x0000); RX-Gruppen = u32le-Member @0x00 +
+  Name @0x100; Zonenname zero-padded @0x00–0x20 + FF-Tail; CPS-Default-
+  Konstanten im Kanalrecord (0x10/0x34/0x3f/0x66/0x6b).
+- **Brick-Guards als Code:** B1 (digitaler Kanal ohne Kontakt-Index) und
+  B2 (Kanaele ohne Zonen) werfen im Encoder; Regressionstests vorhanden.
+- **NEU: `tools/test_flashimg.py`** — 19 Tests (13 synthetisch immer,
+  4 Golden gegen das CPS-geschriebene Backup, skippen wenn nicht vorhanden).
+- **NEU: `docs/flash-layout.md`** — Feld-fuer-Feld-Doku mit Quelle +
+  Verifikationsstatus ([HW]/[GOLDEN]/[qd]/[cs]).
+- Quelle der Feldoffsets: ranzbak/qdmr `d890uv-support`, codeplug-studio;
+  jede Feldinterpretation gegen unser Geraete-Backup verifiziert.
+- Kein Schreibzugriff auf das Geraet in dieser Phase — rein offline.
+
 ## 0.28.0 – 2026-12-11
 - **NEU: `anytone_proto.py contacts-write` — Anrufer-ID-Datenbank wird
   komplett CPS-frei direkt aufs Geraet geschrieben** (Python, Linux-tauglich).

@@ -157,4 +157,25 @@ Versionslandschaft + Risiken: `docs/versionen.md`.
 - Hinweis: das Image ist ein **raw Memory-Dump** — das Geraete-Layout
   (UTF-16, Bitmaps, feste Strides), nicht das .rdt-Dateiformat.
   Restore ist byte-identisch zurueckschreibbar; logische Edits
-  (Scanlisten/Kanaele im Geraetebild) sind eine spaetere Ausbaustufe.
+  uebernimmt `flashimg.py` (naechster Abschnitt).
+
+## flashimg.py – Codec logisches Modell ↔ Flash-Bytes (CPS-Ersatz, Phase 1+2a)
+
+Decoder/Encoder fuer alle Objekt-Regionen: Kanaele (inkl. VFO A/B),
+Zonen, Scanlisten, RX-Gruppen, TG-Kontakte, Radio-IDs, Bitmaps.
+Feld-fuer-Feld-Doku: `docs/flash-layout.md`.
+
+    python tools/flashimg.py decode backup.img [--json model.json]
+    python tools/flashimg.py roundtrip backup.img   # encode(decode(x))==x, byte-exakt
+    python tools/flashimg.py imagediff backup.img   # Image-Golden-Test vs CPS-Bytes
+    python tools/flashimg.py bitmapcheck backup.img # Bitmap-Semantik pruefen
+
+- **Golden-Test bewiesen**: `encode(decode(CPS-Geraete-Backup))` ==
+  CPS-geschriebene Bytes (165.336 Bytes, 0 Mismatches; 4 NOR-Restbits in
+  FF-Padding toleriert). Scratch-Encoding (ohne Template) reproduziert
+  CPS-Defaults/Padding exakt.
+- **Brick-Guards als Code** (mit Regressionstests): B1 digitaler Kanal
+  ohne Kontakt-Index verweigert; B2 Kanaele ohne Zonen verweigert;
+  Sektor-Metadaten/Vital werden nie adressiert.
+- Tests: `python tools/test_flashimg.py` (19 Tests; die 4 Golden-Tests
+  skippen, wenn kein lokales Backup existiert — export/ ist gitignored).

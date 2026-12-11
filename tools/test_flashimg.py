@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Tests fuer flashimg.py — Codec logisches Modell <-> Flash-Bytes.
+
+Zwei Ebenen:
+  1. Synthetische Unit-Tests (immer, ohne Geraet)
+  2. Golden-Test gegen das CPS-geschriebene Geraete-Backup — skipt, wenn
+     das Backup nicht vorhanden ist (export/ ist gitignored; der Test ist
+     lokal reproduzierbar, solange das Backup existiert).
+"""
+import os
+import struct
+import unittest
+
+from flashimg import (CH_SIZE, SCAN_SIZE, GRP_SIZE, TG_SIZE, ZONE_MEM_SIZE,
+                      freq_decode, freq_encode, bcd_id_decode, bcd_id_encode,
+                      wide_field, wide_decode, bitmap_bytes,
+                      decode_channel, encode_channel,
+                      decode_scanlist, encode_scanlist,
+                      decode_contact, encode_contact, encode_contact_id_table,
+                      build_regions, decode_image, cmd_imagediff)
+
+GOLDEN = os.path.join(os.path.dirname(__file__), "..", "export",
+                      "geraet-backups", "2026-12-11_nach-v0270-flash.img")
+
+
+class TestPrimitives(unittest.TestCase):
+    def test_freq_hw_vector(self):
+        # HW-verifiziert: PRS-01 auf dem Geraet = 476.425 MHz (NZ PRS)
+        self.assertEqual(freq_decode(bytes.fromhex("47642500")), 476425000)
+        self.assertEqual(freq_encode(476425000), bytes.fromhex("47642500"))
+
+    def test_freq_roundtrip(self):
+        for hz in (446006250, 439650000, 145800000, 600000):
+            self.assertEqual(freq_decode(freq_encode(hz)), hz)
+
+    def test_bcd_id_hw_vector(self):
+        # HW-verifiziert: eigene ID im Geraete-Flash (protokoll.md)
+        self.assertEqual(bcd_id_encode(2622581), bytes.fromhex("02622581"))
+        self.assertEqual(bcd_id_decode(bytes.fromhex("02622581"), 0), 2622581)
+
+    def test_wide_field(self):
+        self.assertEqual(wide_field("AB", 16), b"A\x00B\x00" + b"\x00" * 28)
+        self.assertEqual(len(wide_field("X" * 20, 16)), 32)  # hart gekappt
+        self.assertEqual(wide_decode(wide_field("ZL2AB", 16), 0, 16), "ZL2AB")
+
+
+def make_channel(**kw):
+    base = dict(name="TEST-1", rx_hz=439650000, tx_hz=434650000, mode=1,
+                power=2, bandwidth=0, rx_only=False, talkaround=False,
+                b9_extra=0, tx_ctcss=0, rx_ctcss=0, tx_dcs=0, rx_dcs=0,
+                contact_index=5, radioid_index=0, squelch_mode=False,
+                admit=0, scanlist_index=0xFF, grouplist_index=0xFF,
+                colorcode=1, timeslot=1, lone_worker=False, aes_index=0,
+                freq_correction=0, dmr_enc_key=0, arc4_index=0,
+                tx_colorcode=1)
+    base.update(kw)
+    return base
+
+
+class TestChannel(unittest.TestCase):
+    def test_roundtrip_semantic(self):
+        ch = make_channel()
+        rec = encode_channel(ch)
+        self.assertEqual(len(rec), CH_SIZE)
+        d = decode_channel(rec)
+        for k in ("name", "rx_hz", "tx_hz", "mode", "power", "colorcode",
+                  "timeslot", "contact_index", "scanlist_index"):
+            self.assertEqual(d[k], ch[k], k)
+
+    def test_tx_offset_semantics(self):
+        # Repeater negativ: tx = rx - off (HW-verifiziert: ISS-Kanal)
+        ch = make_channel(rx_hz=145800000, tx_hz=145200000)
+        rec = encode_channel(ch)
+        self.assertEqual(freq_decode(rec[4:8]), 600000)
+        self.assertEqual((rec[8] >> 6) & 3, 2)
+
+    def test_simplex_rx_copy_quirk(self):
+        # CPS-Quirk (HW-verifiziert): Simplex schreibt RX-Kopie ins Offset-Feld
+        ch = make_channel(rx_hz=446006250, tx_hz=446006250)
+        rec = encode_channel(ch)
+        self.assertEqual(rec[4:8], rec[0:4])
+        self.assertEqual((rec[8] >> 6) & 3, 0)
+
+    def test_brick_guard_b1(self):
+        # B1: digitaler Kanal mit Kontakt-Index 0xFFFFFFFF ist verboten
+        ch = make_channel(contact_index=0xFFFFFFFF)
+        with self.assertRaises(ValueError):
+            encode_channel(ch)
+
+    def test_scratch_defaults(self):
+        rec = encode_channel(make_channel())
+        self.assertEqual(rec[0x10], 0x26)   # customCTCSS 131.8 Hz x10
+        self.assertEqual(rec[0x34], 0x08)
+        self.assertEqual(rec[0x66], 0x01)
+        self.assertEqual(rec[0x6B], 0xFF)
+
+
+class TestScanlist(unittest.TestCase):
+    def test_padding_pattern(self):
+        # HW-verifiziert: Slots 50..79 = 0x0000 Werksmuell, sonst 0xFFFF
+        s = dict(name="SC", members=[10, 20], revert=0xFF,
+                 prio=b"\x00" * 14)
+        rec = encode_scanlist(s)
+        self.assertEqual(struct.unpack_from("<H", rec, 0x30)[0], 10)
+        self.assertEqual(struct.unpack_from("<H", rec, 0x30 + 2)[0], 20)
+        for i in range(2, 50):
+            self.assertEqual(struct.unpack_from("<H", rec, 0x30 + 2 * i)[0],
+                             0xFFFF, i)
+        for i in range(50, 80):
+            self.assertEqual(struct.unpack_from("<H", rec, 0x30 + 2 * i)[0],
+                             0x0000, i)
+        for i in range(80, 100):
+            self.assertEqual(struct.unpack_from("<H", rec, 0x30 + 2 * i)[0],
+                             0xFFFF, i)
+        self.assertEqual(rec[0xF9:], b"\xff" * (SCAN_SIZE - 0xF9))
+
+    def test_decode_stops_at_terminator(self):
+        s = dict(name="SC", members=[5, 6, 7], revert=0xFF, prio=b"\x00" * 14)
+        d = decode_scanlist(encode_scanlist(s))
+        self.assertEqual(d["members"], [5, 6, 7])
+        self.assertEqual(d["name"], "SC")
+
+    def test_channel_zero_is_valid_member(self):
+        s = dict(name="SC", members=[0, 1], revert=0xFF, prio=b"\x00" * 14)
+        d = decode_scanlist(encode_scanlist(s))
+        self.assertEqual(d["members"], [0, 1])
+
+
+class TestContact(unittest.TestCase):
+    def test_record(self):
+        c = dict(type=1, alert=0, number=262, name="DL/HH")
+        rec = encode_contact(c)
+        self.assertEqual(rec[0], 1)
+        self.assertEqual(rec[2:6], bcd_id_encode(262))
+        self.assertEqual(wide_decode(rec, 6, 16), "DL/HH")
+
+    def test_id_table_sorted(self):
+        # qdmr-verifiziert: (bcd_id << 1) | isGroup @0, Index @4, sortiert
+        contacts = [dict(type=1, alert=0, number=262, name="A"),
+                    dict(type=0, alert=0, number=9, name="B"),
+                    dict(type=1, alert=0, number=530, name="C")]
+        tab = encode_contact_id_table(contacts)
+        e0, e1, e2 = tab[0:16], tab[16:32], tab[32:48]
+        # sortiert nach ID: 9, 262, 530
+        v0, i0 = struct.unpack("<II", e0[:8])
+        v2, i2 = struct.unpack("<II", e2[:8])
+        # bcd_id_encode(9) = 00 00 00 09 -> int 9; type 0 = private -> bit 0
+        self.assertEqual(v0, (9 << 1) | 0)
+        self.assertEqual(i0, 1)
+        # bcd_id_encode(530) = 00 00 05 30 -> int 0x530 = 1328
+        self.assertEqual(v2, (0x530 << 1) | 1)  # type 1 = group -> bit 1
+        self.assertEqual(i2, 2)
+        self.assertEqual(tab[48:64], b"\xff" * 16)  # Terminator
+
+
+class TestBitmaps(unittest.TestCase):
+    def test_lsb_first(self):
+        bm = bitmap_bytes(3, 250)
+        self.assertEqual(bm[0], 0b00000111)
+        self.assertEqual(bm[1], 0)
+
+    def test_extra_bits(self):
+        bm = bitmap_bytes(2, 4096, extra=(4000, 4001))
+        self.assertTrue(bm[4000 // 8] & (1 << (4000 % 8)))
+        self.assertTrue(bm[4001 // 8] & (1 << (4001 % 8)))
+
+    def test_brick_guard_b2(self):
+        # B2: Kanaele ohne Zonen sind ein Brick-Pfad
+        model = dict(channels=[make_channel()], vfos=[], zones=[],
+                     scanlists=[], grouplists=[], contacts=[], radioids=[])
+        with self.assertRaises(ValueError):
+            build_regions(model)
+
+
+@unittest.skipUnless(os.path.exists(GOLDEN),
+                     "CPS-Golden-Backup nicht vorhanden (export/ ist lokal)")
+class TestGoldenImage(unittest.TestCase):
+    """Der zentrale Golden-Test: decode(CPS-Geraete-Backup) -> build_regions
+    reproduziert die CPS-geschriebenen Bytes byte-exakt."""
+
+    def test_imagediff_zero_mismatch(self):
+        self.assertEqual(cmd_imagediff(GOLDEN), 0)
+
+    def test_decode_counts(self):
+        m = decode_image(GOLDEN)
+        self.assertEqual(len(m["channels"]), 798)
+        self.assertEqual(len(m["zones"]), 46)
+        self.assertEqual(len(m["scanlists"]), 12)
+        self.assertEqual(len(m["contacts"]), 43)
+
+
+if __name__ == "__main__":
+    unittest.main()

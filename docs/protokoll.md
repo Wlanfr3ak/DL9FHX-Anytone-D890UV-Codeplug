@@ -183,7 +183,11 @@ Bit-Kodierung: Eintrag `i` → Byte `i/8`, Bit `i%8` (LSB-first).
 | `0x03680000` | Radio-IDs, Stride `0x40` | Name UTF-16 @+0x04; Primary-ID @`0x03684000` |
 | `0x03780000` | RX-Gruppen, Stride `0x200` | Record 0x120, Name @+0x100, Member = TG-Bankslot-Indizes u32 LE, unused `ffffffff` |
 | `0x03a00000` | Kontakte, 10 Bänke à 1000, Bank-Stride `0x80000` | **0xc8 B**: type @+0, alert @+1, number BCD **big-endian** @+2, name UTF-16 @+6 |
-| `0x03f00000` | ContactIdTable („Contact Map") | 8 B/Eintrag: (BCD-ID<<1)\|isGroup @+0, Index @+4, Terminator `ff…` |
+| `0x03f00000` | ContactIdTable („Contact Map") | 16 B/Eintrag: (BCD-ID<<1)\|isGroup @+0, Index @+4, 8 B FF-Padding, Terminator 16× `ff` |
+
+**Objekt-Record-Layouts (Kanäle/Zonen/Scanlisten/RX-Gruppen/Kontakte/Radio-IDs,
+inkl. Padding-Konventionen, VFO-Bits 4000/4001 und Verifikationsstatus):
+`docs/flash-layout.md`** — byte-exakt durch den Golden-Test bewiesen.
 | `0x02980000` | SMS-Indexliste (0x10-Stride) +0x640 | CPS liest 0x640, schreibt 0x50 |
 | `0x03180000` | SMS-Texte, 5 Bänke à 20, Bank-Stride `0x80000` | Bank 0x800 B |
 | `0x03400000` | FM-Rundfunk-Kanaele (100) + FM-VFO @`0x03402000` + Bitmap @`0x03402050` | |
