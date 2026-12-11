@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.38.0 – 2026-12-12
+- **Firmware-Internals-Analyse** (`docs/firmware-internals.md`) — statische
+  Analyse des MCU-Images `D890UV_V1.04_20260305.CDD` (unverschleiertes
+  Raw-Image @0x08000000, Cortex-M33-Vektortabelle, uC/OS-II, STM32 CDC):
+  - **Speex-NB-CELP ist der Recording-Codec** (Open Source!) — Aufzeichnungen
+    prinzipiell rekonstruierbar; `Record Send` funkt Aufzeichnungen;
+    eigener `Record USB Mode` existiert.
+  - **Werks-TLEs hardcodiert im Image** (1:1 die Geräte-Satelliten) —
+    erklaert eingefrorene Keps; unsere v0.37.0-Pipeline kann sie
+    aktualisieren. Propagator vermutlich vereinfachter Kreisbahn-Rechner
+    (keine klassischen SGP4-Konstanten gefunden; pi/2pi + Lat/Lon-Grenzen
+    als Doubles vorhanden).
+  - **APRS-Wetter-Parsing** im MCU (BARO/GUST/Rain/Temp/Wind) +
+    Report-Klassifikation; NMEA-Testframe mit Xiamen-Koordinaten
+    (Vendor-HQ).
+  - **BT-Modul-AT-Interface komplett kartiert** inkl. parametrierbarer
+    Noise-Suppression + Mic/Speaker-Gain (`NSSUPPRESS=`/`NSAGGRESS=`/
+    `MICGAIN=`/`SPKGAIN=`).
+  - Definitive Negative dokumentiert: **kein AES im MCU** (keine S-Box),
+    **keine Ton-Tabellen** (CTCSS/DCS/DTMF in den Peripherie-Chips),
+    **kein CW/RTTY/PSK/SSTV**.
+  - Versteckte UI-Funktionen kartiert: Testmodi (TEST STANDARD/GPS/BHT,
+    Set DSP), NOAA-Wetterscan, Man-Down, Hot Keys 1-6, Upload Freq 1-7,
+    tuerkische Lokalisierung, Boot-Fehler-Taxonomie.
+  - Entropie-Karte des Images; Bewertung welche Möglichkeiten sich
+    realistisch ergeben (Recording-Extraktion = ja/empirisch,
+    Keps-Update = ja/Pipeline existiert).
+  - `analysis/fw-strings.txt`: vollstaendiger String-Katalog
+    (6.531 Eintraege, ASCII+UTF-16 mit Flash-Adressen).
+- Ghidra-Tiefgang (XRefs zu Testmodus-Entry/Recording-Format) als
+  optionaler Folgeschritt dokumentiert.
+
 ## 0.37.1 – 2026-12-12
 - **Region-Onboarding 5: Audit — kein Codec nötig** (Doku-only):
   - Vollstaendige Attribution aller non-FF-Bereiche im Backup: alles

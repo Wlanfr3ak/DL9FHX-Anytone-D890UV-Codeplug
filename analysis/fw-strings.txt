@@ -1,0 +1,6531 @@
+0x8000284 A  pG(HO
+0x800029c A  %p$LO
+0x80002a3 A  U%`b
+0x80002b1 A  U%`0
+0x80002bf A  U%`0
+0x8000349 A  xBxO
+0x80004e0 A  0p=F
+0x800059c A  pTyH
+0x80005b4 A  vHsI
+0x800064d A  "PIMH
+0x80007e0 A  !DpT
+0x800083a A   D8\
+0x800084e A  !DpT
+0x80009a2 A  !DpT
+0x80009c0 A   D8\
+0x80009c8 A  !DpT|H
+0x8000add A  "AF@H
+0x8000d11 A  #:F1F
+0x8000d23 A  #:F1F
+0x8000e32 A  ;F +
+0x8000e65 A  F xO
+0x8000e6f A   ax@
+0x8000ea2 A    (p
+0x8000f47 A  "9F0F
+0x8000f6b A  ppG|
+0x8000f73 A  FiF(F
+0x8000f7c A  !FhF
+0x8000f8b A  F xO
+0x8000f95 A   ax@
+0x8000fc2 A  )FhF
+0x8000fca A  !FhF
+0x8001010 A  !DxT
+0x800106a A   D0\
+0x800107e A  !DxT
+0x80011e0 A  !DxT
+0x80011fe A   D0\
+0x8001206 A  !DxTtH
+0x800123c A  mInJ
+0x800127c A  ]I^J
+0x80012aa A  RHTI
+0x80012c6 A  KIMJ
+0x80012f8 A  >IAJ
+0x800134a A  /I/H
+0x8001357 A  ""I+H
+0x8001669 A  xmImH
+0x8001677 A  "kIiH
+0x80016dc A  ^I]H
+0x8001760 A  0]/I
+0x800177b A  x(I)H
+0x8001789 A  "'I$H
+0x8001ade A  1FhF
+0x8001b13 A  xBxO
+0x8001b2b A  FfL"p
+0x8001b3b A  \VM,T
+0x8001b59 A  \OM,T
+0x8001b64 A   F (
+0x8001b73 A  \HM,T
+0x8001b8d A  \CM,T
+0x8001cf0 A  0])I'J
+0x8001cfe A  8U$H
+0x8001da7 A  F<N2
+0x8001db4 A  ;N0T
+0x8001dd5 A  ]3O?\
+0x8001ddb A  D>D2FO
+0x8001df2 A  1F+J
+0x8001df7 A  \R\*N2T2FUT
+0x8001ee2 A  2F *
+0x8001f22 A  :F9F1
+0x8001ffa A  @R !0F
+0x80020bf A  FUFO
+0x8002366 A  >I,1
+0x80024f1 A  FlFO
+0x8002793 A  #H"iF8F
+0x80027b2 A  iF8F
+0x80028b2 A  9FhF
+0x80028e6 A  iF0F
+0x8002a03 A  F@F+
+0x8002a10 A  ""Jq
+0x8002a23 A  rpG<
+0x8002a2b A  F`yO
+0x8002a49 A   !z@
+0x8002a62 A  )FhF
+0x8002a6a A  !FhF
+0x8002a79 A  FiF(F
+0x8002a82 A  !FhF
+0x8002a96 A  1F(F
+0x8002aa0 A  1F(F
+0x8002aad A  F xO
+0x8002ab7 A   ax@
+0x8002aea A     p
+0x8002b48 A  ,F(F
+0x8002f5f A  M,]-
+0x80030fc A  E@(F0
+0x8003114 A  E@(F0
+0x800313a A  E@(F0
+0x80031a5 A  F0Fp
+0x80031ff A  FWJ2
+0x8003330 A  AFhF
+0x8003350 A  1FhF
+0x8003631 A  D"FO
+0x8003648 A  MM,]!
+0x8003660 A  GM,]
+0x800367a A  AM,]
+0x8003694 A  :M,]
+0x8003724 A  iF@F
+0x800379a A  (FAFGF"F
+0x80037a6 A  SFZF
+0x80037c0 A  OF"F
+0x80037da A  HF1F*FCF
+0x80037ed A  hPCC
+0x80038c6 A  @F!F
+0x8003917 A  FPFYF
+0x800395c A  2F+F
+0x800396a A  @F!F
+0x80039b6 A  QA2F+F
+0x8003bc3 A  D@Bd
+0x8003bd7 A  CRBc
+0x8003bf9 A  D@Bd
+0x8003c0d A  CRBc
+0x8003c2f A  D@Bd
+0x8003c43 A  CRBc
+0x8003c65 A  D@Bd
+0x8003c79 A  CRBc
+0x8003c9b A  D@Bd
+0x8003caf A  CRBc
+0x8003cb6 A  B@K@
+0x8003db9 A   pGD
+0x8003e17 A  @pG *
+0x8003e25 A  !pG!
+0x8003e37 A  FpG *
+0x8003eb8 A  ;FjF1F
+0x8003ed2 A  "F*`
+0x8003eec A  ;FjF1F
+0x8003f32 A  JF9F F
+0x800402c A  SFZF
+0x8004049 A  FPFYFBF
+0x800405c A   F9F
+0x800406b A  v,C7C
+0x8004187 A  FpG@
+0x80041ad A  D@Bd
+0x80041c1 A  CRBc
+0x80041f5 A  HpGd
+0x80042da A  *F3F8FAF
+0x80042e9 A  F*F3F
+0x8004308 A  ZFSF
+0x8004312 A  :FCF
+0x8004320 A  :FCF
+0x8004347 A  8. EFO
+0x8004516 A  KFjF
+0x800458c A  pGBhZ
+0x80045a7 A   pGO
+0x80045ad A  0pG-
+0x800670d A  DHrM
+0x8006729 A  DHrD
+0x8008b52 A  @\ (
+0x8008bc1 A  D  Hr
+0x8008e3e A  @\~(
+0x8009124 A  @\A(
+0x8009138 A  @\T(
+0x800914e A  @\U(
+0x8009162 A  @\[(
+0x8009178 A  @\a(
+0x800918c A  @\{(x
+0x80091a0 A  @\0(
+0x80091b4 A  @\:(d
+0x80091c8 A  @\"(Z
+0x80091dc A  @\((P
+0x80091f0 A  @\-(F
+0x8009204 A  @\\(<
+0x8009218 A  @\](2
+0x800922c A  @\~((
+0x8009240 A  @\{(
+0x8009254 A  @\^(
+0x8009268 A  @\.(
+0x800927c A  @\|(
+0x8009298 A  @\!(
+0x80092ae A  @\=(
+0x80092c4 A  @\@(
+0x80092da A  @\/(
+0x80092f0 A  @\;(x
+0x8009304 A  @\)(n
+0x8009318 A  @\`(d
+0x800932c A  @\'(Z
+0x8009368 A  @\:(<
+0x800937c A  @\T(2
+0x8009390 A  @\>((
+0x80093a4 A  @\_(
+0x80093b8 A  @\$(
+0x80093cc A  @\ (
+0x80093e0 A  @\}(
+0x80093fe A  @\!(
+0x8009413 A  D@x!(
+0x8009442 A  @\}(@
+0x80094c2 A  @\>(
+0x80094d6 A  @\,(
+0x800953a A  @\,(
+0x8009594 A  @\*(
+0x80095d4 A  @\:(
+0x8009646 A  @\>(
+0x800965a A  @\,(
+0x80096b4 A  @\*(
+0x8009722 A  @\:(
+0x8009760 A  @\A(
+0x8009774 A  @\T(
+0x800978a A  @\U(
+0x800979e A  @\[(
+0x80097b4 A  @\a(
+0x80097c8 A  @\{(x
+0x80097dc A  @\0(
+0x80097f0 A  @\:(d
+0x8009804 A  @\"(Z
+0x8009818 A  @\((P
+0x800982c A  @\-(F
+0x8009840 A  @\\(<
+0x8009854 A  @\](2
+0x8009868 A  @\~((
+0x800987c A  @\{(
+0x8009890 A  @\^(
+0x80098a4 A  @\.(
+0x80098b8 A  @\|(
+0x80098d4 A  @\!(
+0x80098ea A  @\=(
+0x8009900 A  @\@(
+0x8009916 A  @\/(x
+0x800992a A  @\;(n
+0x800993e A  @\)(d
+0x8009952 A  @\`(Z
+0x8009966 A  @\'(P
+0x80099a2 A  @\:(2
+0x80099b6 A  @\T((
+0x80099ca A  @\>(
+0x80099de A  @\_(
+0x80099f2 A  @\$(
+0x8009a06 A  @\ (
+0x8009a24 A  @\!(
+0x8009a39 A  D@x!(
+0x8009a66 A  @\:(@
+0x8009b28 A  @\{(^
+0x8009c62 A  @\$(
+0x8009c76 A  @\ (s
+0x8009c8a A  @\$(
+0x8009d70 A  @\_(R
+0x8009e28 A  @\>(L
+0x8009ed4 A  @\}(L
+0x8009f80 A  @\T(C
+0x800a01a A  @\)(@
+0x800a072 A  @\!(
+0x800a086 A  @\_(
+0x800a0dc A  @\!(
+0x800a12e A  @\;(@
+0x800a1c4 A  @\*(
+0x800a268 A  @\@(
+0x800a27c A  @\/(`
+0x800a2e8 A  @\z(
+0x800a2fc A  @\/(
+0x800a310 A  @\h(
+0x800a350 A  @\!(
+0x800a364 A  @\=(
+0x800a43e A  @\0(
+0x800a452 A  @\:(?
+0x800a466 A  @\/(
+0x800a47a A  @\\(
+0x800a536 A  @\/(
+0x800a54a A  @\\(
+0x800a62e A  @\0(
+0x800a648 A  @\9(
+0x800a672 A  @\/(
+0x800a690 A  @\0(
+0x800a6aa A  @\9(
+0x800e447 A  x#(8
+0x800e477 A  x%( 
+0x800ea3e A  ZTiF
+0x800eea6 A  @\0(
+0x800efc4 A  @}P(
+0x800f336 A  @xK(
+0x800f366 A  @xU(
+0x800f5a2 A   '.QQQQQQQQQQQQQQQQQQQQQQQQQQQ5<CJL
+0x800fae2 A  !$'*-0369<
+0x8010836 A  $ P 
+0x80112e1 A   HpO
+0x8011355 A   HpO
+0x80113e7 A   HpO
+0x801145b A   HpO
+0x80114eb A   HpO
+0x801155f A   HpO
+0x8011666 A  @\~(
+0x80117d6 A  @\,(
+0x80117f0 A  @\*(
+0x8011afc A  @xU(
+0x8011b4b A  xA(.
+0x8011b5a A  @xT(&
+0x8011fe5 A  z09C
+0x801209c A  Az09C
+0x8012ba3 A   HpO
+0x8012c17 A   HpO
+0x8013175 A   Hp>
+0x8013455 A  D@xO
+0x80134a7 A   HpD
+0x80134fd A  D@xO
+0x801353f A   HpD
+0x8013595 A  D@xO
+0x80135ff A  D@xO
+0x8013681 A  D@xO
+0x80136f5 A  D@xO
+0x8013718 A  iF" 
+0x80138af A  x"(8
+0x8014b49 A  xq(I
+0x8015021 A  x5(@
+0x8015321 A   HpO
+0x8015f6b A  x#(6
+0x80176f2 A  C`8!
+0x801789b A  ppGpG
+0x8017941 A  p0 b
+0x801821e A  @\0(
+0x8018238 A  @\:(
+0x801828e A  @\.(
+0x80182e4 A  @\ (
+0x8018348 A  @\0(
+0x8018356 A  @\:(
+0x8018374 A  @x-(
+0x80183c0 A  @\.(
+0x801840a A  @\ (
+0x801aede A  @{iF
+0x801b030 A  @{iF
+0x801b1bc A  @{S(
+0x801b464 A  @\N(
+0x801b472 A  @\S(
+0x801b480 A  @\W(
+0x801b48e A  @\E(
+0x801b501 A  {pGD
+0x801bd6c A  @m@B
+0x801c272 A  Hm@BHe
+0x801c5e7 A  h@i 
+0x801c603 A  hIlQd
+0x801cae2 A  pGpG
+0x801cb1f A  \!:B
+0x801cb39 A  \!:B
+0x801cb53 A  \!:B
+0x801cb6d A  \!:B
+0x801cb87 A  \!:B
+0x801cba1 A  \!:B
+0x801cbbb A  \!:B
+0x801ce4e A  @\ (
+0x801ce82 A  A\!9B
+0x801ce9e A  w @\!8
+0x801cecb A  pH`N
+0x801d188 A  Qq@y
+0x801d4a7 A   A\B
+0x801d4bd A   A\B
+0x801d530 A  @\=(
+0x801d55a A  @\^(
+0x801d592 A  @\=(
+0x801d5e8 A  @\ (
+0x801d612 A  @\"(
+0x801d63c A  @\#(
+0x801d666 A  @\$(
+0x801d690 A  @\%(
+0x801d6ba A  @\)(
+0x801d6e4 A  @\((
+0x801d70e A  @\0(
+0x801d738 A  @\3(
+0x801d762 A  @\1(
+0x801d7be A  @\X(
+0x801d808 A  @\5(
+0x801d862 A  @\8(
+0x801d8ac A  @\3(
+0x801d8d6 A  @\4(
+0x801d922 A  @\4(
+0x801d94c A  @\8(
+0x801d998 A  @\}(
+0x801d9bc A  @\}(Q
+0x801efe8 A  QyQp
+0x801f319 A  !AaJ
+0x801f325 A  p@iC
+0x801f353 A  !AaJ
+0x801f35f A  p@iC
+0x801f428 A  QyQp
+0x8020a75 A  xJsB
+0x8020aad A  tSxKt
+0x8021d8b A  "Jpa"
+0x8021e09 A  xa(o
+0x802209a A  @j@x
+0x80220bc A  @j@x
+0x80220de A  @j@x
+0x8022122 A  @j@x
+0x8022144 A  @j@x
+0x802217b A  x$(+
+0x80222b7 A  y)(8
+0x80222d3 A  y9(*
+0x80223eb A  y&("
+0x802437b A  D@xM
+0x8024dc7 A  x@\F
+0x8024f35 A  hHz@
+0x80255ef A   HpC
+0x8025925 A  sBzJs
+0x8025949 A  /JzBp
+0x8028a99 A  `AyC
+0x8029fa3 A  hBzH
+0x802becc A  JxBp
+0x802d8aa A  @xXT
+0x802d8b4 A  @xPT
+0x802df45 A  r@xHrB
+0x802e0c4 A  @\~(
+0x802e3dc A  @\ (
+0x802e51a A  @\-(
+0x802e558 A  @\-(>
+0x802e57c A  A\09C
+0x802e58e A  @\0("
+0x802e5a2 A  @\9(
+0x802e667 A  tBxJt
+0x802e7b6 A  @\t(
+0x802e7cb A  D@xB
+0x802e7fa A  @\h(
+0x802e80f A  D@xB
+0x802e98e A  @\P8
+0x802f2da A  $,4<C
+0x802f375 A  (4@LX
+0x802f472 A  @\,(
+0x802f49a A  @\A(~
+0x802f4ea A  @\,(
+0x802f517 A   @\B
+0x802f562 A  @\,(
+0x802f58f A   @\B
+0x802f684 A  @\~(
+0x802f6e1 A  tBxJt
+0x802f82a A  @\ (
+0x802f968 A  @\-(
+0x802f9a6 A  @\-(>
+0x802f9ca A  A\09C
+0x802f9dc A  @\0("
+0x802f9f0 A  @\9(
+0x80305b5 A  @V@M
+0x803125d A  `JyP
+0x8031329 A  pIyP
+0x8031377 A  `JyP
+0x803144f A  `JyP
+0x8031519 A  `JyP
+0x8031a53 A  `JyP
+0x8031b1f A  `JyP
+0x8031c43 A  `JyP
+0x8031f29 A  `JyP
+0x8031f7e A  " KyR
+0x80334c0 A  "@66
+0x80336a3 A  0-#!
+0x80338b9 A   -# 
+0x8033a5b A  0-#!
+0x8033bb8 A  @x0(
+0x8035972 A  8gDi
+0x8035fed A   ."!
+0x803613d A   02!
+0x8036525 A  x1(`
+0x80366a3 A  x (:
+0x8036d7d A  TXAD
+0x8036ece A  @\.(
+0x8036f06 A  @\08
+0x8036f6e A  @\.(
+0x8036f96 A  @\.("
+0x8037031 A  D@xE
+0x80371b6 A  @\#(
+0x80371dc A  @\*(
+0x8037202 A  @\A(
+0x8037216 A  @\D(
+0x803722b A  \78E
+0x8037247 A  \08E
+0x80373ae A  %))))))!))))))))))))))))))))))
+0x8037d1f A  x08I
+0x8037d4a A  @x08C
+0x8037d79 A  x08@
+0x803802e A  " KyR
+0x80382d2 A  " KyR
+0x8038419 A  `SyP
+0x80385c8 A  " KyR
+0x80386f6 A  " KyR
+0x80388c0 A  " KyR
+0x8038c5b A  `JyP
+0x8038cbd A  `JyP
+0x8038d41 A  `JyP
+0x8038d98 A  " KyR
+0x803923c A  @yHp- 
+0x8039292 A  @\.(
+0x80392d8 A  @\08
+0x803934a A  @\.(
+0x803937e A  @\.("
+0x8039412 A  @\,(
+0x803945f A  p: Hp
+0x8039478 A  @\,(
+0x8039542 A  Ax09A
+0x8039588 A  @\,(/
+0x80395a2 A  A\09E
+0x80395b4 A  @\,(
+0x803961c A  @\,(l
+0x8039645 A  D@x,(?
+0x8039665 A  \08D
+0x8039681 A  D@x,( 
+0x8039708 A  @\*(
+0x8039757 A  xc(@
+0x80398a6 A  @\,(
+0x8039910 A  @\A(@
+0x8039972 A  @\,(#
+0x8039a60 A  @\,(#
+0x8039b34 A  @\,(
+0x8039bda A  @\,(
+0x8039c7e A  @\,(
+0x8039ec6 A  . Hp
+0x803a08d A  p:!ApE
+0x803a0bc A  @xHp: 
+0x803a11a A  @\,(
+0x803a1a6 A  @\,(
+0x803a1f2 A  @\,(
+0x803a29e A  @\,(
+0x803a348 A  @\,(
+0x803ad54 A  @xG(
+0x803b3e3 A  hH`@
+0x803c947 A   0 !
+0x803d916 A  @\A(
+0x803d932 A  @\B(
+0x803d94e A  @\C(
+0x803d96a A  @\D(
+0x803d986 A  @\E(
+0x803d9a2 A  @\F(
+0x803d9be A  @\08
+0x803db0b A  x08B
+0x803db32 A  @x08
+0x803e28d A  x2('
+0x803e77f A  !@\D
+0x803e842 A  )-%-!--
+0x803e852 A  --------
+0x803f295 A  x@x@
+0x803f2d1 A  y@y@
+0x803f30d A  z@z@
+0x803f349 A  {@{@
+0x803f702 A  @{iF
+0x803f91c A  cDZ@
+0x803f948 A  cDZ@
+0x80403b3 A  hHl 
+0x80406f9 A  hIhD
+0x8041529 A  hQh@
+0x804157e A  @@Ha
+0x8041603 A  hHk@
+0x8041637 A  hJnHf
+0x80416af A  hQh@
+0x80416e7 A  hHi 
+0x80419b5 A  hAhH
+0x8041a16 A  $ Hl@
+0x8041a3a A  B1Cl
+0x8041f2d A  hHh@
+0x8041fd1 A  o@0Io
+0x80420c3 A  h@m 
+0x804225d A  h@m 
+0x80425c1 A  hHh@
+0x80425eb A  hHh@
+0x80429c5 A  hHi@
+0x8042ec1 A  hHi@
+0x8042ed5 A  hHi@
+0x8042eeb A  hHi@
+0x8042f07 A  h@o@
+0x8042f29 A  hHi@
+0x8042fa3 A  hHi@
+0x8043015 A  hHi@
+0x80430af A  hHiB
+0x8043185 A  h@i@
+0x8043221 A  h@i@
+0x80432b3 A  hHi 
+0x80432bf A  hHi@
+0x80433c9 A  hHi@
+0x8043479 A  hHi@
+0x804348d A  hHi@
+0x80434a3 A  hHi@
+0x80434b1 A  hHi@
+0x8043567 A   H`O
+0x80436b9 A   H`O
+0x8043c71 A   pGA
+0x8045538 A  @0pG@
+0x8047321 A  [[[[[[[
+0x8047329 A  [[[[[[[
+0x8047331 A  [[[[[[[(
+0x80498eb A  i[iB
+0x804a134 A  PkQj
+0x804a311 A  h@hO
+0x804a431 A  h@iH
+0x804b25f A  hHl@
+0x804bb69 A  hHh 
+0x804c7d3 A   HpB
+0x804c8f9 A  q4 HqV 
+0x804c950 A  Rp("
+0x804ca95 A  sHsO
+0x804cab7 A  uJu?"
+0x804cac6 A  H0 "
+0x804ce64 A  <#Kq
+0x804ceaa A  H0""
+0x804cf50 A  X0@"
+0x804d010 A  X0@"
+0x804d289 A  pQ Hp% 
+0x804d2e5 A   HpD
+0x804d493 A  pHpO
+0x804d59b A  pHpO
+0x804d653 A  pHpO
+0x804d796 A  F!Qp
+0x804d7ca A  < Hq
+0x804d7e1 A  sHsM
+0x804d81b A   Htl"
+0x804dc64 A  ~ PTC
+0x804dca7 A  TA~I
+0x804e2fa A  ^`LU
+0x804e346 A  ^`LU
+0x804ea11 A   Hp# 
+0x804eca7 A  "Jp`"
+0x804ecb5 A   Hq  
+0x804f1f0 A  @\0(
+0x804f204 A  @\9(
+0x804f302 A  RxJp
+0x804f338 A  RxJq
+0x804f491 A  py Hp
+0x804f4e1 A  pU Hp% 
+0x804f574 A  [xKp
+0x804f65e A  ++KK
+0x804f692 A  RxJp
+0x804f6d2 A  RxJp
+0x804f712 A  RxJp
+0x804f752 A  RxJp
+0x804f7fe A  RxJp
+0x804f83e A  RxJp
+0x804fb12 A  SrSz
+0x804fb1a A  SrSz
+0x804fb22 A  SrSz
+0x804fb2a A  SrSz
+0x804fb32 A  SrSz
+0x804fd45 A  p4 HpV 
+0x804fd54 A  Zp("
+0x804fda7 A  p4"JpV"
+0x804fdbe A  h0("
+0x805002e A  @{d!
+0x8050076 A  @yd!
+0x8050164 A  @{d!
+0x80501ac A  @yd!
+0x8050367 A  pHpO
+0x805070a A  H0 "
+0x8050987 A  sHsA
+0x8051044 A  @AAd
+0x80510ca A  @AAd
+0x805115d A  x (@
+0x8051187 A  p:"Jp0"
+0x805127c A  P06"
+0x8051b7f A  pw Hpr 
+0x8052270 A  E Hu
+0x805247e A  &`Nf
+0x80528cc A  P0@"
+0x8052b75 A  `pGI
+0x8052fc1 A  qE"Jq
+0x805337a A  p0 "
+0x805383e A  p08"
+0x80539c7 A  pHpO
+0x8053a8e A  H0("
+0x8053b22 A  Pp&"
+0x8053d71 A   X O
+0x8053e0b A   A G
+0x8053e19 A   B D
+0x8053e27 A   D A
+0x8053e35 A   E H
+0x8053e43 A   F n!
+0x8053e4f A   G B
+0x8053ea1 A   W J
+0x8053ebb A   ] H
+0x8053ec9 A   ^ O
+0x8053ee5 A   ` O
+0x8053ef3 A   * A
+0x8053f01 A   0 E
+0x8053f51 A   Y B
+0x8053f5f A   ) A
+0x8053fad A  "Jqi"
+0x805402d A  $Lq-$
+0x8054089 A   Hp@
+0x8054898 A  b Q!
+0x80548b8 A  / ?!
+0x8054956 A  B 2!
+0x8054f32 A  H0 "
+0x80550eb A  pP Hp
+0x8055139 A  pJqD"
+0x8055147 A  r%"JrB"
+0x80553a3 A  qLqO
+0x80553dd A   Hv@ 
+0x8055727 A  `P`O
+0x8055e09 A  aAaO
+0x8057bc6 A  H0 "
+0x8057c1a A  H0 "
+0x8058c71 A  x@\0
+0x8058e07 A  x@\~(
+0x8058e1b A  x@\|(%
+0x80593c7 A  sBzJs
+0x805a135 A   HpH
+0x805a2ef A   Hpq
+0x805aad0 A  "0 !
+0x805c39d A  p@ o
+0x805c9df A   HuE
+0x805d295 A  x2(+
+0x805d4cf A  h@z@
+0x805d4f9 A  h@z@
+0x805f755 A  `AyJ
+0x805fb55 A  h@z@
+0x805fed6 A  @ziF
+0x805feea A  Ar@z
+0x806046a A  AxByF
+0x806065f A   HpH
+0x8060717 A  `2 S
+0x8060be1 A  hQzA
+0x8061c79 A  D@x/('
+0x8061c95 A  D@x:(
+0x8061cb0 A  @\9(
+0x8061ce6 A  @\iF
+0x8061ced A  `9!0"
+0x8061d25 A  D@x/('
+0x8061d41 A  D@x:(
+0x8061d5c A  @\0(
+0x8061d92 A  @\jF
+0x8061d99 A  `9!0"
+0x8062502 A  @\,(
+0x806259d A  `!!Q`
+0x8062688 A  @\,(
+0x806271f A  `0!Q`
+0x8062758 A  @\,(
+0x80627f7 A  `?!Q`
+0x806283e A  @\.(
+0x80628ab A  `N!Q`
+0x806290d A  `\!Q`
+0x806299f A  `z :!
+0x80629bb A  `z :!
+0x8062e43 A  D_ !
+0x8062e8f A  Dt !
+0x8062edd A  `*!Q`
+0x8063033 A  `6!Q`
+0x806303d A  `u"#
+0x80631e1 A  `z :!
+0x80631fd A  `z :!
+0x806335f A  `\!Q`
+0x806357b A  `!!Q`
+0x8063621 A  `0!Q`
+0x80636df A  `?!Q`
+0x806379d A  `N!Q`
+0x806383f A  `]!Q`
+0x8063953 A  `!!Q`
+0x8063a11 A  `0!Q`
+0x8063acf A  `?!Q`
+0x8063bc5 A  `N!Q`
+0x8063c6f A  `]!Q`
+0x8064029 A  `o!Q`
+0x806406b A  `o!Q`
+0x80640ae A  @\ (
+0x80641cb A  `o!Q`
+0x80645d8 A  jFP`K
+0x8064673 A   n!d"
+0x80646aa A  jFP`K
+0x8064734 A  jFP`J
+0x8064875 A  `/ >!
+0x806489f A  `9 T!
+0x80648db A   n!<"
+0x8064937 A  !A`(!
+0x8064a5d A  `< >!
+0x8064abf A  `_ >!#"
+0x8064b45 A  `# T!
+0x8064bcb A  `A T!
+0x8064c51 A  `_ T!
+0x80658c1 A  xX(/
+0x80658e3 A  !A`P!
+0x8065911 A  !A`P!
+0x8065933 A  !A`P!
+0x8065a15 A  `s!Q`
+0x8065a67 A  `s!Q`
+0x8065aa0 A  !0iF
+0x8065aa7 A  `< s!
+0x8065b09 A  `s!Q`} 
+0x8065b11 A  `x ("
+0x8065b3f A  `s!Q`
+0x8065b47 A  `x ("
+0x8066e99 A  $0F)F"F
+0x8067009 A  `q x"
+0x806704c A  q *"
+0x8067063 A  `q x"
+0x80670b4 A  q *"
+0x80670c2 A  q )"
+0x80670da A  q *"
+0x80670f1 A  `q x"
+0x8067446 A  g 2"
+0x806745d A  `g n"
+0x80674db A  `X d"
+0x8067538 A  X E"
+0x8067558 A  X F"
+0x806757a A  X E"
+0x8067588 A  X F"
+0x80675ae A  X E"
+0x80675ce A  X F"
+0x80675f0 A  X E"
+0x80675fe A  X F"
+0x806766c A  X E"
+0x806767a A  X F"
+0x806769e A  X E"
+0x80676ac A  X F"
+0x8067700 A  jFP`K
+0x8067a79 A  `)!Q`
+0x8067ac3 A  `)!Q`
+0x8067b03 A  `:!Q`
+0x8067be1 A  `)!Q`
+0x8067c19 A  `)!Q`
+0x8067c57 A  `:!Q`
+0x8067ea5 A  `)!Q`
+0x8067ef1 A  `)!Q`
+0x8067f2b A  `:!Q`
+0x806808d A  `)!Q`
+0x8068159 A  `:!Q`
+0x8068225 A  `G!Q`
+0x80682ff A  `T!Q`
+0x8068325 A  `T!Q`
+0x806839b A  `)!Q`
+0x806846f A  `z C!
+0x80684bb A  `e!Q`
+0x8068563 A  0C# 
+0x8068585 A  0:# 
+0x8068625 A  `e!Q`
+0x80686cd A  `e!Q`
+0x806870b A  `e!Q`
+0x806879f A   C" 
+0x80687bf A   :" 
+0x8068867 A  `e!Q`
+0x80688d3 A  `e!Q`
+0x8068911 A  `e!Q`
+0x806894b A  `e!Q`
+0x80689c7 A  \00D
+0x8068a3b A  \70D
+0x8068b73 A  `  7"
+0x8068ba5 A  `  V"
+0x8068c0f A  `  V"
+0x8068cbb A  `  V"
+0x8068d77 A  `  V"
+0x8068da9 A  `  7"
+0x80690e3 A  `@!_"
+0x806926d A  `2 @!b"
+0x8069293 A  `2 @!b"
+0x80692d9 A  `2 @!b"
+0x806933f A  `2 @!b"
+0x8069365 A  `2 @!b"
+0x80693e3 A  `0 @!d"
+0x8069409 A  `0 @!d"
+0x8069471 A  `2 @!b"
+0x8069497 A  `2 @!b"
+0x8069513 A  `: @!Z"
+0x80695fd A  `: @!Z"
+0x8069757 A   @!v"
+0x80697ef A  `: @!Z"
+0x80698a7 A  `q ("
+0x8069acb A   P`K
+0x8069f03 A  # F*F
+0x8069fe3 A  # F*F
+0x806a11f A  & F2F
+0x806a167 A  $(F!F2F
+0x806a1b0 A  7 _"
+0x806a2a6 A  C`2!
+0x806a2f0 A  &" #
+0x806afc2 A         
+0x806afd9 A      
+0x806b45f A   ,!#"
+0x806b4e3 A  `B ,!
+0x806b569 A  `e ,!
+0x806b6db A  `S ,!#"
+0x806b7e9 A  `+ B!
+0x806b86f A  `I B!
+0x806bffd A  |Imd[
+0x806fabd A  y02J
+0x806fae7 A  y02J
+0x806faf8 A  @z00
+0x8070c0c A  :@:$#
+0x8071166 A  :@:$#
+0x8071dc4 A  B`J"
+0x8071eb4 A  iFJ`
+0x80720ec A  B`J"
+0x807214f A  hiFJ`
+0x807217f A  hKhiF
+0x80722b8 A  B`J"
+0x80723fd A  `(!h#
+0x8072597 A  hiFJ`
+0x8072638 A  2"1F
+0x8072806 A  B`J"
+0x80729a2 A  iFJ`
+0x8072c1f A  !ByA
+0x8072c97 A  q:'%
+0x807307f A  !ByA
+0x80730f7 A  q:'%
+0x8074119 A  !ByA
+0x8074191 A  q:'%
+0x807426f A  1SyA
+0x80742d5 A  !."!
+0x807450d A  `u  
+0x8074527 A  `_!j#
+0x80746cf A  !ByA
+0x8074737 A  1SyA
+0x807491d A  z0($
+0x807492c A  @z0(
+0x8074a6e A  @x!8
+0x8074ecf A  !ByA
+0x8074f47 A  q:'%
+0x8075025 A  1SyA
+0x8075087 A  !."!
+0x8075268 A  @\N(
+0x807527c A  @\S(
+0x80752cc A  @\,(
+0x80753dd A  `_!j#
+0x807540a A  @\E(
+0x807541e A  @\W(
+0x8075468 A  @\,(
+0x807553d A  1SyA
+0x807556e A  @\.(
+0x8075c87 A  D@zD
+0x80768a9 A  !]":#
+0x80769e7 A   H!(
+0x80769f8 A    |"U#
+0x8076a3f A  `I!T#
+0x8076a6d A  `I!{"T#
+0x8076a83 A  `! I!{"T#
+0x8076aa7 A  #C`A!
+0x8076ac1 A  `T!$
+0x8076ac7 A  "c#%
+0x8076b33 A   T! 
+0x8076bca A  C`A!
+0x8076c16 A  C`A!
+0x8076c61 A  #C`A!
+0x8076cad A  #C`T!
+0x8076cfe A  C`A!
+0x8076d49 A  #C`A!
+0x8076d99 A  #C`T!
+0x8076dc6 A  C`A!
+0x8076e41 A  #C`A!
+0x8076ea5 A  `T!Q`
+0x8076efc A  C`A!
+0x8076f6f A  #C`A!
+0x8076f9d A  `T!Q`
+0x8076fbd A  #C`T!
+0x8077055 A  #C`A!
+0x80770bb A  `T!Q`
+0x80770df A  #C`T!
+0x8077103 A  #C`A!
+0x8077147 A  #C`T!
+0x8077169 A  #C`A!
+0x80771db A  #C`T!
+0x80771f9 A  #C`T!
+0x8077275 A  #C`T!
+0x8077293 A  #C`T!
+0x80772ff A  #C`T!
+0x807731d A  #C`T!
+0x807734c A  C`A!
+0x8077405 A  #C`A!
+0x8077491 A  #C`A!
+0x807751d A  #C`A!
+0x80775a9 A  #C`A!
+0x807763a A  C`A!
+0x807769c A  C`A!
+0x80776f7 A  #C`A!
+0x8077781 A  #C`A!
+0x807780b A  #C`A!
+0x8077843 A  #C`A!
+0x807787b A  #C`A!
+0x80778b3 A  #C`A!
+0x80778eb A  #C`A!
+0x8077923 A  #C`A!
+0x80779ad A  #C`A!
+0x8077a35 A  #C`A!
+0x8077ac3 A  #C`A!
+0x8077b01 A  #C`A!
+0x8077b2f A  #C`A!
+0x8077baf A  #C`A!
+0x8077c2d A  #C`A!
+0x8077c65 A  #C`A!
+0x8077ce1 A  #C`A!
+0x8077d66 A  C`A!
+0x8077dc8 A  C`A!
+0x8077e2a A  C`A!
+0x8077e75 A  #C`T!
+0x8078071 A  `)!Q`
+0x80780bb A  `)!Q`
+0x80780fb A  `:!Q`
+0x80781c3 A  `)!Q`
+0x8078209 A  `)!Q`
+0x8078241 A  `)!Q`
+0x8078281 A  `:!Q`
+0x80784d3 A  `)!Q`
+0x807851f A  `)!Q`
+0x8078559 A  `:!Q`
+0x80786a1 A  `)!Q`
+0x807879d A  `)!Q`
+0x80787d5 A  `)!Q`
+0x8078813 A  `:!Q`
+0x80788a3 A  `z C!
+0x80789c7 A  `e!Q`
+0x8078a3f A  `e!Q`
+0x8078a83 A  `e!Q`
+0x8078adf A  `e!Q`
+0x8078b17 A  `e!Q`
+0x8078b8d A  `e!Q`
+0x8078bd9 A  `e!Q`
+0x8078d07 A  `e!Q`
+0x8078d5f A  `e!Q`
+0x8078da3 A  `e!Q`
+0x8078def A  `e!Q`
+0x8078e37 A  `e!Q`
+0x8078e83 A  `e!Q`
+0x8078efb A  `e!Q`
+0x8078f25 A  `e!Q`
+0x8078f51 A  `e!Q`
+0x8078f9f A  #S`B!
+0x807906b A  #S`B!
+0x80790b1 A  #S`B!
+0x80790d5 A  #C`B!
+0x8079478 A  jFP`K
+0x80794e9 A   n!<"
+0x807956a A  jFP`K
+0x8079d12 A  { ("
+0x8079d76 A  { ,"
+0x8079e26 A  { -"
+0x8079e80 A  { '"
+0x8079f16 A  { '"
+0x8079f8a A  { '"
+0x807a040 A  { '"
+0x807a0ce A  { ,"
+0x807a4f8 A  .+^da(
+0x807a501 A  CFI7%g41L:UORX[
+0x807a6cd A   P`J
+0x807a749 A  `( @!d"
+0x807bb62 A  q /"
+0x807bb77 A  `q x"
+0x807bbc8 A  q /"
+0x807bbd6 A  q ."
+0x807bbee A  q /"
+0x807bc03 A  `q x"
+0x807be75 A  `X c"
+0x807bec4 A  X G"
+0x807bee4 A  X H"
+0x807bf06 A  X G"
+0x807bf14 A  X H"
+0x807bf3a A  X G"
+0x807bf5a A  X H"
+0x807bf7c A  X G"
+0x807bf8a A  X H"
+0x807bff6 A  X G"
+0x807c004 A  X H"
+0x807c028 A  X G"
+0x807c036 A  X H"
+0x807c0b5 A  \00D
+0x807c129 A  \70D
+0x807c34e A  g 3"
+0x807c363 A  `g n"
+0x807c4ea A  = V"!
+0x807c4fa A  = F"!
+0x807c50a A  = O"!
+0x807c7e7 A   P`K
+0x807c81b A   P`K
+0x807cad9 A  xX(^
+0x807cba5 A  xD(}
+0x807cd29 A  xV(@
+0x807ce63 A  x&(i
+0x807ce83 A  xA(Y
+0x807cea3 A  xW(I
+0x807ceb3 A  xW(A
+0x807cec3 A  xA(9
+0x807ced3 A  xB(1
+0x807cee3 A  xC()
+0x807cef3 A  xD(!
+0x807cf33 A  xZ(@
+0x807d05b A   P`K
+0x807d083 A   P`K
+0x807d09f A   P`K
+0x807d34f A   P`K
+0x807d4eb A  !]":#
+0x807d515 A  !]":#
+0x807d53f A  !]":#
+0x807d559 A  !]":#
+0x807d5be A  C`A!
+0x807d63b A  #C`A!
+0x807d66b A  `T!c#
+0x807d6aa A  C`A!
+0x807d78a A  C`A!
+0x807d871 A  `s!Q`
+0x807d8ab A  `s!Q`} 
+0x807d8b3 A  `x 0"
+0x807d8e1 A  `s!Q`
+0x807d8e9 A  `x 0"
+0x807d919 A  `s!Q`
+0x807dba6 A  6 V"!
+0x807dbb6 A  6 F"!
+0x807dbc6 A  6 O"!
+0x807f7df A  D@x0
+0x807f835 A  D@x0
+0x8080435 A  x@(&
+0x80804b1 A  xU(&
+0x8084b8f A  DHi@
+0x8084bb7 A  DHi@
+0x8084dcc A  S Hb
+0x8084de0 A  S Hb
+0x8084df4 A  S Hb
+0x8085019 A  @pGN
+0x8085029 A  @pGN
+0x8085897 A  qx!Qq
+0x80862fd A  h(F~
+0x808644b A  h(F~
+0x80864de A  K02# 
+0x8086556 A  K03# 
+0x80865ce A  K04# 
+0x8086819 A  x0($
+0x8086828 A  @x0(
+0x80868dd A  `!!Q`
+0x8086925 A  `0!Q`
+0x8086a4d A  `!!Q`
+0x8086af3 A  `0!Q`
+0x8086bc8 A  jFP`J
+0x8086cc4 A  70RyP
+0x8086ccd A  h(F}
+0x8086ce6 A  5 2"%
+0x8086d46 A  70RyP
+0x8086d4f A  h(F}
+0x8086d68 A  5 3"%
+0x8086dc8 A  70RyP
+0x8086dd1 A  h(F}
+0x8086dea A  5 4"%
+0x8086eca A  7 ByJ
+0x80873bd A  `2 ,!
+0x80873eb A  `# B!
+0x80874b5 A   n!<"
+0x808762d A  pjFO
+0x808767b A  `e!i#
+0x80876af A  piFD
+0x8087863 A   n!<"
+0x80878b9 A   n!B"}#
+0x80878ed A   n!<"
+0x8087923 A   n!<"
+0x808796d A  `n!Q`w 
+0x8087975 A  `j ."
+0x80879a1 A  `n!Q`j 
+0x80879e5 A  `n!Q`w 
+0x80879ed A  `j ."
+0x8087a19 A  `n!Q`q 
+0x8087a21 A  `j ."
+0x8087aec A  o hF
+0x80880c9 A  pjFO
+0x8088353 A   / !
+0x80885f7 A   n!B"}#
+0x8088635 A   n!B"}#
+0x8088669 A   n!<"
+0x8088695 A   n!B"}#
+0x80886c9 A   n!<"
+0x8088757 A   n!<"
+0x80887a9 A   n!<"
+0x80887db A   n!<"
+0x8088811 A   n!<"
+0x8088833 A   n!B"}#
+0x8088867 A   n!<"
+0x80888a5 A  `n!Q`w 
+0x80888ad A  `j ."
+0x80888e9 A  `n!Q`w 
+0x80888f1 A  `j ."
+0x808891d A  `n!Q`q 
+0x8088925 A  `j ."
+0x8088bf9 A   n!B"}#
+0x8088c35 A  `n!Q`w 
+0x8088c3d A  `j ."
+0x8088c69 A  `n!Q`q 
+0x8088c71 A  `j ."
+0x8088ca5 A   n!/
+0x8088caa A  B"}#0
+0x8088cef A  !]":#
+0x8088da6 A  C`A!
+0x8088e34 A  C`A!
+0x8088ebe A  C`A!
+0x8088f48 A  C`A!
+0x8088ff6 A  C`A!
+0x8089090 A  C`A!
+0x8089181 A  #C`A!
+0x80891a3 A  #C`A!
+0x80891c5 A  #C`T!
+0x8089269 A  #C`A!
+0x808928b A  #C`A!
+0x80892ad A  #C`T!
+0x808934b A  #C`A!
+0x808936b A  #C`A!
+0x808939d A  #C`A!
+0x80893bd A  #C`A!
+0x80893d9 A  hAhhF
+0x80893e1 A  #C`T!
+0x808947d A  #C`A!
+0x808949f A  #C`A!
+0x80894b9 A  hAhhF
+0x80894c1 A  #C`T!
+0x808952d A  #C`A!
+0x80895a5 A  #C`T!
+0x80895c3 A  #C`T!
+0x808962f A  #C`T!
+0x808964d A  #C`T!
+0x80896b7 A  #C`A!
+0x8089707 A  #C`T!
+0x8089755 A  #C`A!
+0x8089783 A  `T!Q`
+0x80897a3 A  #C`T!
+0x80897c9 A  #C`A!
+0x8089885 A  #C`T!
+0x808989f A  hAhhF
+0x80898a7 A  #C`T!
+0x8089912 A  C`A!
+0x808998d A  #C`A!
+0x8089a19 A  #C`A!
+0x8089ab3 A  #C`A!
+0x8089bc1 A  #C`T!
+0x8089c58 A  C`A!
+0x8089ca8 A  C`A!
+0x8089db9 A  pjFO
+0x8089f93 A   n!<"
+0x8089fad A   n!B"}#
+0x8089feb A  `n!Q`w 
+0x8089ff3 A  `j ."
+0x808a01f A  `n!Q`q 
+0x808a027 A  `j ."
+0x808a3b3 A   n!<"
+0x808a3fd A  `n!Q`w 
+0x808a405 A  `j ."
+0x808a431 A  `n!Q`j 
+0x808a475 A  `n!Q`w 
+0x808a47d A  `j ."
+0x808a4a9 A  `n!Q`q 
+0x808a4b1 A  `j ."
+0x808a593 A  DBxF
+0x808a5f7 A  DBxF
+0x808a777 A  pjFD
+0x808a8da A  iFJ`
+0x808a97b A  xiFJ`
+0x808ac7c A  jFP`J
+0x808aecc A  `D@xD
+0x808b5a5 A  `JyP
+0x808b61b A  `JyP
+0x808c0fe A  7 kF
+0x808c153 A  x"(4
+0x808c1ae A  7 kF
+0x808ce7b A  `JyP
+0x808d49d A  x08v
+0x808d649 A  D@z08v
+0x808ea87 A  pIyP
+0x808eac3 A  `JyP
+0x808eb17 A  `JyP
+0x808eb61 A  `JyP
+0x808eba9 A  `JyP
+0x808ed57 A  `ByQ
+0x808edb5 A  `ByQ
+0x808ee2d A  pIyP
+0x808ee79 A  `JyP
+0x808eed3 A  pIyP
+0x808ef0f A  `JyP
+0x808ef6b A  `JyP
+0x808efb1 A  `JyP
+0x808f033 A  `JyP
+0x808f07b A  `JyP
+0x808f0d1 A  pIyP
+0x808f147 A  `JyP
+0x808f191 A  `JyP
+0x808f1e7 A  `JyP
+0x808f22d A  `JyP
+0x808f285 A  pIyP
+0x808f2c9 A  pIyP
+0x808f305 A  `JyP
+0x808f34f A  `ByQ
+0x808f65f A  pIyP
+0x808f843 A  `JyP
+0x808f89f A  `JyK
+0x808f8b9 A  `JyP
+0x808f933 A  pIyP
+0x808fb1f A  `JyP
+0x808fe27 A  `JyP
+0x808ff17 A  `JyP
+0x8090197 A  `JyP
+0x8090287 A  `JyP
+0x80903d9 A  `JyP
+0x809041f A  `JyP
+0x8090465 A  `JyP
+0x8090507 A  `JyP
+0x809054d A  `JyP
+0x8090593 A  `JyP
+0x80905d9 A  `JyP
+0x809070b A  `JyK
+0x8090725 A  `JyP
+0x80907ff A  `JyA
+0x8090819 A  `JyP
+0x809093b A  `JyK
+0x8090955 A  `JyP
+0x80909f5 A  `JyC
+0x8090a0f A  `JyP
+0x8090abd A  `JyP
+0x8090b5f A  `JyP
+0x8090bfd A  `JyP
+0x8090d23 A  `JyP
+0x80911e7 A  `JyP
+0x8091243 A  `JyP
+0x809129f A  `JyP
+0x80913d9 A  `JyP
+0x80915af A  `JyP
+0x8091605 A  `JyP
+0x809164b A  `JyP
+0x80916a9 A  pIyP
+0x8091785 A  `JyP
+0x80917f1 A  `JyP
+0x8091837 A  `JyP
+0x8091895 A  `JyP
+0x80918db A  `JyP
+0x8091973 A  `JyP
+0x8091a5f A  `JyP
+0x8091ab3 A  pIyP
+0x8091b9d A  pIyP
+0x8091e1f A  pIyP
+0x8091e69 A  pIyP
+0x8091f7f A  `IyP
+0x8091fcb A  pIyP
+0x8092025 A  pIyP
+0x8092117 A  `ShA
+0x809213b A  0ShP
+0x8092155 A  0RhP
+0x80926c5 A  `JyP
+0x8092739 A  pIyP
+0x8092797 A  `JyP
+0x8092827 A  pIyP
+0x8092875 A  pIyP
+0x80928bf A  pIyP
+0x80929f7 A  `JyP
+0x8092a69 A  `JyP
+0x8092adb A  `JyP
+0x8092b4d A  `JyP
+0x8092bbf A  `JyP
+0x8092cb3 A  pIyP
+0x8092d05 A  `JyP
+0x8092e27 A  `ByQ
+0x8092e9b A  `JyP
+0x8092ef7 A  `JyP
+0x8092f53 A  `JyP
+0x8092fb7 A  `JyP
+0x8093013 A  `JyP
+0x8093115 A  `IyP
+0x80936cf A  (b+'*
+0x80936d5 A  *o,u-<3H
+0x8093775 A  `JyF
+0x809384b A  `JyP
+0x8093897 A  `@x`
+0x80938e7 A  `JyP
+0x809392d A  `JyP
+0x809399f A  `JyP
+0x8093d1f A  `JyK
+0x8093d39 A  `JyP
+0x8093e43 A  `JyF
+0x8094445 A  `JyP
+0x80944b5 A  `JyP
+0x8094b73 A  `JyP
+0x8094be3 A  `JyP
+0x8094c55 A  `JyP
+0x8095097 A  `JyK
+0x80961c5 A  `AyC
+0x809621b A  `JyP
+0x809629b A  0RyP
+0x809647f A  `AyC
+0x8096585 A  pIyP
+0x8096769 A  `AyC
+0x80967bf A  `JyP
+0x809683f A  0RyP
+0x8096b49 A  `AyC
+0x8096bdd A  `JyP
+0x8096d85 A  pIyP
+0x8096e5b A  pIyP
+0x8096ec2 A  "0 !
+0x8096ef1 A  `JyP
+0x8096f63 A  `JyP
+0x8096ff9 A  `JyP
+0x8097063 A  `JyP
+0x8097187 A  `JyP
+0x809723b A  `JyP
+0x8097565 A  x@('
+0x809758d A  `JyP
+0x809796f A  `JyP
+0x8097a3f A  `JyP
+0x8097afb A  `JyP
+0x8097b83 A  `JyP
+0x8097c21 A  `JyP
+0x8097cbb A  `JyP
+0x8097d43 A  `JyP
+0x8097def A  `@h+
+0x8097e55 A  `JyP
+0x8097eab A  `JyP
+0x8097f29 A  `JyP
+0x8097fdb A  `AyC
+0x8098101 A  &Ilm
+0x8098127 A  `JyP
+0x809816d A  `JyP
+0x80981b3 A  `JyP
+0x80981fb A  `JyP
+0x80982eb A  `JyP
+0x8098331 A  `JyP
+0x8098377 A  `JyP
+0x80983cd A  `JyP
+0x8098413 A  `JyP
+0x809845b A  `SyP
+0x8098757 A  `JyP
+0x80987d7 A  `JyP
+0x8098ad5 A  pSyC
+0x8098af1 A  0RyP
+0x8098d19 A  `JyP
+0x8098fe0 A  I ByF
+0x8099016 A  J ByF
+0x809904c A  K ByF
+0x8099082 A  L ByF
+0x80992fb A  pIyP
+0x8099349 A  pIyP
+0x80993d9 A  pIyP
+0x809946b A  pIyP
+0x80994b9 A  pIyP
+0x809954b A  pIyP
+0x8099599 A  pIyP
+0x8099a95 A  `JyP
+0x8099b07 A  `JyP
+0x8099b5b A  pIyP
+0x8099bc3 A  `JyP
+0x8099c2f A  pIyP
+0x8099ca1 A  pIyP
+0x8099ced A  pIyP
+0x8099e9f A  `JyP
+0x8099f11 A  `JyP
+0x8099f83 A  `JyP
+0x8099ff7 A  `JyP
+0x809a13d A  `JyP
+0x809a233 A  `JyP
+0x809a28f A  `JyP
+0x809a31e A  B\B 
+0x809a36d A  `JyP
+0x809a3c9 A  `JyP
+0x809a46f A  `JyP
+0x809a4f5 A  `JyP
+0x809a57d A  `JyP
+0x809afc6 A  9I_uD
+0x809b1ef A  `JyP
+0x809b235 A  `JyP
+0x809b6e4 A  Aa@iC
+0x809b714 A  Aa@iC
+0x809c7dd A  `JyK
+0x809c85a A  @\d(
+0x809c955 A  `JyK
+0x809cb89 A  `@hM
+0x809d11b A  0RyP
+0x809d585 A  0RyP
+0x809d70b A  `JyP
+0x809da1f A  `JyP
+0x809dbe9 A  `JyP
+0x809dd7d A  x@('
+0x809dda5 A  `JyP
+0x809e0cd A  `ByQ
+0x809e0ef A  pAyD
+0x809e155 A  x@('
+0x809e17d A  `JyP
+0x809e511 A  `ByQ
+0x809e533 A  pAyD
+0x809e57b A   ByH
+0x809e5b1 A   ByH
+0x809e63b A   ByE
+0x809e671 A   ByE
+0x809e6a7 A   ByE
+0x809e83b A  `@h4
+0x809ee51 A  pIyP
+0x809f5fb A  `JyP
+0x809f6f1 A  `SyP
+0x809f97d A  `JyK
+0x809fae5 A  `JyD
+0x80a002d A  `JyJ
+0x80a017f A  pIyP
+0x80a02d9 A  pIyP
+0x80a036f A  `JyP
+0x80a03ed A  pIyP
+0x80a043b A  pIyP
+0x80a0679 A  `JyP
+0x80a07bd A  *M|D
+0x80a09f1 A  `JyP
+0x80a0d33 A  `JyA
+0x80a0fe3 A  `JyP
+0x80a11ff A  pIyP
+0x80a12e3 A  pIyP
+0x80a18c0 A  P"')@$
+0x80a18c7 A  "')2#
+0x80a19c9 A  `JyP
+0x80a1a15 A  `@x`
+0x80a1a69 A  `JyP
+0x80a1aaf A  `JyP
+0x80a1b21 A  `JyP
+0x80a1e9d A  0RyP
+0x80a2097 A  0RyP
+0x80a24bb A  `JyP
+0x80a251f A  `JyP
+0x80a2675 A  0RyP
+0x80a2bad A  `JyP
+0x80a2c11 A  `JyP
+0x80a2c83 A  `JyP
+0x80a2ded A  0RyP
+0x80a2ffb A  `JyK
+0x80a3078 A  @\d(
+0x80a3173 A  `JyA
+0x80a31e7 A  `ByJ
+0x80a32ad A  `JyK
+0x80a3381 A  `JyP
+0x80a33c7 A  `JyP
+0x80a3433 A  `JyP
+0x80a3479 A  `JyP
+0x80a34e5 A  `JyP
+0x80a352b A  `JyP
+0x80a3587 A  `PyJ
+0x80a35a3 A  `SyQ
+0x80a36fd A  0RyP
+0x80a3789 A  `JyP
+0x80a3833 A  0RyP
+0x80a3873 A  `JyP
+0x80a39c3 A  0RyP
+0x80a3a85 A  `JyP
+0x80a3b2f A  0RyP
+0x80a3b6f A  `JyP
+0x80a3c8f A  `JyB
+0x80a3e8d A  `JyB
+0x80a3fa9 A  `JyP
+0x80a402b A  `ByQ
+0x80a404d A  pAyD
+0x80a41b1 A  `JyP
+0x80a4233 A  `ByQ
+0x80a4255 A  pAyD
+0x80a457f A  pIyP
+0x80a479b A  `JyB
+0x80a4e3b A  pIyP
+0x80a4e85 A  pIyP
+0x80a4ec5 A  pIyP
+0x80a4f5f A  `JyP
+0x80a5669 A  `JyG
+0x80a5683 A  `JyP
+0x80a56c7 A  `JyG
+0x80a56e1 A  `JyP
+0x80a5da9 A  `JyP
+0x80a5fa3 A  pIyP
+0x80a6053 A  pIyP
+0x80a60af A  pIyP
+0x80a60f7 A  pIyP
+0x80a6189 A  `JyK
+0x80a676f A  pIyP
+0x80a682d A  pIyP
+0x80a6cc5 A  `JyP
+0x80a6d4b A  `JyP
+0x80a73ba A  9I_uD
+0x80a89e3 A  `JyK
+0x80a8b49 A  `JyK
+0x80a8c81 A  `JyK
+0x80a984e A  @\9(
+0x80a9862 A  @\/(
+0x80a999f A  LXdp
+0x80a9c7c A  "0 !q
+0x80a9d75 A  Nsut
+0x80aa4bb A  pIyP
+0x80aa513 A  pIyP
+0x80aa69d A  0RyP
+0x80aa813 A  pIyP
+0x80aa86b A  pIyP
+0x80aab01 A  pJyP
+0x80aab63 A  pJyP
+0x80aabd9 A  pJyP
+0x80aac31 A  pJyP
+0x80aac89 A  pJyP
+0x80aad41 A  pJyP
+0x80aadcd A  `JyK
+0x80aae5f A  pJyP
+0x80aaead A  pJyP
+0x80ab1b3 A  `JyJ
+0x80ab221 A  `JyA
+0x80ab429 A  `JyP
+0x80ab4af A  `JyP
+0x80ab565 A  pIyP
+0x80abeb5 A  `CyQ
+0x80abf37 A  pIyP
+0x80abf7f A  pIyP
+0x80abffb A  `JyJ
+0x80ac1b3 A  `RyP
+0x80ac237 A  pIyP
+0x80ac27f A  pIyP
+0x80ac447 A  `RyP
+0x80ac4cb A  pIyP
+0x80ac513 A  pIyP
+0x80ac60d A  pIyP
+0x80ac655 A  pIyP
+0x80ac725 A  pIyP
+0x80ac76d A  pIyP
+0x80ac83d A  pIyP
+0x80ac885 A  pIyP
+0x80ac931 A  pIyP
+0x80acb2b A  Nstu
+0x80ad40e A  B\B 
+0x80ad5e0 A  ,@Th|
+0x80ad721 A  `JyP
+0x80ae997 A  pJyP
+0x80ae9ef A  pJyP
+0x80aea47 A  pJyP
+0x80aea95 A  pJyP
+0x80aec03 A  pJyP
+0x80aec5b A  pJyP
+0x80aecb3 A  pJyP
+0x80aed01 A  pJyP
+0x80aeeb7 A  D  Hr
+0x80aef69 A  z00D
+0x80af97f A  xV($
+0x80afdbd A  `k v
+0x80afe0f A  `P v
+0x80afee7 A  `Q v
+0x80b0c07 A  `/ u
+0x80b0c57 A  `@ u
+0x80b0e8b A  xL(9
+0x80b11f1 A  `6 u
+0x80b2047 A  0RyP
+0x80b2107 A  0RyP
+0x80b21c5 A  0RyP
+0x80b2285 A  0RyP
+0x80b25a1 A  x2(+
+0x80b268f A  x2(+
+0x80b2729 A  x2(+
+0x80b3e5a A  pGpG
+0x80b3f06 A  pGpG
+0x80b631d A  h@iK
+0x80b63ed A  `% p
+0x80b6817 A  `/ p
+0x80b69af A  `% p
+0x80b6bad A  `" o
+0x80b7893 A     H
+0x80b78a1 A   ! C
+0x80b78af A   " H
+0x80b78bd A   # C
+0x80b78cd A     H
+0x80b78db A   ! C
+0x80b78e9 A   " H
+0x80b78f7 A   # C
+0x80b7907 A     H
+0x80b7915 A   ! C
+0x80b7923 A   " H
+0x80b7931 A   # C
+0x80b7941 A     H
+0x80b794f A   ! C
+0x80b795d A   " H
+0x80b796b A   # C
+0x80b797b A     H
+0x80b7989 A   ! C
+0x80b7997 A   " H
+0x80b79a5 A   # C
+0x80b79b5 A     H
+0x80b79c3 A   ! C
+0x80b79d1 A   " H
+0x80b79df A   # C
+0x80b7a23 A     H
+0x80b7a31 A   ! C
+0x80b7a3f A   " H
+0x80b7a4d A   # C
+0x80b7a5d A     H
+0x80b7a6b A   ! C
+0x80b7a79 A   " H
+0x80b7a87 A   # C
+0x80b7a97 A     H
+0x80b7aa5 A   ! C
+0x80b7ab3 A   " H
+0x80b7ac1 A   # C
+0x80b7ad1 A     H
+0x80b7adf A   ! C
+0x80b7aed A   " H
+0x80b7afb A   # C
+0x80b7b0b A     H
+0x80b7b19 A   ! C
+0x80b7b27 A   " H
+0x80b7b35 A   # C
+0x80b7b45 A     H
+0x80b7b53 A   ! C
+0x80b7b61 A   " H
+0x80b7b6f A   # C
+0x80b7e0d A  iIi@
+0x80b7e75 A  iIi@
+0x80b82ff A  x (`
+0x80b830f A  x:(X
+0x80b831f A  x;(P
+0x80b832f A  x<(H
+0x80b833f A  x=(@
+0x80b834f A  xD(8
+0x80b835f A  x[(0
+0x80b849a A  T!Ap
+0x80b86a5 A   HtL
+0x80b88ab A  D@xJ
+0x80b891f A  D@xJ
+0x80b8993 A  D@xJ
+0x80b8a07 A  D@xJ
+0x80b8b70 A  " @\
+0x80b9174 A  @xw(
+0x80b93e5 A  xA(#
+0x80b93ee A  @xL(
+0x80b9418 A  @\ (
+0x80b9652 A  @\,(
+0x80b9662 A  @\*(
+0x80ba002 A  @}S(
+0x80ba025 A  |P(g
+0x80ba035 A  }T(_
+0x80ba044 A  @}T(W
+0x80ba06a A  @\0(
+0x80ba1a6 A  @\0(
+0x80ba1f0 A  @\,(
+0x80ba303 A  y0(/
+0x80ba3c6 A  @}S(
+0x80ba3e9 A  |P(0
+0x80ba3f9 A  }T((
+0x80ba408 A  @}T( 
+0x80ba4b1 A  z1($
+0x80ba525 A  D@yC
+0x80ba581 A  DAyC
+0x80bb33b A  #'+/37;?CGKOc
+0x80bb349 A  gkosw{S
+0x80bb45e A  "&:>*.26BFJNVR
+0x80bb53e A   $t(,048|
+0x80bb548 A  <@DHLPTX\p`dhl
+0x80bb6ac A  !%)-159=AEIMQUY]aey
+0x80bb6c5 A  iumq
+0x80bb814 A  !%)-159=AEIMQUY]au
+0x80bb82d A  eqim
+0x80bc375 A  D@x(
+0x80bc3c9 A  D@x8
+0x80bce52 A  @xZ(
+0x80bcf8e A  ByJp
+0x80bd6c3 A  b<Hm
+0x80bd76b A  px N
+0x80bef2b A  ($mC
+0x80bf0fc A  @\-(
+0x80bf172 A  @\ (
+0x80bf19e A  @\-(
+0x80bf1c4 A  A\09
+0x80bf1da A  @\ (
+0x80bf47c A  9JJJJJJJJJ
+0x80bf490 A  [9999
+0x80c0841 A  x6(i
+0x80c0b14 A  @xU(
+0x80c473d A  x (H
+0x80c4fd1 A  h@z@
+0x80c7a49 A  wwwwwwww
+0x80c7a55 A  wwwwfffffffffwwwwwwffff2wwwfwwwf
+0x80c821f A  xP(0
+0x80c822f A  xF((
+0x80c823f A  xr( 
+0x80c8a59 A  n@n@
+0x80cd665 A  p  Y
+0x80cd97f A  pHp_
+0x80ce4b1 A  x;(m
+0x80ce667 A  1Aw@
+0x80ce698 A  c Hw
+0x80d0413 A  qHq&
+0x80d1807 A  q""Z
+0x80d18cf A  q""Z
+0x80d2b63 A  9Aq@yH
+0x80d368b A  x2(A
+0x80d3d77 A  yHqY
+0x80d3e5f A  xV(@
+0x80d4f5f A  `D Q
+0x80d5358 A  @xHp
+0x80d5a15 A  pAxF
+0x80d5acd A  pA{E
+0x80d5b59 A  p@}L
+0x80d5f9b A   ? C
+0x80d6e6f A   , C
+0x80d6e89 A   - B
+0x80d6ed3 A   - @
+0x80d6ee3 A   - C
+0x80d6ff1 A   . @
+0x80d700f A   . B
+0x80d701f A   . B
+0x80d7031 A   , C
+0x80d7047 A   - C
+0x80d7057 A   - C
+0x80d717b A   X O
+0x80d71a9 A   _ @
+0x80d71b9 A   _ O
+0x80d71ef A   _ @
+0x80d71ff A   _ O
+0x80d721d A   ` @
+0x80d7808 A  @A. 
+0x80d7b1c A  @A. 
+0x80d7db1 A   0 E
+0x80d7dc1 A   0 E
+0x80d811f A  hBzH
+0x80d82e7 A   @!k
+0x80d847e A  V = 
+0x80d8624 A  V = 
+0x80d87b8 A  V ; -!
+0x80d87c4 A  V < 
+0x80d88fc A  V = 
+0x80d8a16 A  V = 
+0x80d8ae6 A  V ; -!
+0x80d8b2e A  V < 
+0x80d8b78 A  V < 
+0x80d8baa A  V < 
+0x80d9caa A  & Hp
+0x80d9d74 A    HpB
+0x80d9e0a A    Hp
+0x80da3d5 A  x@x@
+0x80da3eb A  x@x@
+0x80da401 A  x@x@
+0x80da7c1 A  hHh 
+0x80da995 A  1Y`o
+0x80db61b A  x@x@
+0x80dba7e A  = iF*
+0x80dbd5a A  AtA|
+0x80dbf0a A  @\pG
+0x80dc073 A  hHh 
+0x80dc6fc A  & Hp
+0x80dc7c6 A    HpB
+0x80dc85c A    Hp
+0x80dc905 A   HvB
+0x80de0cd A  y#( 
+0x80de37c A  ` Hv
+0x80e0159 A  x<(@
+0x80e145d A  ~HtHi
+0x80e17d9 A  ~JtJi
+0x80e1965 A   PpH
+0x80e1dac A  @xHp
+0x80e1ef6 A  @xHp
+0x80e2677 A  x?(,
+0x80e270d A  x@:R
+0x80e28d2 A  + ,0
+0x80e2946 A  + ,0
+0x80e42b1 A  qA|A
+0x80e4335 A  qA|A
+0x80e4f96 A  AxBy
+0x80e4f9b A  DAp@x
+0x80e5019 A  pAx@y@
+0x80e5533 A  qA|A
+0x80e5984 A  At3!
+0x80e59b4 A  At5!
+0x80e5c43 A  pA|A
+0x80e5f88 A  HtH|
+0x80e62d1 A  rKzCr
+0x80e63c1 A  yAyA
+0x80e6449 A  x@(%
+0x80e64c9 A  yAyA
+0x80e65ad A  x@(%
+0x80e686b A  0PwB
+0x80e6f67 A   HpM
+0x80e6f75 A  0H`O
+0x80e716b A   HpM
+0x80e7179 A  0H`O
+0x80e77ca A  HtF 
+0x80e7dc4 A  Qp@x
+0x80e803c A  3MT\dy
+0x80e9ad0 A  @xh(c
+0x80e9eb8 A  -515555555555
+0x80e9ec7 A  %5!5555555555555555555555555555555)
+0x80eb742 A  @{?(
+0x80eb784 A  @{?(U
+0x80eb8d3 A  y?(@
+0x80ed4d2 A  @~`(
+0x80ee3a6 A  BxHi
+0x80ee5a2 A  BxHi
+0x80ee720 A  BxHi
+0x80ef10d A  xIx@
+0x80ef8d0 A  @~`(
+0x80f075e A  Hv@ 
+0x80f077c A  Hu  
+0x80f0d07 A   5'.
+0x80f1893 A  x@x@
+0x80f1f19 A   Hp@
+0x80f1f53 A   Hp@
+0x80f277b A  %0\;FQ
+0x80f3401 A  y9(q
+0x80f3995 A  y#(#
+0x80f3eed A  "',RkA
+0x80f4200 A  $ Kz
+0x80f420c A  &0I~
+0x80f4610 A  A\09C
+0x80f4647 A  0A\09
+0x80f467f A  0A\09
+0x80f46a8 A  @\N(
+0x80f46e6 A  A\09C
+0x80f473b A  0A\09
+0x80f4773 A  0A\09
+0x80f479c A  @\E(
+0x80f47de A  A\09
+0x80f481e A  qD09
+0x80f482f A  0A\09
+0x80f4868 A  qD09
+0x80f4883 A  0A\09
+0x80f48b2 A  aD09
+0x80f48bc A  @\N(
+0x80f490a A  A\09
+0x80f494c A  qD09
+0x80f497c A  qD09
+0x80f498d A  0A\09
+0x80f49c6 A  qD09
+0x80f49e1 A  0A\09
+0x80f4a10 A  aD09
+0x80f4a1a A  @\E(
+0x80f63f7 A  `; 0
+0x80f6716 A  E IyP
+0x80f6768 A  E IyP
+0x80f6bac A  5BN[C
+0x80f7339 A  pjFA
+0x80f77df A  D@yN
+0x80f8545 A  xc(*
+0x80f87c7 A  xc(/
+0x80f8a21 A  yc(.
+0x80f91e5 A  `# -
+0x80f9519 A  x6(5
+0x80f9529 A  x;(-
+0x80f9bc4 A  RxJp
+0x80f9c6e A  RxJp
+0x80fa301 A  x)(-
+0x80fb6c3 A  pZpiF
+0x80fb8d7 A  pZpiF
+0x80fb944 A  XpiF
+0x80fbb5d A  \@x@
+0x80fbb7e A  2H_v
+0x80fbf4f A  \@x@
+0x80fbfd1 A  DHp3
+0x80fc183 A  DHpZ
+0x80fc1d9 A  DHp/
+0x80fc4de A  Ht* 
+0x80fd6af A  pB|B
+0x80fd9b3 A  pB|B
+0x80fdb75 A  pB|B
+0x80fde79 A  pB|B
+0x80fec37 A  D  Hr
+0x80fecd5 A  D- HrC
+0x80fee38 A  @\~(
+0x80fee76 A  @\~(
+0x80ff3cc A  @xV(
+0x80ff428 A  @xC(
+0x80ff4cd A  x@($
+0x80ff5b3 A  9Aq@y
+0x80ffeaf A  3<EV
+0x810032e A  ' iF
+0x8101680 A  @xHp
+0x8101bf3 A   _ !
+0x8101c2e A  @\ (
+0x8101dc4 A  $,4<
+0x8101e5f A  (4@LX
+0x8101f4d A  xHqD
+0x8102033 A  x?(I
+0x81020e5 A  x?([
+0x81024cb A   + G
+0x81024d9 A   S G
+0x81024e7 A   & F
+0x81024f5 A   ' O
+0x810251d A   $ O
+0x810252b A   % @
+0x8102539 A   2 @
+0x810256d A   + G
+0x810257b A   S G
+0x8102589 A   & F
+0x81025cf A   $ O
+0x81025dd A   % @
+0x81025eb A   2 B
+0x8103367 A  hH~@
+0x81034a3 A  hH~@
+0x81044b3 A  hH~@
+0x810582a A  AqAyC
+0x8105b3c A  AIU^g
+0x8105c34 A  +D]v
+0x810650f A  P-%"
+0x81065f9 A  P:%"
+0x8107590 A  @xHp
+0x81085f5 A  r0 Hr
+0x8108b36 A  @xHp
+0x8108c37 A    !:
+0x8108e31 A   B D
+0x8108e3f A   C A
+0x8108e4d A   I G
+0x8108ecd A   B D
+0x8108edb A   C A
+0x8108ee9 A   I G
+0x8108f79 A   B D
+0x8108f87 A   C A
+0x8109025 A   B D
+0x8109033 A   C A
+0x8109041 A   I G
+0x81091ba A  @A. 
+0x81092d6 A  @A. 
+0x8109400 A  @A. 
+0x81099cd A   ; @
+0x8109a41 A  p@xHp
+0x8109a63 A  qAyYq
+0x8109ff7 A   L!"
+0x810b01f A  D@xO
+0x810b03c A  hF"!
+0x810b0ef A  D@xO
+0x810b33d A  pAxYp
+0x810b34d A  qAyYq
+0x810b39d A  ~XphF
+0x810b683 A   XpiF
+0x810b763 A  q` Hqa 
+0x810bb19 A  x!($
+0x810c1ae A  iF# 
+0x810c6dd A   HwM
+0x810c7d4 A  @xHv
+0x810ccca A  @xXp
+0x810cd1a A  @A. 
+0x810cded A  x[(C
+0x810ce2d A   HpP 
+0x810ce43 A   HpP 
+0x810cf00 A  HrHz
+0x810cf08 A  HrHz
+0x810cf10 A  HrHz
+0x810cf18 A  HrHz
+0x810cfe5 A  xI(.
+0x810cff5 A  xV(&
+0x810d021 A  pBxJp
+0x810d039 A  qBxJq
+0x810d05d A  pBxJp
+0x810d075 A  qBxJq
+0x810d165 A  qP Hq% 
+0x810d197 A  qP Hq% 
+0x810d1c5 A  pByJp
+0x810d1dd A  qByJq
+0x810d1fb A   HpU 
+0x810d211 A  qByJq
+0x810d235 A  pBxJp
+0x810d24d A  qBxJq
+0x810d26b A   HpU 
+0x810d281 A  qBxJq
+0x810d2a5 A  pBzJp
+0x810d2bd A  qBzJq
+0x810d2ed A  qBzJq
+0x810d311 A  pByJp
+0x810d329 A  qByJq
+0x810d34d A  qByJq
+0x810d35d A  pb HpU 
+0x810d381 A  pBxJp
+0x810d399 A  qBxJq
+0x810d3bd A  qBxJq
+0x810d3cd A  p@ Hp
+0x810d3ef A  pBzJp
+0x810d407 A  qBzJq
+0x810d42b A  qBzJq
+0x810d43b A  pP Hp
+0x810d455 A  p! Hp%"
+0x810d463 A  q #Kq
+0x810d4b7 A  0Hr=
+0x810d4cb A  0Hr3
+0x810d4dd A   HpU 
+0x810d503 A  pP Hp
+0x810d529 A  pb HpU 
+0x810d551 A  pu HpP 
+0x810d6bb A  p` Hp
+0x810d715 A  p@ Hp
+0x810d76f A  pP Hp
+0x810d7bb A  pBxJp
+0x810d7d3 A  qBxJq
+0x810d7f4 A  !#Kp%"
+0x810d901 A  pHyHp
+0x810d929 A  pHyHp
+0x810d953 A  pP"Jp
+0x810d9bf A  pQ Hp% 
+0x810f9bd A   @!4
+0x8110dfc A  [hKp
+0x8111055 A  pjFO
+0x811105d A  `m!}#
+0x811132b A  h)F"F'
+0x8111355 A  h)F2F
+0x811135e A  0F!F
+0x8111399 A  !0`'
+0x81113ab A  !"F'
+0x81113cd A  !2F'
+0x81113ef A  !2F(`'
+0x81113fb A  !2F'
+0x8111405 A  !"F'
+0x81118f9 A  pJyP
+0x8111adf A  pJyP
+0x8112daa A  IxQp
+0x81132cf A  xHpF
+0x81132ff A  xJqBx
+0x811330f A  yHrE
+0x8113333 A  xHsE
+0x8113363 A  xHtL
+0x8113dc3 A  x2(U
+0x8113edf A  x2(7
+0x8113fa3 A  x2(A
+0x81140f9 A  x!(5
+0x81178d9 A  DAr@z
+0x81179d2 A  Ar@z
+0x8117a98 A  AvA~
+0x8117bc3 A  yJp@y
+0x8117bff A  pHxPp
+0x8117c19 A  yJp@y
+0x8117c63 A  pBxJp
+0x8117e45 A  x7( 
+0x811874e A  &]4BO&J
+0x811881a A  iFH`
+0x811888d A  DByC
+0x81188b1 A  D@yJ
+0x81195c2 A  8gDi
+0x811972a A  8gDi
+0x81198da A  w Hp
+0x8119916 A  @\N(
+0x811992a A  @\S(
+0x81199be A  @\E(
+0x81199d2 A  @\W(
+0x8119a98 A  @\,(
+0x8119b44 A  @\,(
+0x8119bf4 A  @\,(
+0x8119cc4 A  @\-(
+0x8119cd8 A  @\ (2
+0x8119da8 A  @\0(*
+0x8119dbc A  @\5( 
+0x8119eca A  @\9(
+0x8119ede A  @\/(
+0x811a1ba A  @\.(@
+0x811a226 A  @\0(
+0x811b3e1 A  h@h 
+0x811b403 A  h@h 
+0x811b427 A  h@h 
+0x811b44b A  h@h 
+0x811b4b7 A  h@h 
+0x811b4d7 A  h@h 
+0x811b4fd A  h@h 
+0x811c127 A  h@h 
+0x811c33c A  QhSj@
+0x811c3b4 A  QhSj@
+0x811ce21 A  ABBBBBBBB
+0x811e1c3 A  %* *
+0x811fa63 A  x (5
+0x811fe44 A  @xU(
+0x812059a A  @xG(
+0x81205b8 A  @xT(
+0x81205d6 A  @xA(
+0x812068d A  x.(4
+0x8120e21 A   HpD
+0x8120e81 A   HqL
+0x8120e9d A  x+($
+0x8121161 A  !Qp@z
+0x81212c9 A  xJpB
+0x81212db A   HqL
+0x81212f9 A  x+($
+0x812135f A  pJxL
+0x812151d A   HpL
+0x8121543 A  pJxD
+0x8122461 A  pX Hp
+0x812248f A  x,(@
+0x81225cf A  x+(-
+0x81226bd A  x+($
+0x81228e5 A  x,(C
+0x8123b11 A  xXpiF
+0x8123b61 A  xXpiF
+0x8123c17 A  xHpL
+0x8123cab A  xHqL
+0x8123d3b A  xHrL
+0x8123da5 A  xHpL
+0x8123e09 A  xHsL
+0x81247dd A  D@yF
+0x81248c3 A  D@yK
+0x8124af5 A  D@yK
+0x8125408 A  @\U(
+0x8126e45 A  h@z@
+0x812b058 A  @\d(
+0x812b1d6 A  B!Hp6
+0x812bc2f A  h@hA
+0x812bc34 A  <0P`
+0x812c299 A  h@hA
+0x812c29e A  <0P`
+0x812e8ef A   PTM
+0x812ea3f A   PTM
+0x812eb31 A  x@x@
+0x812ed7d A   pGN
+0x812ed8d A   pGN
+0x812ed9d A   pGN
+0x812edad A   pGN
+0x812edbd A   pGN
+0x812edcd A   pGN
+0x812f38b A  m0_D@
+0x812f833 A  y@y@
+0x812fabe A  @FMF
+0x812fd15 A  `@iN
+0x812fd9a A  bDZr
+0x8130321 A  9*F1
+0x8130358 A   FIF
+0x8130360 A  0FIF
+0x81307cb A  EbD<
+0x81307d7 A  FtFeF
+0x8130d6c A  PFbF
+0x8131222 A  XFP"
+0x81315f2 A  sFFFW
+0x8131a35 A  FAE?
+0x8131c29 A  8JF3F
+0x8131d0f A  !gFO
+0x8131d61 A  #bD;
+0x8131ee7 A  8"F3F2
+0x8131f0a A   F1F
+0x8132039 A  "`D9
+0x813206f A  !cFO
+0x81320c1 A  "`D9
+0x8132101 A  !cFO
+0x8132151 A  "`D9
+0x81323fe A  .U3DW
+0x813244e A  #  DP
+0x81324f2 A  %DED
+0x813250d A  ;%FDF
+0x8132553 A  !BV4
+0x813257f A  !BV4
+0x8132f65 A  F0F)FRF
+0x8133032 A  (F)FJF
+0x8133150 A  JFPFQF
+0x81331da A   FQFJFG
+0x81331f0 A  QFJF
+0x8133385 A  LLF3
+0x81333ac A  XFIF
+0x81333b5 A  FPFIF
+0x8133498 A  PFIFBF
+0x813355b A  %AFPF
+0x8133579 A  q8FO
+0x813359c A  Ci(F
+0x813376e A  @1*F
+0x8133962 A  zb(#
+0x8133af3 A  G0F1FJF(#
+0x8133b2c A  @F("
+0x8133b4c A  @FAF
+0x8133c02 A  CF'(
+0x8133da6 A  0F!F
+0x8133df8 A  8F!F
+0x8133f18 A  _46)
+0x8133f5f A  q8FO
+0x8133fea A  qP)F*F
+0x8134009 A  a)F"F
+0x8134018 A  TG F!F
+0x813407c A  9F2F
+0x81340dc A  assertion failed: SUBMODE(ltp_unquant)
+0x8134104 A  assertion failed: SUBMODE(innovation_unquant)
+0x8134137 A  Fj)O
+0x81342aa A  ,@(!
+0x8134308 A  (!0D
+0x8134444 A  ,A(FO
+0x813446c A   F!F
+0x81345eb A   )FBF
+0x81345fb A   )FJF
+0x8134618 A  !FP0
+0x8134634 A  AFJF
+0x81346e2 A  AF(#
+0x81346fa A   Fx#
+0x8134872 A   @ 0
+0x813487a A  HF)F
+0x813489c A  @F)F " 
+0x8134a4a A  (!*F
+0x8134ac4 A  0FP!
+0x8134ad7 A  a2F(#
+0x8134b04 A  0FAF
+0x8134bc2 A  "FZE
+0x8134bfb A  a2F(#
+0x8134da5 A  x@FAF*F(#
+0x8134e1d A  GPFQF*F(#
+0x8134ebc A   F!F
+0x8134f53 A  a:F(#
+0x8134fca A  (FP"
+0x8135064 A  assertion failed: SUBMODE(ltp_quant)
+0x813508c A  assertion failed: SUBMODE(innovation_quant)
+0x81350bf A  Fg)O
+0x81351ad A  h!h 
+0x8135318 A  (!0D
+0x81353ba A  X5B`
+0x8135579 A  F;j!
+0x81356c1 A  %aF0
+0x8135750 A  <<qFG
+0x8135802 A  <<AF
+0x8135ad9 A  `,`pEfF
+0x8135b9f A  %dE^F
+0x8135c46 A  PFIFRF[F
+0x8135c7a A  PFSF
+0x8135c92 A  QF"F
+0x8135f15 A  $8jO
+0x8135f80 A  !  3
+0x8136049 A  i 0G
+0x8136226 A  jh0F
+0x813627e A  PB;l3
+0x81362c1 A  FaFCF
+0x8136350 A  <,!F
+0x81363e8 A  <jxjW
+0x8136400 A  @\bh)F
+0x813640a A   h~m
+0x813647e A  HLPF
+0x8136486 A  HLPF
+0x813648e A  HLPF
+0x81364cd A  Fyh@D
+0x81365f0 A  XF^E
+0x81367a9 A  EeFD
+0x81367dd A  lBFqF
+0x81379e4 A  vH7B
+0x8138527 A  AUUUUUU
+0x81388a1 A  hRhJ`
+0x8138a30 A  `FpG
+0x8138a54 A  `FpG
+0x8138b81 A  !AapG
+0x8138b91 A  !pGp
+0x8138c08 A  BT`h
+0x8138c5f A  a `&
+0x8138c7b A  g#h%
+0x8138cc8 A   h1F
+0x8138d0d A  `aap
+0x8138d47 A  `BapGp
+0x8138d5f A  "BaBi
+0x8138de7 A  1RxG
+0x8138e63 A  h F)F
+0x8138e92 A   ! F
+0x8139078 A  aFPFJFG
+0x81390a4 A  QFJF
+0x81391d6 A  1FeF
+0x8139312 A  T,EF
+0x81395bd A  6^EtD.
+0x813974f A  jHFZF3F
+0x8139846 A  *FSF
+0x8139872 A  *FSF
+0x81398b8 A  AF(F1
+0x813990e A  HF)F
+0x8139936 A  IF(F
+0x8139971 A  3eFcE
+0x81399c4 A  <jxk
+0x81399d5 A  9#FR
+0x8139a09 A  :#FR
+0x8139a7b A  FIhG
+0x8139b0d A  6NErD(
+0x8139bf3 A  l[EF
+0x8139bfe A  (,1h2
+0x8139f65 A  @LFT
+0x813a046 A  WFuF
+0x813a4c5 A  x0(7
+0x813a4ce A  @xC(2
+0x813a578 A  @xC(
+0x813a5e4 A  v0$"
+0x813a685 A  KjF)F
+0x813a72d A  `RhZ`0
+0x813aca8 A  /HxD
+0x813acd0 A  &HxD
+0x813ad87 A  "!FhF
+0x813b1ac A  MINH
+0x813b2f7 A  ?UUUUUU
+0x813b668 A  GHxD
+0x813b69e A  ;HxD
+0x813bfdf A  ?1cb
+0x813c3d8 A  IUUUUU
+0x813c595 A  !@JI
+0x813c5a8 A  2F;F@FIF
+0x813c5b7 A  F2F;F
+0x813c5e0 A  BFKF
+0x813c5ee A  BFKF
+0x813c60d A  "%K F1F
+0x813c6e8 A  0x*(
+0x813c72a A  0x.(
+0x813c75e A  0xl(
+0x813c79c A  0xf(
+0x813c886 A  !F8F
+0x813c8ae A  [F!F8F
+0x813c9f4 A  SF`F
+0x813ca46 A  [F!F
+0x813ca6e A  [F!F
+0x813ca7e A  0 ZF
+0x813cab8 A  0123456789abcdef
+0x813cacc A  0123456789ABCDEF
+0x813cc1a A  Q\0)
+0x813ccf2 A  [F!F
+0x813cd12 A  [F!F
+0x813cd3a A  0 ZF
+0x813cd52 A  . ZF
+0x813cd7e A  [F!F
+0x813cda6 A  9F  
+0x813cdd4 A  AF8F
+0x813cdf3 A  pHh@
+0x813cdf8 A  H`pG
+0x813ce42 A  `h(` 
+0x813ce7c A  VF F
+0x813ce87 A  F2F!FPF
+0x813cf40 A  UUUUUU
+0x813cff0 A  /lj,D
+0x813cff9 A  UUUUU
+0x813d007 A  ?n L
+0x813d01a A  v$K{
+0x813d059 A  33333
+0x813d081 A  NEJ(~
+0x813d087 A  ?>UUUUU
+0x813d0ab A  ri7f>LUUUUU
+0x813d0ef A  ?1cb
+0x813d18f A  'f?FO-
+0x813d1e1 A  @@@@@@@@@AAAAA@@@@@@@@@@@@@@@@@@
+0x813d211 A            
+0x813d294 A  UUUU
+0x813d2a0 A  wwwwww
+0x813d2e6 A  "?R8\
+0x813dd98 A  +DATA:
+0x813dd9f A  AGHF?
+0x813dda5 A  CONN?
+0x813ddab A  LENAME?
+0x813ddb3 A  PIN?
+0x813ddb8 A  AUDIO=0
+0x813ddc0 A  DISC=000000000000
+0x813ddd2 A  MICEN=0
+0x813ddda A  SPKEN=0
+0x813dde2 A  VER?
+0x813dde7 A  LENAME=
+0x813ddef A  CONN=
+0x813ddf5 A  HFDISCOVER=1
+0x813de02 A  LESCAN=2
+0x813de0b A  MICGAIN=
+0x813de14 A  NSSUPPRESS=
+0x813de20 A  NSAGGRESS=
+0x813de2b A  AUDIO=1
+0x813de33 A  MICEN=1
+0x813de3b A  SPKEN=1
+0x813de43 A  PTTLPMT=
+0x813de4c A  SCAN=1
+0x813de53 A  ADATA=01,
+0x813de5d A  AGHF=1
+0x813de64 A  AGHF=0
+0x813de6b A  DNAME=
+0x813de72 A  PIN=
+0x813de77 A  SPKGAIN=
+0x813de80 A  ATEST=1
+0x813de88 A  LEDISC=000000000000
+0x813de9c A  0507091113
+0x813deec A  1116212630+ADATA:
+0x813df20 A  201354
+0x813dfc9 A  "3DU
+0x813dff2 A  QF:A
+0x813e077 A  l<~24205.09467381  .00012089  00000-0  73751-3 0  9990
+0x813e0ae A   97.5730  79.3263 0208463 173.1784 187.2355 14.94070191361021
+0x813e0ec A  AO-91
+0x813e0f2 A  24205.55911311  .00000386  00000-0  16547-3 0  9990
+0x813e126 A   98.7863 258.7100 0007917 339.8780  20.2089 14.30528261607812
+0x813e164 A  AO-27
+0x813e16a A  kaprs
+0x813e170 A  APRSCN WIFI 4.30V
+0x813e1c4 A  AT+BT=0
+0x813e1cc A  AT+BT=1
+0x813e234 A  D890QX CMD 008
+0x813e243 A  QX CMD 004
+0x813e24e A  QX CMD 003
+0x813e259 A  QX CMD 009
+0x813e264 A  QX CMD 002
+0x813e352 A  APAT51
+0x813e374 A  Roam Zone
+0x813e3ce A  V100
+0x813e3d3 A  V200
+0x813e3dc A  recording
+0x813e42e A  FM CH 1
+0x813e436 A  WIDE1-1
+0x813e4c2 A  UVWXYZ[\]^
+0x813e5ec A  24180.14795698  .00001574  00000-0  12542-3 0  9998
+0x813e620 A    5.9997 274.4192 0013395 238.9714 120.9097 14.77898591473081
+0x813e65e A  IO-86
+0x813e664 A  24205.84377361  .00018792  00000-0  33355-3 0  9991
+0x813e698 A   51.6394 133.7307 0010295  99.2734   1.9324 15.50199945464231
+0x813e6da A  24205.83120478  .00013292  00000-0  50039-3 0  9993
+0x813e70e A   97.5231 214.8233 0011228 212.0383 148.0174 15.27181824489089
+0x813e74c A  LILACSAT
+0x813e7fa A  +RADIO OK
+0x813e810 A  NEWEROM
+0x813e820 A  000010036055065100100136155165185200D890UV
+0x813e84c A  My Radio
+0x813e85a A  XXXXXXXXXXXXXXXXXXXXXXXXXXYYYYYYYYYYZZZZZ[[[[[[[\\\\\\\\\\\\\\\\\[[[[[[[[\\\\\\\Z[[[[[[[\\\\\\\\\\\\\\\\\[[[[[[[[\\\\\\\]WWWWWWVVVVVVVVVVVVVVVVVVVVVVVVVVWWWXXYYVVWWWWGGGGGGFFFFFFFFFFFFFFFFEEEEEEEDDEEEEEEEEEEEEEEEEEEEEEFFFFFFFFGGGGGGGGHHHHHHHHHHHHEEEEEEEEEEEEFFFFFFFFGGGGGGGGHHHHHHHHHHHHI
+0x813e9a6 A  LLLLLLLLLLLLLLKKKKKKKKKKKKKKKKKKKKKKKKKKLLLLLLLLLLMMMMMMMMMMMMNNNNNNNNNNNNNNNNNNLLLLLLLLLLMMMMMMMMMMMMNNNNNNNNNNNNNNNNNNNQQQQQQPPOOOOOOOONNNNNNNNNNNNNNNNNNNNOOONNNNNNP
+0x813ea58 A  <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<;;;;;;;;;;;;;;;;;;;;;;;;;<<<<<<=================>>;;;;;;;;;;;;;;;<<<<<<=================>>>
+0x813eafe A  24205.87600836  .00003454  00000-0  31733-3 0  9996
+0x813eb32 A   98.0763   4.9491 0007563 270.4036  89.6317 14.95498040312401
+0x813eb70 A  PO-101
+0x813ebb2 A  kindrecord
+0x813ebbd A  +BT MIC
+0x813ebc5 A  +KEY=
+0x813ebcb A  +PTT=P
+0x813ebd2 A  +PTT=R
+0x813ebd9 A  D890UV
+0x813ebff A  PRoaming CH 
+0x813ec8c A  +AGHF:
+0x813ec93 A  +AUDIO
+0x813ec9a A  +DATA:00
+0x813eca3 A  +CONN
+0x813eca9 A  +DISC
+0x813ecaf A  +ERR
+0x813ecb4 A  +HFREQ:0
+0x813ecbd A  +HFREQ:1
+0x813ecc6 A  +LENAME
+0x813ecd1 A  +PIN
+0x813ecd6 A  +PTTBATT
+0x813ecdf A  +PTTKEY
+0x813ece7 A  +READY
+0x813ecee A  +SCAN
+0x813ecf4 A  +ADATA:
+0x813ecfc A  +VER
+0x813ed05 A   ,4<DP
+0x813ed94 A  WMC9/%
+0x813edce A  24205.17022916  .00003631  00000-0  50379-3 0  9998
+0x813ee02 A   64.5557 110.9318 0025532  93.3330 267.0695 14.79196886161649
+0x813ee40 A  SO-50
+0x813ee46 A  BG6LKK
+0x813ee8c A  12345678
+0x813ef02 A       
+0x813ef09 A       
+0x813ef58 A  24205.71732880  .00733129  22573-3  20820-2 0  9997
+0x813ef8c A   97.3660 283.9728 0010108 248.4348 111.5850 15.93279771140812
+0x813efca A  Tevel-2
+0x813efd2 A  24205.84674289  .00731357  22491-3  20641-2 0  9999
+0x813f006 A   97.3654 284.1451 0010347 247.3937 112.6243 15.93393814140832
+0x813f044 A  Tevel-3
+0x813f04c A  24205.82143080  .00629298  15828-3  20108-2 0  9996
+0x813f080 A   97.3666 284.0083 0009476 243.8624 116.1674 15.90990517140810
+0x813f0be A  Tevel-4
+0x813f0c6 A  24205.74607922  .00727341  22250-3  20459-2 0  9990
+0x813f0fa A   97.3643 284.1162 0009793 246.3713 113.6534 15.93467571140811
+0x813f138 A  Tevel-7
+0x813f140 A  24205.83378854  .00675179  18775-3  19802-2 0  9994
+0x813f174 A   97.3689 284.2152 0010149 247.6389 112.3810 15.92651848140823
+0x813f1b2 A  Tevel-8
+0x813f240 A  D890UV
+0x813f247 A  A-BORD2
+0x813f262 A  D890UV
+0x813f303 A  csgtrpPhb
+0x813f594 A  CHECKING DATA FOR D890UVUnknown Deivce
+0x813f5e0 A  Contact1
+0x813f614 A  ADATA=00,
+0x813f651 A  .,'?!-()@/:_;+&%*=<>$[]{}~^`#|
+0x813f670 A   .,'?!-()@/:_;+&%*=<>$[]{}~^`#|
+0x813f690 A  ABCDEFGHIJKLMNOPQRSTUVWXYZ  
+0x813f6db A   .,'?!-()@/:_;+&%*=<>$[]{}~^`#|
+0x813f6fb A  abcdefghijklmnopqrstuvwxyz 890#
+0x813f71b A  $GPGSV
+0x813f722 A  $GPGGA
+0x813f729 A  $GPRMC
+0x813f730 A  $GNRMC
+0x813f737 A  $PCAS02,1000*
+0x813f745 A  $PCAS03,1,0,0,0,1,0,0,0*
+0x813f75e A  $PCAS03,0,0,0,1,0,0,0,0*
+0x813f777 A  $PCAS04,3*
+0x813f782 A  $GPTXT
+0x813f789 A  $GPVTG
+0x813f810 A  fUfUwfwf
+0x813f823 A  wwfwf
+0x813f840 A  fUfU
+0x813fd86 A  #(-2
+0x8140164 A  #$%&'
+0x81401a0 A  ()*+,
+0x81401dc A  -./01
+0x8140218 A  23456
+0x81403c8 A  &')(!@<:7
+0x81416fc A  1r(c
+0x814174d A  ]8rb
+0x8141755 A  bRb'T]W
+0x814176c A  }v~vFd%
+0x8141789 A  gHr,d
+0x81417de A  QSog
+0x81417fe A  TY,g
+0x8141804 A  ({/Y
+0x8141850 A  Ab^S
+0x8141870 A  +R*v
+0x81418a5 A  d/Os
+0x81418b4 A  ZS$n
+0x81418dd A  sMbPg"
+0x81418e8 A  i_lw)
+0x8141921 A  SKmV{
+0x814197d A  S:W^eEu!P1U
+0x8141993 A  g2Vno5T
+0x81419a2 A  ob{_
+0x81419e9 A  _`lp
+0x8141a19 A  a zy{l
+0x8141a55 A  z O9
+0x8141a73 A  Wvc$
+0x8141a7a A  %f?i
+0x8141a9e A  dk!k:RP
+0x8141ade A  QgX[
+0x8141af8 A  T{)vSb'Y
+0x8141b02 A  FTyk
+0x8141b1c A  9NUS
+0x8141b3c A  S_!cZQa
+0x8141b4f A  PccwyH
+0x8141b6e A  op{vl
+0x8141b7e A  NO$X
+0x8141bb3 A  x5uCO8u
+0x8141c35 A  r5XL
+0x8141c43 A  ^!n@
+0x8141c62 A  (Tfe
+0x8141c9d A  S|bv`
+0x8141d34 A  _W~l
+0x8141d74 A  u[we
+0x8141e04 A  /n`g
+0x8141e17 A  d?zP
+0x8141e77 A  bqQ!
+0x8141eaf A  VEe~
+0x8141eb9 A  t.RPR
+0x8141edf A  `LpP
+0x8141eee A  R_-W
+0x8141ef8 A  Expth
+0x8141f4f A  UIlWl
+0x8141fb7 A  TR`*ja
+0x8141fcb A  [*my
+0x8141fd7 A  U4s<T
+0x8141fe4 A  NN|T
+0x8141ff1 A  XVnk
+0x8142037 A  [$Ubc
+0x8142053 A  `LqW
+0x8142059 A  x'|M`Cf
+0x8142066 A  ppb`%c
+0x8142075 A  `ISGl
+0x8142096 A  ZZQmB
+0x81420a2 A  ;mkp
+0x81420bc A  >W:g
+0x814210a A  BRc[
+0x8142125 A  R9YsO
+0x814214d A  \ZW|k
+0x81421a8 A  VYhh
+0x81421c3 A  i&qI
+0x8142205 A  ~wckw*b
+0x8142218 A  J\Lu
+0x814222c A  %mK{_
+0x8142233 A  N'}(
+0x8142242 A  Kfxm
+0x8142257 A  `vf[w
+0x8142275 A  zleV
+0x814228d A  c]NENxp
+0x81422a3 A  SQe1\
+0x81422b8 A  @\Th
+0x81422e3 A  ZPcC
+0x81422e8 A  wS&P
+0x81422ff A  c5r+e
+0x814232b A  Qhawi
+0x8142337 A  R*XNW
+0x814236f A  S4nKQ;R
+0x814237f A  Ws`CU
+0x8142386 A  -TQW
+0x814238c A  zzT[P`
+0x81423cc A  !SP{
+0x81423d7 A  wFh6w
+0x81423e5 A  zNYu
+0x814247d A  l{|/}
+0x81424a1 A  {<yNg
+0x81424b7 A  T=N)R
+0x8142550 A  6Oup
+0x8142571 A  RAmYu
+0x8142589 A  T<{K
+0x81425ca A  .b^o
+0x81425d9 A  nuSqN
+0x814265c A  ba+o
+0x814269b A  Zdqv
+0x81426d8 A  s|/w
+0x8142738 A  xdyd!j
+0x8142777 A  XU^fwUa
+0x8142794 A  CNvY
+0x81427a0 A  7uWS
+0x81427ae A   c|`
+0x81427e5 A  bt^{c
+0x8142822 A  [rmb
+0x8142860 A  UTvP
+0x814286c A  jU,r
+0x814287f A  cLr>mCn
+0x81428c3 A  liOM
+0x81428f0 A  yboW
+0x8142901 A  udU5t>
+0x8142914 A  GrOP
+0x8142979 A  Wfmnf1
+0x8142997 A  oAyP
+0x814299c A  vQGYgkHy
+0x81429b5 A  \/Tw
+0x81429cf A  cp`=m
+0x81429e6 A  ~{MR
+0x81429ee A  ~N\o
+0x81429fd A  XL]Ik
+0x8142a17 A  `re9
+0x8142a1c A  GjTN
+0x8142a67 A  `tf0l
+0x8142a76 A  wz<t
+0x8142aab A  WhQCg
+0x8142ac6 A  8vtS
+0x8142b46 A  ]lsN
+0x8142bb7 A  PeU^q
+0x8142bc0 A  [{Rf
+0x8142bc6 A  q\ RIgk
+0x8142bea A  $OFU
+0x8142c28 A  QaDd
+0x8142c32 A  3u8O
+0x8142c3b A  ~ Z7x
+0x8142c6e A  /fAS
+0x8142c9f A  S8\1Y
+0x8142cd0 A  6eKb
+0x8142cdb A  S}Q.U
+0x8142d23 A  X1o^\
+0x8142d32 A  Td)u
+0x8142d7b A  ]:Or
+0x8142d89 A  [~g8
+0x8142dda A  Y[_c
+0x8142dea A  @b"}
+0x8142df9 A  [LXTXms
+0x8142e10 A  *Ypl
+0x8142e23 A  n+v[W
+0x8142e49 A  hXX*d
+0x8142e94 A  SOI\CR
+0x8142ea7 A  m0ul`
+0x8142ead A  ukXF
+0x8142ecf A  S@l,T
+0x8142edb A  ^:cG
+0x8142ee5 A  Td_Ph
+0x8142ef3 A  ~EcvhR{
+0x8142efe A  wP4Y
+0x8142f71 A  sZf/_
+0x8142f77 A  x~nL
+0x8142f83 A  [=cIZ
+0x8142fb6 A  Eh/U
+0x8142fc1 A  O*O>\
+0x8142fce A  kS*gMOsTOu
+0x8143023 A  eK\fkHSLNal\T
+0x8143067 A  wo`zr
+0x8143071 A  pRxpf
+0x8143086 A  `N-^
+0x81430d5 A  Z>fi
+0x814312b A  \Sf][
+0x8143133 A  THe!h
+0x814313f A  NTiGkN
+0x8143159 A  lxSQ\
+0x8143183 A  `)se
+0x8143195 A  Yx^'`
+0x814328a A  0X0q
+0x8143296 A  lbhg7h{Q
+0x81432dc A  0iNV7r6
+0x814331f A  u]_YN
+0x81433a8 A  q_ flx
+0x81433db A  `$\1u
+0x81433f3 A  S|^QO
+0x814345d A  nCQXT
+0x81434b1 A  SBg8x
+0x8143517 A  U#nNb-gg
+0x8143524 A  (wMN
+0x814355f A  ~[n8
+0x814356b A  zp_3o
+0x8143589 A  b-f~b
+0x8143591 A  SFQu
+0x81435ef A  bteck
+0x81435fe A  KN/eAl
+0x8143606 A  zf1T
+0x814361b A  v<PL
+0x8143676 A  hT2m
+0x814368e A  ;NOO
+0x8143693 A  l]y1g*s
+0x81436a5 A  s1VW
+0x8143701 A  bIcLh|p
+0x814370e A  DU"t
+0x8143714 A  \[yQ
+0x8143721 A  n}|P[+}
+0x8143779 A  ]PO\OPW
+0x814378d A  $$$$$$
+0x81437a5 A  $$$$$$
+0x81437bb A  ".&.....
+0x81438a4 A  A$A$y
+0x81438b7 A  Contact1
+0x81438c0 A  Contact1
+0x8143fe9 A  (7HZk}
+0x8143ffa A  }kZH7(
+0x8144978 A  <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<$CFGMSG,
+0x81449b3 A  $CFGSYS,h
+0x8144df0 A  '~'~$GPRMC,015857.000,A,2458.1856,N,11838.3059,E,0.00,121.37,090518,,,A*6E
+0x8144f06 A  UU+ACTIVE
+0x8144f10 A  FACTORY
+0x8144f18 A  PROGRAM
+0x8144f20 A  UPDATE
+0x8144f2c A  #4EVgx
+0x8144f33 A  CHECK 4G BLOCK FOR VALID.d
+0x8144f9e A  !%)0
+0x8144fad A  !)07>
+0x8144fbd A  %0>EM
+0x8144fcc A  %0>MV^
+0x8144fdb A  #0>M^go
+0x8144fea A  !+>M^ow
+0x8145018 A  Zone 1
+0x81467e2 A  "@"@"@
+0x8146a88 A  ~@xx
+0x8146a90 A  ~@x@
+0x8146a9f A   <0f
+0x8146ac2 A  D0Dp}
+0x8146c5f A  88x`
+0x8146c7f A   00b
+0x8146d3f A   ?0a
+0x8146da6 A  0``0
+0x8146de2 A  `00`
+0x8146f8a A  0``0@
+0x814704c A  `x00
+0x814707f A   <0f
+0x814712d A  `p8`
+0x8148677 A  0x~?
+0x81488b7 A  |x|?
+0x8148bc9 A  ((((
+0x8149ae7 A  mMY~C
+0x814a71e A  &"( .+:+
+0x814a734 A  =5/15K
+0x814a747 A  BZHUDJ4
+0x814a768 A  ;;IA,(GHRSbXY<
+0x814a784 A  WQA2-
+0x814a7ae A  2?WW
+0x814a7be A   4D@E;A-
+0x814a7cc A  )1/%
+0x814a7d5 A  90**!
+0x814a7e7 A  $8Laioa
+0x814a7fe A  /&J-
+0x814a80e A  .HTeu{{j
+0x814a824 A  RGVPUJ
+0x814a839 A  $4@QR
+0x814a84e A  0+1"
+0x814a874 A  BeS?=%
+0x814a887 A  H@.1
+0x814a8aa A  1M2Aru|vs`Z=
+0x814a8c4 A  (/#(7&
+0x814a8f8 A  93J32.D@A4?7A+
+0x814a915 A  V]JNC
+0x814a927 A  '23ERab
+0x814a94e A  ;[iieWT>
+0x814a97a A  &"0!
+0x814a9a6 A  860(
+0x814ad24 A  9!*90
+0x814cf92 A  #/6&
+0x814d1b5 A  9795*
+0x814d590 A  )") !
+0x814e71f A  |Oz8w
+0x814e72b A  eU`V
+0x814eb13 A  c0exf
+0x814eb1b A  h-j\k
+0x814ebca A  p~:}
+0x816e43e A  %d S
+0x816e445 A  Dura
+0x816e44a A  %s:%2d%c%c
+0x816e455 A  %s:%3d%c%c
+0x816e460 A  %s:%d.%01d
+0x816e46b A  %s:%d.%05d
+0x816e476 A  Master Id
+0x816e483 A  %s:%02u:%02u%s
+0x816e492 A  -%02us
+0x816e499 A  -%u:%02u
+0x816e4a2 A  -%u:%02u:%02u
+0x816e4b0 A  %02u:%02u:%02u
+0x816e4c6 A  24826
+0x816e4f0 A  7482
+0x816e4f5 A  9482
+0x816e547 A  2424
+0x816e54c A  7424
+0x816e551 A  9424
+0x816e562 A  24824
+0x816e568 A  74824
+0x816e56e A  94824
+0x816e574 A  5824
+0x816e585 A  7434
+0x816e58a A  9434
+0x816e5ae A  2264
+0x816e5b3 A  3264
+0x816e5b8 A  24264
+0x816e5be A  54264
+0x816e5c4 A  64264
+0x816e5ca A  74264
+0x816e5d0 A  94264
+0x816e5d6 A  5264
+0x816e5db A  6264
+0x816e5e0 A  7264
+0x816e5e5 A  248264
+0x816e5ec A  748264
+0x816e5f3 A  948264
+0x816e5fa A  58264
+0x816e600 A  9264
+0x816e605 A  2364
+0x816e60a A  3364
+0x816e60f A  24364
+0x816e615 A  74364
+0x816e61b A  94364
+0x816e621 A  5364
+0x816e626 A  6364
+0x816e62b A  7364
+0x816e630 A  8364
+0x816e635 A  9364
+0x816e63a A  2464
+0x816e63f A  3464
+0x816e644 A  5464
+0x816e649 A  6464
+0x816e64e A  7464
+0x816e653 A  8464
+0x816e658 A  9464
+0x816e65d A  2664
+0x816e662 A  3664
+0x816e667 A  24664
+0x816e66d A  54664
+0x816e673 A  74664
+0x816e679 A  94664
+0x816e67f A  5664
+0x816e684 A  6664
+0x816e689 A  7664
+0x816e68e A  8664
+0x816e693 A  9664
+0x816e6a3 A  2484
+0x816e6a8 A  7484
+0x816e6ad A  9484
+0x816e6cd A  2426
+0x816e6d2 A  3426
+0x816e6d7 A  5426
+0x816e6dc A  6426
+0x816e6e1 A  7426
+0x816e6e6 A  8426
+0x816e6eb A  9426
+0x816e6fc A  2826
+0x816e701 A  3826
+0x816e706 A  74826
+0x816e70c A  94826
+0x816e712 A  5826
+0x816e717 A  6826
+0x816e71c A  7826
+0x816e721 A  8826
+0x816e726 A  9826
+0x816e737 A  2436
+0x816e73c A  7436
+0x816e741 A  9436
+0x816e778 A  2486
+0x816e77d A  7486
+0x816e782 A  9486
+0x816e7ca A  2468
+0x816e7cf A  7468
+0x816e7d4 A  9468
+0x816e83e A  shua
+0x816e843 A  zhua
+0x816e8bf A  bang
+0x816e8c4 A  cang
+0x816e8c9 A  dang
+0x816e8ce A  fang
+0x816e8d3 A  gang
+0x816e8d8 A  chang
+0x816e8de A  shang
+0x816e8e4 A  zhang
+0x816e8ea A  jiang
+0x816e8f0 A  liang
+0x816e8f6 A  niang
+0x816e8fc A  qiang
+0x816e902 A  xiang
+0x816e908 A  kang
+0x816e90d A  lang
+0x816e912 A  mang
+0x816e917 A  nang
+0x816e91c A  pang
+0x816e921 A  rang
+0x816e926 A  sang
+0x816e92b A  tang
+0x816e930 A  guang
+0x816e936 A  chuang
+0x816e93d A  shuang
+0x816e944 A  zhuang
+0x816e94b A  kuang
+0x816e951 A  wang
+0x816e956 A  yang
+0x816e95b A  zang
+0x816e960 A  beng
+0x816e965 A  ceng
+0x816e96a A  deng
+0x816e96f A  feng
+0x816e974 A  geng
+0x816e979 A  cheng
+0x816e97f A  sheng
+0x816e985 A  zheng
+0x816e98b A  keng
+0x816e990 A  leng
+0x816e995 A  meng
+0x816e99a A  neng
+0x816e99f A  peng
+0x816e9a4 A  reng
+0x816e9a9 A  seng
+0x816e9ae A  teng
+0x816e9b3 A  weng
+0x816e9b8 A  zeng
+0x816e9bd A  bing
+0x816e9c2 A  ding
+0x816e9c7 A  jing
+0x816e9cc A  ling
+0x816e9d1 A  ming
+0x816e9d6 A  ning
+0x816e9db A  ping
+0x816e9e0 A  qing
+0x816e9e5 A  ting
+0x816e9ea A  xing
+0x816e9ef A  ying
+0x816e9f4 A  cong
+0x816e9f9 A  dong
+0x816e9fe A  gong
+0x816ea03 A  chong
+0x816ea09 A  zhong
+0x816ea0f A  jiong
+0x816ea15 A  qiong
+0x816ea1b A  xiong
+0x816ea21 A  kong
+0x816ea26 A  long
+0x816ea2b A  nong
+0x816ea30 A  rong
+0x816ea35 A  song
+0x816ea3a A  tong
+0x816ea3f A  yong
+0x816ea44 A  zong
+0x816ea59 A  chai
+0x816ea5e A  shai
+0x816ea63 A  zhai
+0x816ea84 A  guai
+0x816ea89 A  chuai
+0x816ea8f A  shuai
+0x816ea95 A  zhuai
+0x816ea9b A  kuai
+0x816eac1 A  shei
+0x816eac6 A  zhei
+0x816eb16 A  chui
+0x816eb1b A  shui
+0x816eb20 A  zhui
+0x816eb56 A  chan
+0x816eb5b A  shan
+0x816eb60 A  zhan
+0x816eb65 A  bian
+0x816eb6a A  dian
+0x816eb6f A  jian
+0x816eb74 A  lian
+0x816eb79 A  mian
+0x816eb7e A  nian
+0x816eb83 A  pian
+0x816eb88 A  qian
+0x816eb8d A  tian
+0x816eb92 A  xian
+0x816ebb7 A  cuan
+0x816ebbc A  duan
+0x816ebc1 A  guan
+0x816ebc6 A  chuan
+0x816ebcc A  shuan
+0x816ebd2 A  zhuan
+0x816ebd8 A  juan
+0x816ebdd A  kuan
+0x816ebe2 A  luan
+0x816ebe7 A  nuan
+0x816ebec A  quan
+0x816ebf1 A  ruan
+0x816ebf6 A  suan
+0x816ebfb A  tuan
+0x816ec00 A  xuan
+0x816ec05 A  yuan
+0x816ec0a A  zuan
+0x816ec2b A  chen
+0x816ec30 A  shen
+0x816ec35 A  zhen
+0x816ec8a A  chun
+0x816ec8f A  shun
+0x816ec94 A  zhun
+0x816ecd1 A  chao
+0x816ecd6 A  shao
+0x816ecdb A  zhao
+0x816ece0 A  biao
+0x816ece5 A  diao
+0x816ecea A  jiao
+0x816ecef A  liao
+0x816ecf4 A  miao
+0x816ecf9 A  niao
+0x816ecfe A  piao
+0x816ed03 A  qiao
+0x816ed08 A  tiao
+0x816ed0d A  xiao
+0x816ed52 A  chuo
+0x816ed57 A  shuo
+0x816ed5c A  zhuo
+0x816eddc A  chou
+0x816ede1 A  shou
+0x816ede6 A  zhou
+0x816ee32 A  uC/OS-II Idle
+0x816ee40 A  uC/OS-II Stat
+0x816ee4e A  uC/OS-II Tmr
+0x816ee5b A  CDC Interface
+0x816ee69 A  CDC Config
+0x816ee74 A  STMicroelectronics
+0x816ee87 A  STM32 Virtual ComPort
+0x816ee9d A  narrowband
+0x816eea8 A  ../SPEEX/nb_celp.c
+0x816f56a A  `O}Y
+0x816f576 A  *g/T
+0x816f595 A  v,T 
+0x816f5a7 A  c6e 
+0x816f5e1 A  ]\O 
+0x816f5ef A  ybk 
+0x816f5fd A  ybk 
+0x816f615 A  Sib 
+0x816f74f A  c6er
+0x816f7e6 A  *N|T
+0x816f84c A  \Pbk
+0x816f876 A  peW[
+0x816f88a A  peW[zz
+0x816f8ee A  peW[!j
+0x816f98b A  \&^+R
+0x816f9ee A  >f:y!j
+0x816fa20 A  peW[!j
+0x816fa2c A  jV!j
+0x816fa35 A  `of!j
+0x816fa76 A  >f:y<h
+0x816fa94 A  5uP[
+0x816facc A  !hck
+0x816faf8 A  :g+R
+0x816fb11 A  SHr,g
+0x816fb1b A  VGrHr,g
+0x816fb26 A  penc
+0x816fb2b A  ^Hr,g
+0x816fb37 A  NHr,g
+0x816fb4e A  pe O
+0x816fb74 A  /f&T
+0x816fd4c A  peW[
+0x816fd64 A  peW[+
+0x816ff00 A  (W!j
+0x816ff35 A  d"}1Y%
+0x816ff40 A  (u7b
+0x816ff49 A  NX[(W!
+0x816ff57 A  NX[(W!
+0x816ff65 A  ]X[(W!
+0x816ff73 A  ]X[(W!
+0x816ff83 A  ]X[(W!
+0x816ff93 A  e,g!
+0x816ff9f A  O(u-N!
+0x816ffad A  O(u-N!
+0x816ffba A  +o8n-N!
+0x816ffcb A  R-N!
+0x816ffd5 A  _/T!
+0x81701bf A  gHe!
+0x81701cf A  eHe!
+0x81701e1 A  eHe!
+0x81701ed A  eHe!
+0x81701fb A  SNO!
+0x8170d17 A  x:Nzz!
+0x8170d23 A  x:Nzz!
+0x8170d2f A  T:Nzz!
+0x8170d63 A  OU_zz!
+0x8170d7a A  +o8n
+0x8170d88 A  S_MR
+0x8170de1 A  {zz!
+0x8170ded A  {zz!
+0x8170df9 A  {zz!
+0x8170e07 A  [zz!
+0x8170e13 A  Nzz!
+0x8170e1f A  ~zz!
+0x8170e2d A  Ozz!
+0x8170e35 A  N!k|T
+0x8170e3b A  Szz!
+0x8170e4b A  ~|T!
+0x8170eaa A  Yr*g/T
+0x8170ec3 A  OX[0RI
+0x8170ed4 A  Yr*g
+0x8170ef5 A  OHQ:S
+0x8170f00 A  +o8n
+0x8170f28 A  S_MR
+0x8170f44 A  +o8n:S
+0x8170ffe A  Yr*gM
+0x8171060 A  +o8n1Y%
+0x817106b A  hKm1Y%
+0x8171081 A  c1Y%
+0x81710c8 A  W[&{
+0x81710d3 A  ]X[(W
+0x81710da A  /T(u
+0x817132e A  ck(W
+0x8171344 A  peW[
+0x8171387 A  O(u-N
+0x8171397 A  d>e-N
+0x81713a3 A  d>e-N
+0x81713dc A  +o8n
+0x81713e1 A  d"}-N.
+0x81713fb A  OX[-N.
+0x8171408 A  U_ Rd
+0x8171419 A  O Rd
+0x8171439 A  _-N.
+0x8171445 A  R-N.
+0x817144e A  *N|T
+0x8171455 A  c-N.
+0x8171465 A  [-N.
+0x81714f4 A  +o8n-N.
+0x8171571 A  c:y.
+0x8171659 A  Oo`.
+0x8171738 A  ck(WU_
+0x8171c79 A  _wc.
+0x8171c89 A  _wc.
+0x8171c9b A  _wc.
+0x8171cab A  _wc.
+0x8171cbd A  _wc.
+0x8171ccf A  _wc.
+0x8171cdf A  _wc.
+0x8171cf1 A  _wc.
+0x8171d01 A  _wc.
+0x8171d13 A  _wc.
+0x8171fa0 A  peW[
+0x8172002 A  peW[
+0x817205a A  peW[
+0x81720f1 A  d"}0R
+0x81720f9 A  OX[0R
+0x8172103 A  Rbc0R
+0x817210a A  *gkb0R
+0x8172112 A  ,g0W
+0x817230c A  peW[
+0x8172374 A  peW[
+0x81723cc A  peW[
+0x817240c A  peW[
+0x8172427 A  w5u 
+0x8172447 A  w5u 
+0x8172477 A  VGr1
+0x8172493 A  d\O1
+0x8173464 A  peW[
+0x81734cc A  peW[
+0x8173524 A  peW[
+0x8173564 A  peW[
+0x817358f A  VGr2
+0x81735ab A  d\O2
+0x817382c A  peW[
+0x817387a A  peW[
+0x81738d2 A  peW[
+0x81738fb A  d\O3
+0x8173aec A  peW[
+0x8173b3a A  peW[
+0x8173b92 A  peW[
+0x8173c9b A  d\O4
+0x8173d02 A  peW[$U
+0x8173ea4 A  peW[
+0x8173ef2 A  peW[
+0x8173f5c A  peW[
+0x8173fcb A  d\O5
+0x817402f A  ceg5u
+0x817411a A  peW[
+0x8174168 A  peW[
+0x81741a8 A  peW[
+0x8174265 A  d\O6
+0x81742c4 A  YrMR
+0x81742f6 A  peW[
+0x81743be A  peW[
+0x81743fc A  peW[
+0x817443c A  peW[
+0x81744cb A  w(u7b
+0x8174586 A  peW[
+0x81745c4 A  peW[
+0x8174604 A  peW[
+0x81746d8 A  +o8n
+0x81746de A  US!k+o8n
+0x81746ee A  +o8n
+0x81746f7 A  e+o8n
+0x8174701 A  Q+o8n
+0x8174742 A  peW[
+0x8174780 A  peW[
+0x81747c0 A  peW[
+0x817480e A  (u7b
+0x81748ae A  jV!j
+0x81748b8 A  >f:y
+0x81748db A  O whT
+0x81748f3 A  v,T:
+0x81748fa A  peW[
+0x81748ff A  v,T:
+0x8174916 A  Hr,g:
+0x817492a A  jVHr,g:
+0x8174937 A  NHr,g:
+0x8174947 A  NHr,g:
+0x8174b47 A  RsQ:g:
+0x8174b57 A  o;m:
+0x8174e29 A  hKm:
+0x8175135 A  NWS:
+0x81751f9 A  _:gLub
+0x817593b A  TMOn
+0x8175963 A  SMOn
+0x8175969 A  Oo`:
+0x8175d2d A  N!k|T
+0x8175dcb A  N!k|T
+0x8175e1f A  RsQ:g
+0x8175e3b A  c6e+R
+0x8175e41 A  T>f:y
+0x8175e4b A  g>f:y
+0x8175e7c A  \Pbk
+0x8175ed4 A  /f&T
+0x8175ed9 A  fbc?
+0x8175ef5 A  { Rd
+0x8175f03 A  { Rd
+0x8175fca A  eQ0W@W
+0x8175fd6 A  0W@W
+0x8176476 A  peW[
+0x817647b A  v,TC
+0x817651b A  c6eD
+0x817656a A  USCQ 
+0x81765ec A  peW[P
+0x817676a A  peW[
+0x817676f A  v,TI
+0x8176779 A  W0WI
+0x8176782 A  USCQI
+0x8176790 A  S_MRI
+0x817679d A  bS_MRI
+0x81767cc A  *N|TI
+0x81767db A  ~|TI
+0x817689d A  T:NU
+0x81768d3 A  T:NV
+0x8176b75 A  N,g:gS
+0x8176ce9 A  fbcS_MR
+0x8176cf9 A  N9SM
+0x8176e26 A  peW[
+0x8176e2b A  v,TR
+0x8176e36 A  cknxR
+0x81773c2 A  peW[A
+0x817747d A  ^+o8n
+0x81774b9 A  RS_MR
+0x8177902 A  peW[
+0x8178458 A  peW[
+0x8178674 A  !hck
+0x817867d A  R!hck
+0x8178cab A  c Rd
+0x817a756 A  '}%`
+0x817a760 A  ck(W
+0x817a77e A  \Pbk
+0x817ab56 A  +o8n
+0x817ab6d A  bS_MR
+0x817ac25 A  N!k|T
+0x817b979 A  c6eM
+0x817d4c1 A  fpenc
+0x817d4cb A  sOPn
+0x817d4ee A  +o8n
+0x817d505 A  _:g>f:y
+0x817d75a A  peW[A
+0x817d9f8 A  !kpe
+0x817da06 A  !kpe
+0x817e577 A  _:gW[&{
+0x817ea00 A  peW[
+0x817ea0e A  +o8n
+0x817ea6f A  v,T 
+0x817ea79 A  w5u 
+0x817ea8b A  c6e 
+0x817eac5 A  ]\O 
+0x817ead3 A  ybk 
+0x817eae1 A  ybk 
+0x817eaf9 A  Sib 
+0x817eb26 A  peW[
+0x817eba0 A  jVsQ
+0x817ebac A  jVsQ
+0x818089e A  U_zz
+0x81808d6 A  *N|T
+0x81808dc A  hQ|T
+0x81808f8 A  US|T
+0x818093d A  {SO-N
+0x8180a13 A  W0WI
+0x8180a2c A  eQ{|
+0x8180a8a A  +o8n
+0x8180ab6 A  ckOP
+0x8180c86 A  +o8n
+0x8180cac A  peW[
+0x8180cd5 A  hKm-N
+0x8180e0c A  jVI{
+0x8180e1a A  jVI{
+0x8180e36 A  *g/T
+0x8180e62 A  peW[OS
+0x8180e6c A  r^pb
+0x8180ea6 A  ;`/fAQ
+0x8180ec9 A  R0RT
+0x8180f7e A  peW[
+0x8180f88 A  peW[:_
+0x8180f92 A  +o8n
+0x8180fbc A  peW[
+0x8181268 A  YrKm
+0x81812d0 A  *g~b0R-N
+0x81812fd A  ^+o8n:S
+0x818130d A  OHQ:S
+0x818131a A  S_MR:S
+0x8181327 A  bS_MR:S
+0x8181333 A  OX[:S
+0x818135a A  peW[+
+0x81816a1 A  N!k|T
+0x81816d4 A  IQsQ
+0x81816ed A  ybksQ
+0x81816fc A  jVsQ
+0x818170a A  jVsQ
+0x818172a A  USCQI
+0x8181784 A  peW[
+0x81817a0 A  ,g0WU_
+0x81817ab A  ~_gU_
+0x81817ca A  peW[zz
+0x8181801 A  gHe\PYu
+0x8181862 A  penc
+0x8181892 A  eQ:S
+0x818189e A  eQ-N
+0x8181ab4 A  >f:y
+0x819877c A  @WM$
+0x819893b A  )$O 8
+0x8198ba2 A  t[hr
+0x8198c34 A  |yvspmjgda^[XUROLJGDA?<:7520-+)'$" 
+0x8198c8c A   "$')+-0257:<?ADGJLORUX[^adgjmpsvy|
+0x8038084 W  )5AMYeq
+0x8038dea W  !,7COZhs
+0x803eebe W  PX`hpx
+0x80d9ace W  "*2:BCDEHIJRcZku
+0x80d9e52 W  "]hs~
+0x80d9e66 W  -5=EMU
+0x80daf9e W  |q/:EP[f
+0x80dcaae W  6?IJ
+0x80e7c7a W  )=S_k
+0x80e8468 W  ,5?@
+0x81054da W  #,5>GVe
+0x8105776 W  %.6~
+0x8105d66 W  !+3<EMx
+0x812e6ec W  :Nbp~
+0x8134152 W  kpkp
+0x81350d4 W  hjhj
+0x813d9fe W  )3>HR]gq|
+0x813da8c W  !'-28=CINTZ_ejpv{
+0x813df40 W  Channel 
+0x813df56 W   0@P`p
+0x813e038 W  uAM CH 
+0x813e048 W  AM ZONE 1
+0x813e180 W  VVFO A
+0x813e18e W  VFO B
+0x813e19e W  BARO:
+0x813e1b2 W  infinite
+0x813e44c W  Group List 1
+0x813e466 W  GUST:
+0x813e4ac W  =Humidity:
+0x813ea4c W  Pass 
+0x813eb78 W  Rain1Hr:
+0x813eb8a W  Rain24Hrs:
+0x813eba0 W  Rian-Mn:
+0x813ec0a W   Roaming CH 1
+0x813ec26 W  Roaming CH 2
+0x813ec40 W  Roaming CH 3
+0x813ec5a W  Roaming CH 4
+0x813ec74 W  ROAM ZONE 1
+0x813ed9e W  Scan List 1
+0x813ee6c W  WELCOME
+0x813ee7c W  ANYTONE
+0x813ee96 W  Status Message 1
+0x813eeb8 W  Sate Num:
+0x813eef4 W  Temp:
+0x813f316 W  Wind DIR:
+0x813f32a W  WindSpeed:
+0x813f3f0 W  TIME MDHM:
+0x813f78e W  GMy current GPS position is
+0x81403a2 W  "%,/
+0x8143ede W  {uoje_ZUQLGC?;63/+($!
+0x8143f5a W  !$(+/36;?CGLQUZ_ejou{
+0x81449d4 W  State Msg 1
+0x8144dc8 W  Air Alias
+0x8146366 W  FLxp
+0x8146452 W  dDDd
+0x81464cc W  HHHH@
+0x81465ba W  DDDD|8
+0x81465ea W  DDDN
+0x81466c2 W  dDDd
+0x814671d W  @@@@@@@@@@
+0x81467ce W  HHHH
+0x8146ee2 W  BBBBBB@
+0x8147022 W  AAAAc>
+0x8147062 W  AAAA
+0x814709e W  @@@@
+0x81470aa W  @@@@
+0x814a446 W  cdefg
+0x814ba48 W       &&&&(
+0x814ba7e W  ((  ((''
+0x814da10 W  Ver 1.04
+0x814e2e4 W  Ver 1.00
+0x814e72e W  Ver 1.00
+0x814f378 W  D890UV
+0x816659e W   @@@@@ 
+0x8166e8c W  Ver 1.00
+0x816eebc W  RTC ERROR!
+0x816eed2 W  RTC Trying...
+0x816eeee W  for Sct!!!
+0x816ef04 W  Rf Error!!
+0x816ef1a W  Flash Error!!
+0x816ef36 W  THE PASSWORD!
+0x816ef52 W  The Radio!
+0x816ef68 W  Please Wait!
+0x816ef82 W  Radio....
+0x816ef96 W  Booting...
+0x816efac W  DIGI D-M2
+0x816efda W  INPUT PASSWORD:
+0x816effa W  Message:
+0x816f00c W  Remarks:
+0x816f01e W  NMEA Report:
+0x816f038 W  WX Report:
+0x816f04e W  Undef Report:
+0x816f06a W  Status Report:
+0x816f088 W  Telemetry:
+0x816f09e W  Third-party:
+0x816f0b8 W  Initialize radio?
+0x816f0ea W  PC READ
+0x816f0fa W  TEST STANDARD
+0x816f116 W  PC RECORD
+0x816f12a W  PC MODE
+0x816f13a W  UPDATE MODE
+0x816f152 W  BOOT MODE
+0x816f166 W  TEST MODE
+0x816f17a W  PC WRITE
+0x816f18c W  NOT ACTIVE
+0x816f1a2 W  WARNING
+0x816f1b2 W  GPS RSSI
+0x816f1c4 W  Set DSP
+0x816f1dc W  RADIO IS
+0x816f1ee W  TEST GPS
+0x816f200 W  RESET BT
+0x816f212 W  For BT
+0x816f220 W  Set BT
+0x816f22e W  TEST BHT
+0x816f240 W  PLEASE INPUT
+0x816f25e W  Copying Data
+0x816f27e W  For LinkBoard
+0x816f29a W  Record USB Mode
+0x816f2ba W  This is Boot Mode
+0x816f2de W  RepMode
+0x816f2ee W  Check&Change
+0x816f308 W  DIGI None
+0x816f31c W  Are you sure
+0x816f336 W  Calibrate Date
+0x816f354 W  Please Initialize
+0x816f378 W  Do Not Power Off
+0x816f39a W  Checking Flash
+0x816f3b8 W  Bad Block
+0x816f3cc W  Confirm
+0x816f3dc W  To The Radio
+0x816f3f6 W  you want to
+0x816f40e W  Program Error
+0x816f42a W  Please Wait
+0x816f442 W  Exit
+0x816f44c W  Enter Boot
+0x816f462 W  For PC Uart
+0x816f47a W  Too Many
+0x816f4b8 W  Welcome!
+0x816f4ca W  Good bye!
+0x816f4de W  Hello!
+0x816f4ec W  Thank you!
+0x816f502 W  Happy every day!
+0x816f532 W  GPS No Open
+0x816f54a W  No GPS Position
+0x816f59e W  APRS
+0x816f5ba W  GPS 
+0x816f70c W  DTMF
+0x816f7a8 W  2Tone 
+0x816f828 W  APRS
+0x816f836 W  TBST
+0x816f844 W  TBST
+0x816f91e W  CC=15
+0x816fb8e W  NOAA KNL... 
+0x816fbbc W  BT A
+0x816fbc8 W  k/Kapal
+0x816fbdc W  RX DRC 
+0x816fbec W  Radio ID 
+0x816fc00 W  Telsiz ID 
+0x816fc16 W  AM B
+0x816fc20 W  LGE 
+0x816fc2a W  AM ZONE 
+0x816fc3c W  D+A CH 
+0x816fc4c W  NOAA CH 
+0x816fc5e W  ANA CH 
+0x816fc6e W  A+D CH 
+0x816fc7e W  DIGI CH 
+0x816fc90 W  AM CH 
+0x816fc9e W  FM CH 
+0x816fcac W  D+A KNL 
+0x816fcbe W  NOAA KNL 
+0x816fcd2 W  ANA KNL 
+0x816fce4 W  A+D KNL 
+0x816fcf6 W  DIGI KNL 
+0x816fd0a W  AM KNL 
+0x816fd1a W  FM KNL 
+0x816fd76 W  No Valid 
+0x816fd8a W  Wake 
+0x816fd9a W  lge ekle 
+0x816fdae W  2Ton 
+0x816fdbc W  zme 
+0x816fdc6 W  Kanal Resmi 
+0x816fde0 W  Deniz Feneri 
+0x816fdfc W  Rx grup listesi 
+0x816fe1e W  Kanal 
+0x816fe2c W  Channel 
+0x816fe3e W  Input Zone Num 
+0x816fe5e W  Chan 
+0x816fe6a W  Man-Down 
+0x816fe88 W  enler 
+0x816fe9a W  lge numaras
+0x816feb2 W   gir 
+0x816feda W  nc. KN2 se
+0x816ffdc W  Fix1!
+0x816ffee W  lanamad
+0x8170002 W  bulunamad
+0x817001a W  ayarlanmad
+0x8170034 W  Arama ba
+0x8170054 W  Silme ba
+0x8170074 W  tarama kanal
+0x8170092 W  kapal
+0x81700a2 W  hatal
+0x81700b2 W  Tx yasakl
+0x81700ca W  frekans
+0x81700da W   ayn
+0x81700e8 W  frekans ayn
+0x8170104 W   ID hatas
+0x817011c W  veri hatas
+0x817013c W  im hatas
+0x8170152 W  Fix2!
+0x817015e W  Fix3!
+0x817016a W  Fix4!
+0x8170176 W  Fix5!
+0x8170182 W  Fix6!
+0x817018e W  Fix7!
+0x817019a W  Fix8!
+0x81701a6 W  NO ID!
+0x8170236 W  kanal
+0x8170252 W  lge bo
+0x817026a W  i bo
+0x8170278 W  listesi bo
+0x8170292 W  bilgisi bo
+0x81702ac W  Mesaj bo
+0x81702c2 W  Taslaklar bo
+0x81702e0 W  Rehber bo
+0x81702f8 W  kutusu bo
+0x8170310 W  DMR modda!
+0x817032e W  nda!
+0x8170338 W  Pure Ana!
+0x817034c W  In Ana!
+0x8170364 W  k batarya!
+0x817037a W  Matched!
+0x817038c W  Seeked!
+0x817039c W  Linked!
+0x81703ac W  Answered!
+0x81703c0 W  Selected!
+0x81703d4 W  Found!
+0x81703ee W  lgede!
+0x81703fc W  FM Mode!
+0x817040e W  Repeater Mode!
+0x817042c W  out of range!
+0x8170448 W  No Name!
+0x817045a W  Same!
+0x8170466 W  Ekleme!
+0x817047a W  zenleme!
+0x8170490 W  nderme!
+0x81704a0 W  Prior Zone!
+0x81704b8 W  Use!
+0x81704c2 W  Off!
+0x81704d0 W  le aktif!
+0x81704e4 W  Prohibit tag!
+0x8170500 W  Working!
+0x8170512 W  In Roaming!
+0x817052a W  match!
+0x8170542 W  medi!
+0x8170554 W  ilmedi!
+0x817056e W  tirildi!
+0x8170580 W  cevap verdi!
+0x817059a W  In Digi!
+0x81705ac W   gerekli!
+0x81705c0 W  Yasak i
+0x81705d0 W  areti!
+0x81705de W  ID yok!
+0x81705ee W  kanal yok!
+0x8170606 W  sim yok!
+0x8170618 W  Not Work!
+0x817062c W  voltaj
+0x817064c W  ok d
+0x8170668 W   kanal!
+0x8170678 W  aktif de
+0x8170698 W  ili de
+0x81706ae W  BT a
+0x81706ba W  k de
+0x81706cc W  Send Fail!
+0x81706e2 W  Search Fail!
+0x81706fc W  Check Fail!
+0x8170714 W  Connect Fail!
+0x8170730 W  Set Fail!
+0x8170744 W  Not Install!
+0x817075e W  Zone Full!
+0x8170774 W  Channel Full!
+0x8170790 W  Chan Full!
+0x81707a6 W  Is Full!
+0x81707b8 W  Kanal me
+0x81707ca W  gul!
+0x81707d4 W  VFO Chan!
+0x81707e8 W  Same Chan!
+0x81707fe W  Scan Chan!
+0x8170814 W  Not Open!
+0x817082c W  tfen bekleyin!
+0x817084a W  run!
+0x817085e W  Group!
+0x817086c W  modunda 
+0x817088e W  olmal
+0x81708a4 W  Data Error!
+0x81708bc W  Form Error!
+0x81708d4 W  Chan Num Error!
+0x81708f4 W  modda 
+0x817090c W  yor!
+0x8170916 W  desteklenmiyor!
+0x8170936 W  Add Success!
+0x8170950 W  Send Success!
+0x817096c W  Delete Success!
+0x817098c W  Edit Success!
+0x81709a8 W  Search success!
+0x81709c8 W  No Select!
+0x81709de W  kaydet!
+0x81709ee W  set!
+0x81709f8 W  Draft!
+0x8170a06 W  Tx Prohibit!
+0x8170a20 W  Low BatVolt!
+0x8170a3a W  Not Support!
+0x8170a54 W  ID Exist!
+0x8170a68 W  Name Exist!
+0x8170a80 W  Chan Exist!
+0x8170a98 W  No Exist!
+0x8170aac W  ID mevcut!
+0x8170ac2 W  Kanal mevcut!
+0x8170ae0 W  sim mevcut!
+0x8170b04 W   dolu!
+0x8170b16 W  lge dolu!
+0x8170b2a W  Kanal dolu!
+0x8170b42 W  kanal dolu!
+0x8170b5a W  Too Low!
+0x8170b6c W  Chan Busy!
+0x8170b82 W  Zone Empty!
+0x8170b9a W  Book Empty!
+0x8170bb2 W  Chan Empty!
+0x8170bca W  Draft Empty!
+0x8170be4 W  Volt Empty!
+0x8170bfc W  List Empty!
+0x8170c14 W  Inbox Empty!
+0x8170c2e W  Outbox Empty!
+0x8170c4a W  Text is empty!
+0x8170c68 W  Roam Ba
+0x8170c8e W  lant
+0x8170cb0 W  Ayar ba
+0x8170cda W  maz!
+0x8170ce4 W  silinemez!
+0x8170d00 W  ersiz!
+0x8170d0e W  DTMF
+0x817109e W  Kaydediliyor
+0x81710fa W  Circle (0)
+0x8171110 W  Daire (0)
+0x8171124 W  Circle (1)
+0x817113a W  Daire (1)
+0x817114e W  Circle (2)
+0x8171164 W  Daire (2)
+0x8171178 W  Circle (3)
+0x817118e W  Daire (3)
+0x81711a2 W  Circle (4)
+0x81711b8 W  Daire (4)
+0x81711cc W  Circle (5)
+0x81711e2 W  Daire (5)
+0x81711f6 W  Circle (6)
+0x817120c W  Daire (6)
+0x8171220 W  Circle (7)
+0x8171236 W  Daire (7)
+0x817124a W  Circle (8)
+0x8171260 W  Daire (8)
+0x8171274 W  Circle (9)
+0x817128a W  Daire (9)
+0x81712ac W  Home(HF)
+0x81712be W  Ev(HF)
+0x81712cc W  On(Mute)
+0x81712e4 W  k(Sessiz)
+0x8171312 W  BT Test,
+0x81713b6 W  Amat
+0x81713c0 W  r Telsiz Ma
+0x817147e W  Message ...
+0x8171496 W  Moni ...
+0x81714ac W  nderiliyor ...
+0x81714ca W  Alert ...
+0x81714de W  TBST
+0x8171514 W  TBST Sending....
+0x8171536 W  Roaming....
+0x8171552 W  nderiliyor....
+0x817157c W  SMS Data...
+0x8171594 W  APRS Data...
+0x81715ae W  Recording...
+0x81715c8 W  Roaming...
+0x81715de W  Deleting...
+0x81715f6 W  saving...
+0x817160a W  Dola
+0x8171616 W  m...
+0x8171620 W  NOAA Scan...
+0x817163a W  Information...
+0x8171664 W  kaydediliyor...
+0x8171684 W  TBST g
+0x8171692 W  nderiliyor...
+0x81716b2 W  ndiriliyor...
+0x81716ce W  siliniyor...
+0x81716e8 W  Call Connect...
+0x8171708 W  Wait...
+0x8171748 W  Seeking BT..
+0x8171762 W  Chan Adding..
+0x817177e W  Sending..
+0x8171792 W  BT Pairing..
+0x81717ac W  Remote Moni..
+0x81717c8 W  BT aran
+0x81717d8 W  yor..
+0x81717e4 W  BT e
+0x81717f4 W  iyor..
+0x8171806 W  nderiliyor..
+0x8171820 W  Yeni dola
+0x8171836 W  m KN.
+0x8171842 W  Tekerlekli Sand.
+0x8171864 W  Frekans tersle.
+0x8171884 W  Veri Onay Eng.
+0x81718a2 W  TNC Ak
+0x81718b2 W   Anah.
+0x81718c0 W  1 Dak.
+0x81718ce W  2 Dak.
+0x81718dc W  3 Dak.
+0x81718ea W  4 Dak.
+0x81718f8 W  EMG Oper. Merk.
+0x8171918 W  Tekrar ba
+0x817192c W  lan.
+0x8171936 W  Araba No.
+0x817194a W  Sivil Savunma No.
+0x817196e W  Tekne No.
+0x817198a W  nak No.
+0x817199e W  ak No.
+0x81719ac W  Dijital No.
+0x81719c8 W  gen No.
+0x81719d8 W  Elmas No.
+0x81719ec W  Hava Durumu No.
+0x8171a0c W  Siyah Kutu No.
+0x8171a2a W  Hava Durum 
+0x8171a42 W  st.No.
+0x8171a50 W  Hava Dur.Rap.
+0x8171a6c W  BT +dahili hop.
+0x8171a8c W  BT+dahili hop.
+0x8171aaa W  VORTAC Navi. Yar.
+0x8171ace W  Hava Durumu Ser.
+0x8171af2 W  tfaiye 
+0x8171b02 W  stas.
+0x8171b0e W  Yard
+0x8171b1e W  stas.
+0x8171b2a W  Rx G
+0x8171b3e W   Filt.
+0x8171b4c W  Tx G
+0x8171b60 W   Filt.
+0x8171b6e W  PTT Batarya Volt.
+0x8171b98 W  lant
+0x8171ba2 W   kont.
+0x8171bb0 W  Reset Prot.
+0x8171bc8 W  Hava Durumu 
+0x8171bea W  Ana. Mik. Sev.
+0x8171c08 W  Dijital Mik. Sev.
+0x8171c2c W  Ana Sust. Sev.
+0x8171c4a W  Maks. Ses Sev.
+0x8171d3e W  0.00
+0x8171d48 W  1.00
+0x8171d52 W  2.00
+0x8171d5c W  QDC1200
+0x8171d6c W  UTC+10:00
+0x8171d80 W  UTC-10:00
+0x8171d94 W  UTC+01:00
+0x8171da8 W  UTC-01:00
+0x8171dbc W  UTC+11:00
+0x8171dd0 W  UTC-11:00
+0x8171de4 W  UTC+02:00
+0x8171df8 W  UTC-02:00
+0x8171e0c W  UTC+12:00
+0x8171e20 W  UTC-12:00
+0x8171e34 W  UTC+03:00
+0x8171e48 W  UTC-03:00
+0x8171e5c W  UTC+13:00
+0x8171e70 W  UTC+04:00
+0x8171e84 W  UTC-04:00
+0x8171e98 W  UTC+05:00
+0x8171eac W  UTC-05:00
+0x8171ec0 W  UTC+06:00
+0x8171ed4 W  UTC-06:00
+0x8171ee8 W  UTC+07:00
+0x8171efc W  UTC-07:00
+0x8171f10 W  UTC+08:00
+0x8171f24 W  UTC-08:00
+0x8171f38 W  UTC+09:00
+0x8171f4c W  UTC-09:00
+0x8171f60 W  DTMF 10
+0x8171f72 W  ifreleme 10
+0x8171f8a W  Encrypt 10
+0x8171fb0 W  0.10
+0x8171fc6 W  CC:10
+0x8171fd4 W  ifreleme 20
+0x8171fec W  Encrypt 20
+0x8172012 W  136-220-520
+0x817202c W  ifreleme 30
+0x8172044 W  Encrypt 30
+0x817206a W  UTC+03:30
+0x817207e W  UTC-03:30
+0x8172092 W  UTC+04:30
+0x81720a6 W  UTC+05:30
+0x81720ba W  UTC+08:30
+0x81720d8 W  CC:0
+0x81720e2 W  HEPS
+0x8172124 W  Kullan
+0x817213c W  DTMF 1
+0x817214a W  AM SQ 1
+0x817215a W  Ana SQ 1
+0x817216c W  TS 1
+0x817217a W  sayol tu
+0x8172194 W  ifreleme 1
+0x81721aa W  Type 1
+0x81721b8 W  Filtre Seviye 1
+0x81721d8 W  Kazan
+0x81721e4 W   Seviye 1
+0x81721f8 W  Arka 
+0x8172210 W  Gain Level 1
+0x817222a W  level 1
+0x817223a W  Beacon 1
+0x817224c W  Tip 1
+0x8172258 W  Upload Freq 1
+0x8172274 W  AM Sus 1
+0x8172286 W  Ana Sus 1
+0x817229a W  Back Light 1
+0x81722b4 W  Slot 1
+0x81722c2 W  Encrypt 1
+0x81722d6 W  Hot Key 1
+0x817231a W  Set PrioCH-1
+0x8172334 W  DTMF 11
+0x8172346 W  ifreleme 11
+0x817235e W  Encrypt 11
+0x8172390 W  CC:11
+0x817239e W  ifreleme 21
+0x81723b6 W  Encrypt 21
+0x81723de W  ifreleme 31
+0x81723f6 W  Encrypt 31
+0x817242a W   1:1
+0x8172434 W  Save 1:1
+0x817244a W   2:1
+0x8172454 W  Save 2:1
+0x8172466 W  CC:1
+0x817249a W  Customer's Pic1
+0x81724ba W  Kullan
+0x81724cc W   resmi1
+0x81724dc W  Kullan
+0x81724ee W   Resim1
+0x81724fe W  Fixed Beacon1
+0x817251a W  Sabit Beacon1
+0x8172536 W  To Fix1
+0x817255a W  Yol ba
+0x8172572 W  Kamyon Dura
+0x817258e W  Kar Ya
+0x81725a4 W  Devre d
+0x81725ba W  devre d
+0x81725d0 W  Mil Ta
+0x81725e2 W  Tx ba
+0x81725f2 W  Kullan
+0x8172606 W  Bilin kullan
+0x8172640 W  tfaiye Arac
+0x817265a W  Rekreasyon Arac
+0x817267c W  PTT Ad
+0x817268c W  Girdi Ad
+0x81726a0 W  Kanal Ad
+0x81726b4 W  BT ad
+0x81726d6 W  lar a
+0x81726f2 W  land
+0x8172704 W  land
+0x8172710 W  tamamland
+0x8172726 W  Uyand
+0x8172734 W  Ses kayd
+0x8172748 W  Durum mesaj
+0x8172762 W  Metin mesaj
+0x817277c W  Batarya voltaj
+0x817279c W  frek. ayar
+0x81727c6 W  metin ayar
+0x81727f0 W  arama ba
+0x8172812 W  zenleme ba
+0x8172834 W  silme ba
+0x8172852 W  Ayar ba
+0x817286e W  Tarama kanal
+0x817288a W  Rapor kanal
+0x81728a4 W  TA Kapal
+0x81728b8 W  GPS Kapal
+0x81728ce W  BT Kapal
+0x81728e2 W  REV Kapal
+0x81728f8 W  VOX Kapal
+0x817290e W  PTT Basma Kapal
+0x8172932 W  ifreleme Kapal
+0x8172952 W  Filtre Kapal
+0x817296e W  Arka I
+0x817297e W  k Kapal
+0x8172990 W  Man Down Kapal
+0x81729b0 W  Monit
+0x81729bc W  r Kapal
+0x81729ce W  AM Sus Kapal
+0x81729ea W  Ana Sus Kapal
+0x8172a08 W  GPS A
+0x8172a16 W  k/Kapal
+0x8172a28 W  BT kapal
+0x8172a3c W  mod kapal
+0x8172a54 W  ifreleme kapal
+0x8172a74 W  Grup liste kapal
+0x8172a98 W  kilidi kapal
+0x8172abc W  t kapal
+0x8172ace W  hatal
+0x8172adc W  TX yasakl
+0x8172af2 W  Kullan
+0x8172b04 W   tan
+0x8172b16 W  BT donan
+0x8172b2e W  PTT donan
+0x8172b48 W  Su Bask
+0x8172b68 W  ma Alan
+0x8172b7a W  Kamp Alan
+0x8172b90 W  Dola
+0x8172b9c W  m alan
+0x8172bb8 W   Ekran
+0x8172bc8 W  PTT 
+0x8172bdc W  Genel 
+0x8172bf4 W  Bireysel 
+0x8172c18 W  meli 
+0x8172c2e W  Genel 
+0x8172c46 W  Bireysel 
+0x8172c64 W  Manuel 
+0x8172c7e W  Cevaps
+0x8172c9c W  TX S
+0x8172ca6 W  re S
+0x8172cba W  Girdi s
+0x8172ce8 W  na Bayraklar
+0x8172d04 W  NXDN Ayarlar
+0x8172d20 W  DMR Ayarlar
+0x8172d40 W   Ayarlar
+0x8172d54 W  Kanal Ayarlar
+0x8172d72 W  Ekran Ayarlar
+0x8172d90 W  Ses Ayarlar
+0x8172daa W  Telsiz Ayarlar
+0x8172dd4 W   kay
+0x8172dde W  tlar
+0x8172dee W  m kay
+0x8172dfa W  tlar
+0x8172e06 W  Ses kay
+0x8172e16 W  tlar
+0x8172e2a W  t Anahtar
+0x8172e40 W  Dola
+0x8172e4c W  m Ayar
+0x8172e5c W  Kanal Resim Ayar
+0x8172e80 W  Azami Ses Ayar
+0x8172ea0 W  Tx S
+0x8172eae W  r Uyar
+0x8172ecc W   Uyar
+0x8172eda W  QDC1200 ayar
+0x8172ef6 W  Telsiz ID ayar
+0x8172f16 W  Sabit s
+0x8172f26 W  re ayar
+0x8172f38 W  Aral
+0x8172f42 W  k ayar
+0x8172f54 W  sim ayar
+0x8172f68 W  Zaman ayar
+0x8172f80 W  2Ton ayar
+0x8172f96 W  5Ton ayar
+0x8172fac W  Frekans ayar
+0x8172fce W   ayar
+0x8172fdc W  Kapama d
+0x8172ff2 W   uyar
+0x8173000 W  Menzil d
+0x8173016 W   uyar
+0x817302e W   uyar
+0x817303e W  evrimi
+0x817304c W  i uyar
+0x817305c W  PTT 
+0x8173090 W  Grup 
+0x81730aa W  Grup 
+0x81730ce W   uyar
+0x81730e0 W  Uyar
+0x81730ea W   say
+0x81730fa W  Kar F
+0x8173116 W  Toz F
+0x8173132 W  Kanal numaras
+0x8173150 W  hatas
+0x8173166 W  t Dosyas
+0x817317a W  Alma Frekans
+0x8173196 W  Rx Frekans
+0x81731ae W  Tx Frekans
+0x81731c6 W  Girdi Yan
+0x81731e0 W  Ekran Format
+0x81731fc W  Ekran format
+0x8173218 W  Tekrar ba
+0x817322c W  lant
+0x8173238 W  DTMF H
+0x817325c W  BT cihaz
+0x817327c W  Kullan
+0x8173294 W  DTMF 2
+0x81732a2 W  AM SQ 2
+0x81732b2 W  Ana SQ 2
+0x81732c4 W  TS 2
+0x81732d2 W  sayol tu
+0x81732ec W  ifreleme 2
+0x8173302 W  Type 2
+0x8173310 W  Filtre Seviye 2
+0x8173330 W  Kazan
+0x817333c W   Seviye 2
+0x8173350 W  Arka 
+0x8173368 W  Gain Level 2
+0x8173382 W  level 2
+0x8173392 W  Beacon 2
+0x81733a4 W  Tip 2
+0x81733b0 W  Upload Freq 2
+0x81733cc W  AM Sus 2
+0x81733de W  Ana Sus 2
+0x81733f2 W  Back Light 2
+0x817340c W  Slot 2
+0x817341a W  Encrypt 2
+0x817342e W  Hot Key 2
+0x8173472 W  Set PrioCH-2
+0x817348c W  DTMF 12
+0x817349e W  ifreleme 12
+0x81734b6 W  Encrypt 12
+0x81734e8 W  CC:12
+0x81734f6 W  ifreleme 22
+0x817350e W  Encrypt 22
+0x8173536 W  ifreleme 32
+0x817354e W  Encrypt 32
+0x817357e W  CC:2
+0x81735b2 W  Customer's Pic2
+0x81735d2 W  Kullan
+0x81735e4 W   resmi2
+0x81735f4 W  Kullan
+0x8173606 W   Resim2
+0x8173616 W  Fixed Beacon2
+0x8173632 W  Sabit Beacon2
+0x817364e W  To Fix2
+0x817367e W  DTMF 3
+0x817368c W  AM SQ 3
+0x817369c W  Ana SQ 3
+0x81736b2 W  sayol tu
+0x81736cc W  ifreleme 3
+0x81736e2 W  Type 3
+0x81736f0 W  Filtre Seviye 3
+0x8173710 W  Kazan
+0x817371c W   Seviye 3
+0x8173730 W  Arka 
+0x8173748 W  Gain Level 3
+0x8173762 W  level 3
+0x8173772 W  Beacon 3
+0x8173784 W  Tip 3
+0x8173790 W  Upload Freq 3
+0x81737ac W  AM Sus 3
+0x81737be W  Ana Sus 3
+0x81737d2 W  Back Light 3
+0x81737ec W  Encrypt 3
+0x8173800 W  Hot Key 3
+0x817383a W  DTMF 13
+0x817384c W  ifreleme 13
+0x8173864 W  Encrypt 13
+0x8173896 W  CC:13
+0x81738a4 W  ifreleme 23
+0x81738bc W  Encrypt 23
+0x81738ec W  CC:3
+0x8173902 W  Fixed Beacon3
+0x817391e W  Sabit Beacon3
+0x817393a W  To Fix3
+0x8173962 W  DTMF 4
+0x8173970 W  AM SQ 4
+0x8173980 W  Ana SQ 4
+0x8173996 W  sayol tu
+0x81739b0 W  ifreleme 4
+0x81739c6 W  Filtre Seviye 4
+0x81739e6 W  Kazan
+0x81739f2 W   Seviye 4
+0x8173a06 W  Arka 
+0x8173a1e W  Gain Level 4
+0x8173a38 W  level 4
+0x8173a48 W  Beacon 4
+0x8173a5a W  Upload Freq 4
+0x8173a76 W  AM Sus 4
+0x8173a88 W  Ana Sus 4
+0x8173a9c W  Back Light 4
+0x8173ab6 W  Encrypt 4
+0x8173aca W  Hot Key 4
+0x8173afa W  DTMF 14
+0x8173b0c W  ifreleme 14
+0x8173b24 W  Encrypt 14
+0x8173b56 W  CC:14
+0x8173b64 W  ifreleme 24
+0x8173b7c W  Encrypt 24
+0x8173ba2 W  400-520 136-174
+0x8173bc2 W  430-440 136-174
+0x8173be2 W  400-470 136-174
+0x8173c02 W  403-470 136-174
+0x8173c22 W  400-480 136-174
+0x8173c42 W  400-490 136-174
+0x8173c62 W  446-447 136-174
+0x8173c8c W  CC:4
+0x8173ca2 W  Fixed Beacon4
+0x8173cbe W  Sabit Beacon4
+0x8173cda W  To Fix4
+0x8173d1a W  DTMF 5
+0x8173d28 W  AM SQ 5
+0x8173d38 W  Ana SQ 5
+0x8173d4e W  sayol tu
+0x8173d68 W  ifreleme 5
+0x8173d7e W  Filtre Seviye 5
+0x8173d9e W  Kazan
+0x8173daa W   Seviye 5
+0x8173dbe W  Arka 
+0x8173dd6 W  Gain Level 5
+0x8173df0 W  level 5
+0x8173e00 W  Beacon 5
+0x8173e12 W  Upload Freq 5
+0x8173e2e W  AM Sus 5
+0x8173e40 W  Ana Sus 5
+0x8173e54 W  Back Light 5
+0x8173e6e W  Encrypt 5
+0x8173e82 W  Hot Key 5
+0x8173eb2 W  DTMF 15
+0x8173ec4 W  ifreleme 15
+0x8173edc W  Encrypt 15
+0x8173f0e W  CC:15
+0x8173f1a W  In CC=15
+0x8173f2e W  ifreleme 25
+0x8173f46 W  Encrypt 25
+0x8173f6c W  UTC+05:45
+0x8173f80 W  0.55
+0x8173f8a W  1.55
+0x8173f94 W  0.65
+0x8173f9e W  1.65
+0x8173fa8 W  1.85
+0x8173fbc W  CC:5
+0x8173fd2 W  Fixed Beacon5
+0x8173fee W  Sabit Beacon5
+0x817400a W  To Fix5
+0x8174042 W  DTMF 6
+0x8174054 W  sayol tu
+0x817406e W  ifreleme 6
+0x8174084 W  Seviye 6
+0x8174096 W  Level 6
+0x81740a6 W  level 6
+0x81740b6 W  Beacon 6
+0x81740c8 W  Upload Freq 6
+0x81740e4 W  Encrypt 6
+0x81740f8 W  Hot Key 6
+0x8174128 W  DTMF 16
+0x817413a W  ifreleme 16
+0x8174152 W  Encrypt 16
+0x817417a W  ifreleme 26
+0x8174192 W  Encrypt 26
+0x81741b8 W  0.36
+0x81741c2 W  1.36
+0x81741cc W  430-440 144-146
+0x81741ec W  430-432 144-146
+0x817420c W  434-447 144-146
+0x817422c W  434-438 144-146
+0x8174256 W  CC:6
+0x817426c W  Fixed Beacon6
+0x8174288 W  Sabit Beacon6
+0x81742a4 W  To Fix6
+0x81742e8 W  APRS
+0x8174316 W  DTMF 7
+0x8174326 W  ifreleme 7
+0x817433c W  Seviye 7
+0x817434e W  Level 7
+0x817435e W  level 7
+0x817436e W  Beacon 7
+0x8174380 W  Upload Freq 7
+0x817439c W  Encrypt 7
+0x81743ce W  ifreleme 17
+0x81743e6 W  Encrypt 17
+0x817440e W  ifreleme 27
+0x8174426 W  Encrypt 27
+0x817444c W  430-440 144-147
+0x8174476 W  CC:7
+0x8174480 W  Fixed Beacon7
+0x817449c W  Sabit Beacon7
+0x81744b8 W  To Fix7
+0x81744de W  DTMF 8
+0x81744ee W  ifreleme 8
+0x8174504 W  Seviye 8
+0x8174516 W  Level 8
+0x8174526 W  level 8
+0x8174536 W  Beacon 8
+0x8174548 W  Upload Freq 8
+0x8174564 W  Encrypt 8
+0x8174596 W  ifreleme 18
+0x81745ae W  Encrypt 18
+0x81745d6 W  ifreleme 28
+0x81745ee W  Encrypt 28
+0x8174614 W  420-520 144-148
+0x8174634 W  420-450 144-148
+0x8174654 W  430-450 144-148
+0x817467e W  CC:8
+0x8174688 W  Fixed Beacon8
+0x81746a4 W  Sabit Beacon8
+0x81746c0 W  To Fix8
+0x81746d0 W  GPS 
+0x8174708 W  DTMF 9
+0x8174718 W  ifreleme 9
+0x817472e W  Encrypt 9
+0x8174752 W  ifreleme 19
+0x817476a W  Encrypt 19
+0x8174792 W  ifreleme 29
+0x81747aa W  Encrypt 29
+0x81747da W  CC:9
+0x8174906 W  SCT 3288
+0x817491e W  APRS/
+0x8174950 W  Sct 3288 Ver.:
+0x817496e W  Telsiz Veri Ver.:
+0x8174992 W  Dil Ver.:
+0x81749a6 W  BT Yaz
+0x81749b8 W  m Ver.:
+0x81749c8 W  Donan
+0x81749d4 W  m Ver.:
+0x81749e4 W  Resim Ver.:
+0x81749fc W  APRS/Nr Ver.:
+0x8174a18 W  MODV1:
+0x8174a26 W  TONEV1:
+0x8174a36 W  Frek. Aral
+0x8174a54 W  Model Ad
+0x8174a6a W  Telsiz Ad
+0x8174a82 W  Frekans ad
+0x8174aa0 W  Giri
+0x8174aaa W   Ekran
+0x8174abc W  Son 
+0x8174ad2 W  TX S
+0x8174adc W  re S
+0x8174af2 W  Mesaj uyar
+0x8174b10 W  DTMF H
+0x8174b26 W  MODV2:
+0x8174b34 W  TONEV2:
+0x8174b5e W  Oto R
+0x8174b6a W  le A:
+0x8174b76 W  Oto r
+0x8174b82 W  le A:
+0x8174b8e W  Auto Rptr A:
+0x8174ba8 W  SQTHV1A:
+0x8174bba W  RSSIV1A:
+0x8174bcc W  SQTHV2A:
+0x8174bde W  RSSIV2A:
+0x8174bf0 W  FQCA:
+0x8174bfc W  RSSIUA:
+0x8174c1a W  Oto R
+0x8174c26 W  le B:
+0x8174c32 W  Auto Rptr B:
+0x8174c4c W  SQTHV1B:
+0x8174c5e W  RSSIV1B:
+0x8174c70 W  SQTHV2B:
+0x8174c82 W  RSSIV2B:
+0x8174ca4 W  SQTHUB:
+0x8174cb4 W  RSSIUB:
+0x8174cd2 W  A-MIC:
+0x8174ce0 W  D-MIC:
+0x8174cf8 W  evrimd
+0x8174d0a W   ID:
+0x8174d14 W  Kullan
+0x8174d26 W   ID:
+0x8174d30 W  PTT ID:
+0x8174d46 W  latma ID:
+0x8174d5a W  Offline ID:
+0x8174d72 W  Launch ID:
+0x8174d88 W  Radio ID:
+0x8174d9c W  Telsiz ID:
+0x8174dba W  MODE:
+0x8174ddc W  D OBH:
+0x8174dea W  AM BPFH:
+0x8174dfc W  AM RSI:
+0x8174e0c W  FM RSI:
+0x8174e30 W  D OBL:
+0x8174e3e W  AM BPFL:
+0x8174e50 W  AM BPFM:
+0x8174e78 W  VBAT:
+0x8174e84 W  RT CDT:
+0x8174e94 W  RX CDT:
+0x8174ea4 W  TX CDT:
+0x8174eb4 W  MODU:
+0x8174ec0 W  TONEU:
+0x8174ece W  nx6K5-HU:
+0x8174ee2 W  nx12K-HU:
+0x8174ef6 W  PAHU:
+0x8174f02 W  BPFHU:
+0x8174f10 W  FSKHU:
+0x8174f1e W  SQTHU:
+0x8174f2c W  nx6K5-LU:
+0x8174f40 W  nx12K-LU:
+0x8174f54 W  PALU:
+0x8174f60 W  BPFLU:
+0x8174f6e W  FSKLU:
+0x8174f7c W  nx6K5-MU:
+0x8174f90 W  nx12K-MU:
+0x8174fa4 W  PAMU:
+0x8174fb0 W  BPFMU:
+0x8174fbe W  FSKMU:
+0x8174fcc W  D BERU:
+0x8174fdc W  N-BERU:
+0x8174fec W  PASU:
+0x8174ff8 W  nx6K5-HV:
+0x817500c W  nx12K-HV:
+0x8175020 W  PAHV:
+0x817502c W  BPFHV:
+0x817503a W  FSKHV:
+0x8175048 W  nx6K5-LV:
+0x817505c W  nx12K-LV:
+0x8175070 W  PALV:
+0x817507c W  BPFLV:
+0x817508a W  FSKLV:
+0x8175098 W  nx6K5-MV:
+0x81750ac W  nx12K-MV:
+0x81750c0 W  PAMV:
+0x81750cc W  BPFMV:
+0x81750da W  FSKMV:
+0x81750e8 W  D BERV:
+0x81750f8 W  N-BERV:
+0x8175108 W  PASV:
+0x8175114 W  CTCW:
+0x8175128 W  DCSW:
+0x8175146 W  rtifa:
+0x8175154 W  telsiz Uyand
+0x817516e W  rma:
+0x817517e W  latma:
+0x817518c W  PF1 K
+0x81751a0 W  P1 K
+0x81751b2 W  PF2 K
+0x81751c6 W  P2 K
+0x81751d8 W  PF3 K
+0x81751ec W  Rota:
+0x8175204 W  Arayan Id:
+0x817521a W  Caller Id:
+0x8175230 W  User Id:
+0x8175242 W  PTT Upload:
+0x817525a W  DTMF Speed:
+0x8175272 W  Sct Mod:
+0x8175284 W  Spd:
+0x817528e W  Start Password:
+0x81752ae W  Get Distance:
+0x81752ca W  Dealer Code:
+0x81752e4 W  GPS Mode:
+0x81752f8 W  Mesafe:
+0x8175308 W  Language:
+0x817531c W  Freq Range:
+0x8175334 W  radio Wake:
+0x817534c W  Sleep cycle:
+0x8175366 W  Model Name:
+0x817537e W  Radio Name:
+0x8175396 W  Same:
+0x81753a2 W  PTT y
+0x81753ae W  kleme:
+0x81753bc W  Display Time:
+0x81753d8 W  Vox Gecikme:
+0x81753f2 W  telsiz 
+0x8175408 W  rme:
+0x8175412 W  Id Type:
+0x8175424 W  Signal Type:
+0x817543e W  Course:
+0x817544e W  Date:
+0x817545a W  RX Drive:
+0x817546e W  Kulak. Azami Seviye:
+0x8175498 W  Azami Ses Seviye:
+0x81754bc W  Hedef:
+0x81754ca W  Call Ring:
+0x81754e0 W  Radio Checking:
+0x8175500 W  PF1 Long:
+0x8175514 W  P1 Long:
+0x8175526 W  PF2 Long:
+0x817553a W  P2 Long:
+0x817554c W  PF3 Long:
+0x8175560 W  Tone Msg:
+0x8175574 W  Tarih:
+0x8175582 W  Band Width:
+0x817559a W  Bant Geni
+0x81755c0 W   kilidi:
+0x81755d4 W  u anda se
+0x81755e8 W  ili:
+0x81755f2 W  Dil Se
+0x8175600 W  imi:
+0x817560a W  Tx izni:
+0x817561c W  Kanal tipi:
+0x8175634 W  Sinyal tipi:
+0x817565e W  ifresi:
+0x817566e W  Arka I
+0x8175686 W  resi:
+0x8175692 W  Son 
+0x81756aa W  areti:
+0x81756b8 W  Ton Mesaj:
+0x81756d2 W  cakl
+0x81756e2 W  Chan Lock:
+0x81756f8 W  Key Lock:
+0x817570c W  Mesafe bilgi al:
+0x817572e W  GPS bilgisi al:
+0x817574e W  Ana Kanal:
+0x817576a W  gul kanal:
+0x8175780 W  Alt kanal:
+0x8175796 W  Optional Signal:
+0x81757b8 W   Ops. sinyal:
+0x81757d4 W  Max Vol level:
+0x81757f2 W  radio Kill:
+0x817580a W  Ear Max Vol:
+0x8175824 W  Telsiz kontrol:
+0x8175844 W  Nem:
+0x817584e W  Hum:
+0x8175860 W   konum:
+0x8175870 W  Main Chan:
+0x8175886 W  Zaman:
+0x8175894 W  Last Call Sign:
+0x81758b4 W  RX Gain:
+0x81758c6 W  Function:
+0x81758da W  PF1 Uzun:
+0x81758ee W  P1 Uzun:
+0x8175900 W  PF2 Uzun:
+0x8175914 W  P2 Uzun:
+0x8175926 W  PF3 Uzun:
+0x8175944 W  Get GPS Info:
+0x8175970 W  Freq Step:
+0x8175986 W  Temp:
+0x8175992 W  Last Group:
+0x81759aa W  Son grup:
+0x81759be W  Notlar:
+0x81759ce W  Sct 3288 Ver:
+0x81759ea W  Radio Data Ver:
+0x8175a0a W  Pic Ver:
+0x8175a1c W  Lange Ver:
+0x8175a32 W  Hardware Ver:
+0x8175a4e W  Firmware Ver:
+0x8175a6a W  Aprs/Nr Ver:
+0x8175a84 W  BT Soft Ver:
+0x8175a9e W  Last Caller:
+0x8175ab8 W  Digipeater:
+0x8175ad0 W  Start Ctr:
+0x8175ae6 W  Trans:
+0x8175af4 W  Digipeaters:
+0x8175b10 W  let:
+0x8175b1a W  Alt:
+0x8175b24 W  Message Alert:
+0x8175b42 W  PF1 Short:
+0x8175b58 W  P1 Short:
+0x8175b6c W  PF2 Short:
+0x8175b82 W  P2 Short:
+0x8175b96 W  PF3 Short:
+0x8175bac W  Dest:
+0x8175bb8 W  Dist:
+0x8175bc4 W  Bayii Kodu:
+0x8175bdc W  GPS Modu:
+0x8175bf0 W  Ekran modu:
+0x8175c08 W  Tx Allow:
+0x8175c1c W  Vox Delay:
+0x8175c32 W  Intro Display:
+0x8175c68 W  DTMF
+0x8175de2 W  ID T
+0x8175df4 W  Uyku d
+0x8175ea4 W  Delete ?
+0x8175eb6 W  kutusunu sil ?
+0x8175ee0 W  Record?
+0x8175f0c W  Replace?
+0x8175f1e W  Save?
+0x8175f34 W  tirilsin mi?
+0x8175f4e W  Sil?
+0x8175f58 W  bilgisini sil?
+0x8175f76 W  kutusunu sil?
+0x8175f92 W  RX Freq?
+0x8175fa4 W  Kaydet?
+0x817600e W  A+D TX A
+0x8176020 W  AM Hava A
+0x8176034 W  Oto R
+0x8176040 W  le A
+0x817604a W  Path A
+0x817605c W  lge Rengi A
+0x8176074 W  Kanal Rengi A
+0x8176090 W  Kanal Renk A
+0x81760aa W  Kanal A
+0x81760ba W  Channel A
+0x81760ce W  Yol A
+0x81760da W  AM Air A
+0x81760ec W  CH Color A
+0x8176102 W  Zone Color A
+0x817611c W  Auto Rptr A
+0x8176134 W  NOAA
+0x817613e W  BT NR ARKA
+0x8176154 W  IOTA
+0x817615e W  Rep Slot PathA
+0x8176180 W  le Slot YolA
+0x81761f4 W  AM Hava B
+0x8176208 W  Oto R
+0x8176214 W  le B
+0x817621e W  Path B
+0x8176230 W  lge Rengi B
+0x8176248 W  Kanal Rengi B
+0x8176268 W  lge Renk B
+0x817627e W  Kanal Renk B
+0x8176298 W  Kanal B
+0x81762a8 W  Channel B
+0x81762bc W  Yol B
+0x81762c8 W  AM Air B
+0x81762da W  CH Color B
+0x81762f0 W  Zone Color B
+0x817630a W  Auto Rptr B
+0x8176322 W  Rep Slot PathB
+0x8176344 W  le Slot YolB
+0x8176386 W  Farkl
+0x81763aa W  Kanal A CC
+0x81763c0 W  Kanal B CC
+0x81763d6 W  R&T CC
+0x81763e4 W  RX CC
+0x81763f0 W  TX CC
+0x81763fc W  Same CC
+0x817640c W  Herhangi CC
+0x8176424 W  Diji Moni CC
+0x817643e W  Different CC
+0x8176458 W  Rx CC
+0x8176464 W  Rx&Tx CC
+0x8176484 W  MIC AGC
+0x8176494 W  Tx G
+0x81764a0 W   AGC
+0x81764aa W  BT KISS TNC
+0x81764c6 W   KISS TNC
+0x81764da W  NOAA FUNC
+0x81764ee W  VOL DRC
+0x81764fe W  RX DRC
+0x817650c W  Rx DRC
+0x817652e W  D+A TX D
+0x8176548 W  RAN & ID
+0x8176576 W  PRI ID
+0x8176588 W  REYSEL ID
+0x817659c W  NULL ID
+0x81765ac W  NXDN ID
+0x81765bc W  OWN ID
+0x81765ca W  GROUP ID
+0x81765dc W  GRUP ID
+0x81765f0 W  PTT ID
+0x817660c W  Private ID
+0x8176622 W  Kendi ID
+0x8176634 W  Herhangi ID
+0x817664c W  Diji Moni ID
+0x8176666 W  Bireysel ID
+0x817667e W  Station ID
+0x8176696 W  stasyon ID
+0x81766ac W  Own ID
+0x81766ba W  Add Radio ID
+0x81766d8 W  Radio ID
+0x81766ea W  Talk Group ID
+0x8176706 W  Grup ID
+0x8176716 W  Master ID
+0x817672a W  Edit ID
+0x817673a W  Input ID
+0x817674c W  Telsiz ID
+0x81767b2 W  Digi PttID
+0x81767f8 W  2TONE
+0x8176804 W  5TONE
+0x8176810 W  SCM SE
+0x817681e W  Tarama SE
+0x8176832 W  CTC STE
+0x8176842 W  CSQ STE
+0x8176852 W  DCS STE
+0x8176862 W  VOX OFF
+0x8176872 W  Hepsi UHF
+0x8176886 W  All UHF
+0x81768a8 W  Hepsi VHF
+0x81768bc W  All VHF
+0x81768de W  DTMF
+0x81768fe W  UHF AH
+0x817690c W  VHF AH
+0x817691a W  UHF BH
+0x8176928 W  VHF BH
+0x8176936 W  Delete CH
+0x817694a W  Edit Prio CH
+0x8176964 W  Display CH
+0x817697a W  Disable PrioCH
+0x8176998 W  Yagi at QTH
+0x81769d0 W  VOX KAPALI
+0x81769ee W  NMEA 
+0x81769fe W  MIC-E 
+0x8176a10 W  Message 
+0x8176a26 W  Item 
+0x8176a36 W  Position 
+0x8176a4e W  Status 
+0x8176a62 W  Object 
+0x8176a8c W  3.0K
+0x8176ab6 W  3.1K
+0x8176ac0 W  3.2K
+0x8176aca W  3.3K
+0x8176ad4 W  8.33K
+0x8176ae0 W  12.5K
+0x8176aec W  3.5K
+0x8176af6 W  6.25K
+0x8176b02 W  4.095K
+0x8176b10 W  2.6K
+0x8176b1a W  2.7K
+0x8176b24 W  2.8K
+0x8176b2e W  3.458K
+0x8176b3c W  2.9K
+0x8176b46 W  3.29K
+0x8176b52 W  3.39K
+0x8176b5e W  VOX A
+0x8176b98 W  Daire Yok L
+0x8176bb0 W  Sis L
+0x8176bbc W  UHF AL
+0x8176bca W  VHF AL
+0x8176bd8 W  UHF BL
+0x8176be6 W  VHF BL
+0x8176bf4 W  BT NR BEL
+0x8176c08 W  BT NR AFL
+0x8176c24 W  No CircleL
+0x8176c3a W  OffL
+0x8176c44 W  FogL
+0x8176c4e W  Alias Rx DisL
+0x8176c6a W  UHF AM
+0x8176c78 W  VHF AM
+0x8176c86 W  In AM
+0x8176c92 W  UHF BM
+0x8176ca0 W  VHF BM
+0x8176cae W  In DCDM
+0x8176cbe W  AM Hava/FM
+0x8176cd4 W  AM Air/FM
+0x8176d18 W  Hatal
+0x8176d24 W   RAN
+0x8176d36 W   RAN
+0x8176d40 W  RX RAN
+0x8176d4e W  TX RAN
+0x8176d5c W  Same RAN
+0x8176d6e W  Herhangi RAN
+0x8176d88 W  Diji Moni RAN
+0x8176da4 W  DigiMoni RAN
+0x8176dbe W  Error RAN
+0x8176dd2 W  Right RAN
+0x8176dec W  ru RAN
+0x8176dfa W  Rx RAN
+0x8176e08 W  Tx RAN
+0x8176e16 W  Any RAN
+0x8176e4e W  NXDN
+0x8176e58 W  Dola
+0x8176e64 W  m KN
+0x8176e6e W  VOX ON
+0x8176e7c W  Usr Log-ON
+0x8176e92 W  2TON
+0x8176e9c W  5TON
+0x8176ea6 W  Upload WN
+0x8176eba W  BT NR 
+0x8176efe W  SCM CO
+0x8176f0c W  Tarama CO
+0x8176f28 W  In VFO
+0x8176f36 W  SCM TO
+0x8176f44 W  Tarama TO
+0x8176f60 W  TCP/IP
+0x8176f7a W  FREQ
+0x8176f84 W  Sadece SQ
+0x8176f98 W  kilidi SQ
+0x8176fb2 W  VFO/MR
+0x8176fc0 W  In DMR
+0x8176fce W  1.0S
+0x8176fd8 W  2.0S
+0x8176fe2 W  3.0S
+0x8176fec W  TX Timer:210S
+0x8177008 W  Time:10S
+0x817701a W  TX Timer:120S
+0x8177036 W  Time:20S
+0x8177048 W  Time:30S
+0x817705a W  TX Timer:30S
+0x8177074 W  TX Timer:240S
+0x8177090 W  Time:40S
+0x81770a2 W  TX Timer:150S
+0x81770be W  Time:50S
+0x81770d0 W  Time:60S
+0x81770e2 W  TX Timer:60S
+0x81770fc W  TX Timer:180S
+0x8177118 W  TX Timer:90S
+0x8177132 W  1.1S
+0x817713c W  2.1S
+0x8177146 W  1.2S
+0x8177150 W  2.2S
+0x817715a W  1.3S
+0x8177164 W  2.3S
+0x817716e W  1.4S
+0x8177178 W  2.4S
+0x8177182 W  0.5S
+0x817718c W  1.5S
+0x8177196 W  2.5S
+0x81771a0 W  Time:15S
+0x81771b2 W  Time:25S
+0x81771c4 W  Time:35S
+0x81771d6 W  Time:45S
+0x81771e8 W  Time:55S
+0x81771fa W  Time:5S
+0x817720a W  0.6S
+0x8177214 W  1.6S
+0x817721e W  2.6S
+0x8177228 W  0.7S
+0x8177232 W  1.7S
+0x817723c W  2.7S
+0x8177246 W  0.8S
+0x8177250 W  1.8S
+0x817725a W  2.8S
+0x8177264 W  0.9S
+0x817726e W  1.9S
+0x8177278 W  2.9S
+0x8177282 W  PBBS
+0x817728c W  GPS+BDS
+0x817729c W  Ana APRS SMS
+0x81772b6 W  Analog SMS
+0x81772cc W  Yeni SMS
+0x81772de W  New SMS
+0x81772ee W  H-SMS
+0x81772fa W  M-SMS
+0x8177312 W  Replying GPS
+0x817732c W  No GPS
+0x817733a W  Sel Ana APRS
+0x8177354 W  Sel Dig APRS
+0x817736e W  Analog APRS
+0x8177386 W  Digi APRS
+0x817739a W  Dijital APRS
+0x81773b4 W  X-APRS
+0x81773c6 W  APRS
+0x81773d0 W  MacAPRS
+0x81773e0 W  WinAPRS
+0x81773f4 W  APRS
+0x81773fe W  BDS+GLONASS
+0x8177416 W  GPS+GLONASS
+0x817742e W  DCDM/Dual TS
+0x8177448 W  No. WXS
+0x817746c W  Vfo 
+0x8177510 W  Available BT
+0x817752a W  Seek BT
+0x817753a W  Kullan
+0x8177548 W  labilir BT
+0x817755e W  Disconnect BT
+0x817757a W  Farkl
+0x8177586 W   CDT
+0x8177590 W  kilidi CDT
+0x81775a6 W  Arm CDT
+0x81775b6 W  Different CDT
+0x81775d2 W  Rx CDT
+0x81775e0 W  RCDT
+0x81775ea W  RTCDT
+0x81775f6 W  ArmCDT
+0x8177604 W  Motorcycle NT
+0x8177620 W  Motosiklet NT
+0x817763c W  5T BOT
+0x817764a W  5Tone BOT
+0x817765e W  5tone BOT
+0x8177672 W  5-Ton BOT
+0x8177686 W  5Ton BOT
+0x8177698 W  5T EOT
+0x81776a6 W  5Tone EOT
+0x81776ba W  5tone EOT
+0x81776ce W  5-Ton EOT
+0x81776e2 W  5Ton EOT
+0x81776f4 W  DIGI TEST
+0x8177714 W  BT PTT
+0x8177722 W  Alt Kanal PTT
+0x817773e W  Dijital PTT
+0x8177756 W  Connect PTT
+0x817776e W  Disconnect PTT
+0x81777c2 W  D-200U
+0x81777d0 W  D-800U
+0x81777de W  D 1031U
+0x81777ee W  VFO Sc-MinU
+0x8177806 W  VFO Sc-MaxU
+0x8177872 W  D-200V
+0x8177880 W  D-800V
+0x817788e W  D 1031V
+0x81778a6 W  SSTV
+0x81778b8 W  VFO Sc-MinV
+0x81778d0 W  VFO Sc-MaxV
+0x8177908 W  In NX
+0x817791c W  Ana RX
+0x817792a W  Analog RX
+0x817793e W  Dijital RX
+0x8177954 W  Ana TX
+0x8177962 W  Analog TX
+0x8177976 W  Digi TX
+0x8177986 W  Dijital TX
+0x81779dc W   Kar
+0x81779ea W  k Ya
+0x8177a00 W  anak Ya
+0x8177a22 W  Kanal Tip De
+0x8177a42 W  Geni
+0x8177a4e W  Kullan
+0x8177a60 W   Giri
+0x8177a6e W  Kanal bo
+0x8177aa0 W  Araba
+0x8177af4 W  MISC+D
+0x8177b06 W   Modda
+0x8177b14 W  NXDN Modda
+0x8177b2a W  MISC modda
+0x8177b40 W  AM modda
+0x8177b52 W  FM modda
+0x8177b64 W  NX modda
+0x8177b76 W  Analog modda
+0x8177b90 W  Dijital modda
+0x8177bac W  Hava durumu modda
+0x8177bd0 W  Dola
+0x8177be8 W  lge kullan
+0x8177c06 W  Kanal kullan
+0x8177c28 W  AM modunda
+0x8177c3e W  FM modunda
+0x8177c54 W  VFO modunda
+0x8177c70 W  le modunda
+0x8177c86 W  10 Defa
+0x8177c96 W  1 Defa
+0x8177ca4 W  2 Defa
+0x8177cb2 W  3 Defa
+0x8177cc0 W  4 Defa
+0x8177cce W  5 Defa
+0x8177cdc W  6 Defa
+0x8177cea W  7 Defa
+0x8177cf8 W  8 Defa
+0x8177d06 W  9 Defa
+0x8177d14 W  1 defa
+0x8177d22 W  2 defa
+0x8177d30 W  3 defa
+0x8177d3e W  Banka
+0x8177d4a W  Cevapla
+0x8177d5a W  Aral
+0x8177d64 W  k Ayarla
+0x8177d76 W  Zaman Ayarla
+0x8177d90 W  Slot Ayarla
+0x8177daa W  n. KN. ayarla
+0x8177dc6 W  Zil sesi ayarla
+0x8177de6 W  Aral
+0x8177df0 W  k ayarla
+0x8177e02 W  Dola
+0x8177e0e W  m ayarla
+0x8177e20 W  Ekle/Atla
+0x8177e34 W  Dola
+0x8177e40 W  m atla
+0x8177e4e W  Telsiz sorgula
+0x8177e70 W  le alg
+0x8177e7e W  lama
+0x8177e88 W  QDC Kodlama
+0x8177ea0 W  DTMF Kodlama
+0x8177eba W  5Tone Kodlama
+0x8177ed6 W  2-Ton Kodlama
+0x8177ef2 W  5-Ton Kodlama
+0x8177f0e W  2Ton Kodlama
+0x8177f28 W  5Ton Kodlama
+0x8177f42 W  Tx Yasaklama
+0x8177f5c W  SMS yasaklama
+0x8177f78 W  Tx yasaklama
+0x8177f9a W  tlama
+0x8177fa6 W  Telsiz sorgulama
+0x8177fc8 W  Uydu Arama
+0x8177fde W  Manuel arama
+0x8177ff8 W  Programl
+0x817800a W   Tarama
+0x817801a W  CDT Tarama
+0x8178030 W  Kanal tarama
+0x817804e W  le kapsama
+0x8178064 W  APRS Alma
+0x8178078 W  Yaln
+0x8178082 W  zca Alma
+0x8178094 W  Zamanl
+0x81780a2 W   Sessize Alma
+0x81780be W  APRS alma
+0x81780d2 W  Kullanma
+0x81780e4 W  Oto. kapanma
+0x81780fe W  telsiz Uyand
+0x8178120 W  1 AM Susturma
+0x817813c W  Ana Susturma
+0x8178156 W  Arka Ayd
+0x8178168 W  nlatma
+0x8178180 W   hat
+0x817818a W  rlatma
+0x8178198 W  Oynatma
+0x81781a8 W  Slot Tutma
+0x81781be W  1:1 koruma
+0x81781d4 W  2:1 koruma
+0x8178216 W  Sending Ana
+0x817822e W  in Ana
+0x817823c W  Dish Antenna
+0x8178256 W  GPS A
+0x8178262 W  /Kapa
+0x817826e W  Dola
+0x8178282 W  /Kapa
+0x817828e W  BT a
+0x8178298 W  /kapa
+0x81782b4 W  /kapa
+0x81782c0 W  BT Ara
+0x81782ce W  Taslaklara
+0x81782e4 W  PF1 Tu
+0x81782fe W  P1 Tu
+0x8178316 W  PF2 Tu
+0x8178330 W  P2 Tu
+0x8178348 W  PF3 Tu
+0x8178362 W  Diji Tx bo
+0x817838c W   Nokta
+0x81783a0 W   Orta
+0x81783ac W  FM/AM Hava
+0x81783c2 W  Fix6
+0x81783d2 W  PTT batarya
+0x81783f2 W  k batarya
+0x8178406 W  APRS
+0x8178484 W  Chan A Cc
+0x8178498 W  Chan B Cc
+0x81784ac W  Same Cc
+0x81784bc W  DigiMoni Cc
+0x81784d4 W  Edit Cc
+0x81784e4 W  Any Cc
+0x81784f2 W  2Tone Dec
+0x8178506 W  2tone Dec
+0x817851a W  TxPow Agc
+0x817852e W  Customer's Pic
+0x817854c W  Customer,s Pic
+0x817856a W  QDC Enc
+0x817857a W  DTMF Enc
+0x817858c W  2Tone Enc
+0x81785a0 W  5Tone Enc
+0x81785b4 W  2tone Enc
+0x81785c8 W  5tone Enc
+0x81785dc W  NXDN Func
+0x81785f0 W  DMR Func
+0x8178602 W  Voice Func
+0x8178618 W  Other Func
+0x817862e W  Display Func
+0x8178648 W  Key Func
+0x817865a W  Freq Sync
+0x8178684 W  No. Diam'd
+0x81786b4 W  Upload Id
+0x81786c8 W  Same Id
+0x81786d8 W  DigiMoni Id
+0x81786f0 W  Delete Radio Id
+0x8178710 W  Select Radio Id
+0x8178730 W  Edit Id
+0x8178740 W  Save New Id
+0x8178758 W  Any Id
+0x8178770 W  BT ad
+0x817877c W  PTT Upload
+0x8178792 W  yyyy/mm/dd
+0x81787a8 W  Roam Add
+0x81787ba W  Scan Add
+0x81787d4 W  DTMF Speed
+0x81787ea W  Send Finished
+0x8178806 W  Alarm Finished
+0x8178824 W  Key Locked
+0x817883a W  TBST Stopped
+0x8178854 W  Answered
+0x8178866 W  Missed
+0x8178874 W  D+A Selected
+0x817888e W  A+D Selected
+0x81788a8 W  Ana Selected
+0x81788c2 W  Off Selected
+0x81788dc W  Dig Selected
+0x81788f6 W  On Selected
+0x817890e W  List Selected
+0x817892a W  Connected
+0x817893e W  Saved
+0x817894a W  VORTAC Nav Aid
+0x8178968 W  TX Fobid
+0x817897a W  Edit Txfobid
+0x8178994 W  SMS Forbid
+0x81789aa W  DataAck Forbid
+0x81789c8 W  is invalid
+0x81789de W  PTT Hold
+0x81789f0 W  Slot Hold
+0x8178a04 W  Call End
+0x8178a16 W  Tx End
+0x8178a24 W  APRS Send
+0x8178a38 W  TBST Send
+0x8178a4c W  Record Send
+0x8178a64 W  Resend
+0x8178a72 W  Note Kind
+0x8178a86 W  Call Kind
+0x8178a9a W  Edit Kind
+0x8178aae W  Input Kind
+0x8178ac4 W  No. Diamond
+0x8178adc W  Enhance Sound
+0x8178af8 W  StartUp Sound
+0x8178b14 W  EnhancedSound
+0x8178b30 W  TalkAround
+0x8178b46 W  CH Background
+0x8178b62 W  RxTx Renk Kod
+0x8178b7e W  Measure Period
+0x8178b9c W  Pin kod
+0x8178bac W  Kenwood
+0x8178bbc W  DMR Standard
+0x8178bd6 W  Coastguard
+0x8178bec W  Forward
+0x8178bfc W  Local Record
+0x8178c16 W  Input Password
+0x8178c34 W  Funnel Cloud
+0x8178c4e W  Wall Cloud
+0x8178c64 W  Campgroud
+0x8178c78 W  Start Up Pwd
+0x8178ccc W  Fix1
+0x8178cda W  Fix3
+0x8178ce8 W  Fix4
+0x8178cf6 W  Fix5
+0x8178d04 W  Fix8
+0x8178d12 W  Replace
+0x8178d22 W  120 Derece
+0x8178d38 W  240 Derece
+0x8178d4e W  180 Derece
+0x8178d64 W  120 derece
+0x8178d7a W  240 derece
+0x8178d90 W  180 derece
+0x8178da6 W  Police
+0x8178db4 W  BT Device
+0x8178dc8 W  No Device
+0x8178ddc W  WX Service
+0x8178df2 W  Mic Enhance
+0x8178e0a W  Ambulance
+0x8178e1e W  Yagi QTH'de
+0x8178e36 W  Zone Hide
+0x8178e4a W  Sub Ch Hide
+0x8178e62 W  Wide
+0x8178e6c W  DTMF Code
+0x8178e80 W  BT Pin Code
+0x8178e98 W  Edit Pin Code
+0x8178eb4 W  MISC Mode
+0x8178ec8 W  MISC+DIGI Mode
+0x8178ee6 W  AM Mode
+0x8178ef6 W  FM Mode
+0x8178f06 W  NXDN Mode
+0x8178f1a W  DMR Mode
+0x8178f2c W  GPS Mode
+0x8178f3e W  Scan Mode
+0x8178f52 W  Night Mode
+0x8178f68 W  Node
+0x8178f72 W  Unicode
+0x8178f82 W  Squelch mode
+0x8178f9c W  Channel Free
+0x8178fb6 W  120 Degree
+0x8178fcc W  240 Degree
+0x8178fe2 W  180 Degree
+0x8178ff8 W  Kanal Mesage
+0x8179012 W  Language
+0x8179026 W  ncelikli B
+0x8179046 W  ncelikli b
+0x8179064 W  Dola
+0x8179080 W  Yeni dola
+0x81790a6 W  Out Of Range
+0x81790c0 W  Freq Range
+0x81790d6 W  Orange
+0x81790e4 W  radio Wake
+0x81790fa W  Earthquake
+0x8179110 W  Smoke
+0x817911c W  Disable
+0x817912c W  TX Preamble
+0x8179144 W  Recrea-Vehicle
+0x8179162 W  Small Circle
+0x817917c W  Bicycle
+0x817918c W  Digi TX Idle
+0x81791a6 W  Ana Idle
+0x81791b8 W  Digi Idle
+0x81791cc W  Triangle
+0x81791de W  Record File
+0x81791f6 W  Snowmobile
+0x817920c W  Tarama Ekle
+0x8179224 W  Yeni ID ekle
+0x817923e W  Telsiz ID ekle
+0x817925c W  Mevcut kanala ekle
+0x8179282 W  Tarama ekle
+0x817929a W  Liste ekle
+0x81792b0 W  Grup liste ekle
+0x81792d0 W  Kanal ekle
+0x81792e6 W  Dola
+0x81792f2 W  m ekle
+0x8179300 W  Grup ekle
+0x8179314 W  Beacon Y
+0x817932e W  Frek. 1 y
+0x817934a W  Frek. 2 y
+0x8179366 W  Frek. 3 y
+0x8179382 W  Frek. 4 y
+0x817939e W  Frek. 5 y
+0x81793ba W  Frek. 6 y
+0x81793d6 W  Frek. 7 y
+0x81793f2 W  Frek. 8 y
+0x8179412 W  zenle
+0x817941e W  Rx fre. d
+0x8179432 W  zenle
+0x817943e W  Tx fre. d
+0x8179452 W  zenle
+0x817945e W  Frek. d
+0x817946e W  zenle
+0x8179486 W  zenle
+0x8179492 W  Kanal
+0x81794a4 W  zenle
+0x81794b0 W  CC d
+0x81794ba W  zenle
+0x81794c6 W  ID d
+0x81794d0 W  zenle
+0x81794dc W  Ad d
+0x81794e6 W  zenle
+0x81794f4 W  lke d
+0x8179500 W  zenle
+0x817950c W  Grup liste d
+0x8179526 W  zenle
+0x8179532 W  Roaming d
+0x8179546 W  zenle
+0x8179560 W  zenle
+0x817956c W  Tipi d
+0x817957a W  zenle
+0x8179586 W  Zil sesi d
+0x817959c W  zenle
+0x81795b8 W  areti d
+0x81795c8 W  zenle
+0x81795d4 W  Tx yasak d
+0x81795ea W  zenle
+0x8179600 W  zenle
+0x817960e W  sim d
+0x817961a W  zenle
+0x8179626 W  Soyisim d
+0x817963a W  zenle
+0x8179646 W  Tip d
+0x8179652 W  zenle
+0x817965e W  Adres d
+0x817966e W  zenle
+0x817968a W  aret d
+0x8179698 W  zenle
+0x81796a4 W  Not d
+0x81796b0 W  zenle
+0x81796bc W  Slot d
+0x81796ca W  zenle
+0x81796d6 W  Pin kodu d
+0x81796ec W  zenle
+0x81796f8 W  Space Shuttle
+0x8179714 W  Alt Kanal
+0x8179728 W   Gizle
+0x8179736 W  Alt Kanal Gizle
+0x817975a W  lge gizle
+0x8179772 W  lgeyi gizle
+0x817978a W  Drizzle
+0x817979a W  Mic-E R
+0x81797b0 W  Sadece r
+0x81797c8 W  Otomatik r
+0x81797e4 W  Ses Hdr r
+0x8179830 W  Giden g
+0x8179850 W  Gelen g
+0x8179870 W  PTT Name
+0x8179882 W  Own Name
+0x8179894 W  Edit Name
+0x81798a8 W  Input Name
+0x81798be W  Ch.Name
+0x81798ce W  Edit SecName
+0x81798e8 W  Input SecName
+0x8179904 W  Edit FirName
+0x817991e W  Input FirName
+0x817993a W  Frekans e
+0x817994e W  leme
+0x8179958 W  Dijital 
+0x817996a W  ifreleme
+0x817997c W  Dijital 
+0x817998e W  ifreleme
+0x81799a2 W  iseleme
+0x81799b2 W  Ekleme
+0x81799c0 W  Ana bekleme
+0x81799d8 W  Diji bekleme
+0x81799f2 W  ID Y
+0x81799fc W  kleme
+0x8179a08 W  WN y
+0x8179a12 W  kleme
+0x8179a1e W  Dinleme
+0x8179a2e W  Uzak dinleme
+0x8179a48 W  Uzakten dinleme
+0x8179a68 W  Frek. Tersleme
+0x8179a86 W  Frekans Tersleme
+0x8179aa8 W  Fixed Time
+0x8179abe W  BT Hold Time
+0x8179ad8 W  Date Time
+0x8179aec W  Light Time
+0x8179b02 W  Menu Exit Time
+0x8179b20 W  VOX Gecikme
+0x8179b38 W  BT RX gecikme
+0x8179b54 W  Silme
+0x8179b60 W  Home
+0x8179b6e W  nderme
+0x8179b7c W  BT PTT E
+0x8179b94 W  tirme
+0x8179ba0 W  Frekans E
+0x8179bba W  tirme
+0x8179bc6 W  BT e
+0x8179bd6 W  tirme
+0x8179be2 W  Mik. iyile
+0x8179bf8 W  tirme
+0x8179c04 W  telsiz 
+0x8179c22 W  Telsiz 
+0x8179c40 W  TX Kesme
+0x8179c52 W  Tx Kesme
+0x8179c64 W  2Tone 
+0x8179c7c W  2-Ton 
+0x8179c94 W  2Ton 
+0x8179caa W  At Least One
+0x8179cc4 W  Hurricane
+0x8179cd8 W  No. Plane
+0x8179cec W  Hastane
+0x8179cfc W  Eczane
+0x8179d0a W  User Define
+0x8179d22 W  Railroad Engine
+0x8179d42 W  D-Reset Tone
+0x8179d5c W  Key Tone
+0x8179d6e W  Add Zone
+0x8179d80 W  Time Zone
+0x8179d94 W  Store Zone
+0x8179daa W  Delete Zone
+0x8179dc2 W  Roaming Zone
+0x8179ddc W  Work Zone
+0x8179df0 W  New Roam Zone
+0x8179e0c W  Prior Zone
+0x8179e22 W  Select Zone
+0x8179e3a W  Phone
+0x8179e46 W  Work Alone
+0x8179e5c W  Zopne
+0x8179e68 W  Canoe
+0x8179e74 W  ARC4 Type
+0x8179e88 W  AES Type
+0x8179e9a W  APRS Type
+0x8179eae W  Upload Type
+0x8179ec6 W  Enhance Type
+0x8179ee0 W  Normal Type
+0x8179ef8 W  Channel Type
+0x8179f12 W  Call Type
+0x8179f26 W  Chan Type
+0x8179f3a W  Station Type
+0x8179f54 W  Linker Type
+0x8179f6c W  Edit Type
+0x8179f80 W  Encrypt Type
+0x8179f9a W  Input Type
+0x8179fb0 W  Switch ChType
+0x8179fcc W  Grid Kare
+0x8179fe0 W  Grid Square
+0x8179ff8 W  Fire
+0x817a00a W  k Daire
+0x817a01a W  CRC Ignore
+0x817a030 W  Ham Store
+0x817a044 W  Rx G
+0x817a058 W   Filtre
+0x817a068 W  Tx G
+0x817a07c W   Filtre
+0x817a08c W  Bilgi filtre
+0x817a0a6 W  Default Picture
+0x817a0c6 W  HC Future
+0x817a0da W  BT bek. s
+0x817a0f4 W  Etki kal
+0x817a114 W  Be In Use
+0x817a128 W  No Use
+0x817a136 W  Next Please
+0x817a14e W  Kilise
+0x817a15c W  Reverse
+0x817a16c W  Horse
+0x817a178 W  Lighthouse
+0x817a18e W  CTC Ste
+0x817a19e W  DCS Ste
+0x817a1ae W  No-Signal Ste
+0x817a1ca W  Send State
+0x817a1e0 W  Mobile State
+0x817a1fa W  Sending State
+0x817a216 W  Edit State
+0x817a22c W  Input State
+0x817a244 W  Edit Private
+0x817a25e W  Record Delete
+0x817a27a W  Nuisance Delete
+0x817a29a W  Can not Delete
+0x817a2b8 W  Nuisance delete
+0x817a2d8 W  Crash Site
+0x817a2ee W  White
+0x817a2fa W  Satellite
+0x817a30e W  OutRange Note
+0x817a32a W  Sending Remote
+0x817a348 W  FixTime Mute
+0x817a362 W  Blue
+0x817a36c W  Power Save
+0x817a382 W  APRS Receive
+0x817a39c W  Negative
+0x817a3ae W  Positive
+0x817a3c0 W  Remove
+0x817a3ce W  Fix2
+0x817a3de W  Fix7
+0x817a3f0 W  tfaiye
+0x817a3fe W  Susturma Seviye
+0x817a41e W  AM Sus Seviye
+0x817a43a W  Haze
+0x817a452 W  Hedef
+0x817a45e W  No. Civdef
+0x817a474 W  RX DRC Off
+0x817a48a W  AM SQ Off
+0x817a49e W  Ana SQ Off
+0x817a4b4 W  GPS Off
+0x817a4c4 W  BT Off
+0x817a4d2 W  REV Off
+0x817a4e2 W  Txforbid Off
+0x817a4fc W  PTT Hold Off
+0x817a516 W  TalkAround Off
+0x817a534 W  Record Off
+0x817a54a W  Work Alone Off
+0x817a568 W  Reverse Off
+0x817a580 W  Save Off
+0x817a592 W  Sub Ch Off
+0x817a5a8 W  Radio Mon Off
+0x817a5c4 W  Man Down Off
+0x817a5de W  TX Prohibit Off
+0x817a5fe W  Slot Suit Off
+0x817a61a W  Encrypt Off
+0x817a632 W  GPS On/Off
+0x817a648 W  BT On/Off
+0x817a65c W  BHT On/Off
+0x817a672 W  Roam On/Off
+0x817a68a W  Scan On/Off
+0x817a6a2 W  Gps On/Off
+0x817a6b8 W  Power Off:Off
+0x817a6d4 W  TX Timer:Off
+0x817a6ee W  Auto PowerOff
+0x817a70a W  Negatif
+0x817a71a W  Pozitif
+0x817a72a W  Alarm aktif
+0x817a788 W  yyyy/aa/gg
+0x817a79e W  No. Triang
+0x817a7b4 W  Call Ring
+0x817a7c8 W  Stop Sending
+0x817a7e2 W  Flooding
+0x817a7f4 W  CH Ranging
+0x817a80a W  Parking
+0x817a81a W  GPS Roaming
+0x817a832 W  Auto Roaming
+0x817a84c W  Start Roaming
+0x817a868 W  Alarming
+0x817a87a W  Lightning
+0x817a88e W  BT Pairing
+0x817a8a4 W  Predicting
+0x817a8ba W  Record Playing
+0x817a8d8 W  Stop Playing
+0x817a8f2 W  Key PF1 Long
+0x817a90c W  Key P1 Long
+0x817a924 W  Key PF2 Long
+0x817a93e W  Key P2 Long
+0x817a956 W  Key PF3 Long
+0x817a970 W  Call Log
+0x817a982 W  CallLog
+0x817a992 W  A-Analog
+0x817a9a4 W  Ana kanal analog
+0x817a9c6 W  New Msg
+0x817a9d6 W  Roaming Ch
+0x817a9ec W  New Roam Ch
+0x817aa04 W  Main Ch
+0x817aa14 W  Siyah
+0x817aa20 W  Church
+0x817aa2e W  Enter Match
+0x817aa46 W  Exit Match
+0x817aa5c W  Main CH Switch
+0x817aa7a W  Record Switch
+0x817aa96 W  DigiMoni Switch
+0x817aab6 W  English
+0x817aac6 W  Decode Path
+0x817aade W  Signal Path
+0x817aaf6 W  Band Width
+0x817ab0c W  Band width
+0x817ab22 W  Both
+0x817ab2c W  Truck 18wh
+0x817ac48 W  Uzay Meki
+0x817ac60 W  Bant Geni
+0x817ac7e W  Bant geni
+0x817ac9c W  Power Hi
+0x817acae W  Power Mi
+0x817acca W  Yeni ki
+0x817ad00 W   Kilidi
+0x817ad16 W  gul Kanal Kilidi
+0x817ad3e W  gul Kilidi
+0x817ad54 W  HF Ge
+0x817ad6e W  lant
+0x817ad78 W   kesildi
+0x817ad8a W  Kapal
+0x817ad9e W  ildi
+0x817ada8 W  2 Se
+0x817adb2 W  ildi
+0x817adc2 W  k Se
+0x817adcc W  ildi
+0x817add6 W  1:1 se
+0x817ade4 W  ildi
+0x817adee W  2:1 se
+0x817adfc W  ildi
+0x817ae06 W  Kapal
+0x817ae1a W  ildi
+0x817ae24 W  kapal
+0x817ae38 W  ildi
+0x817ae42 W  2 se
+0x817ae4c W  ildi
+0x817ae56 W  3 se
+0x817ae60 W  ildi
+0x817ae6a W  4 se
+0x817ae74 W  ildi
+0x817ae7e W  5 se
+0x817ae88 W  ildi
+0x817ae92 W  listesi se
+0x817aea8 W  ildi
+0x817aeb8 W  k se
+0x817aec2 W  ildi
+0x817aed2 W  k se
+0x817aedc W  ildi
+0x817aef0 W   sona erdi
+0x817af06 W  Alarm sona erdi
+0x817af26 W  Tren Lokomotifi
+0x817af46 W  No. Digi
+0x817af58 W  Sending Digi
+0x817af72 W  GPS Bilgi
+0x817af86 W  Ana APRS Bilgi
+0x817afa4 W  Diji APRS Bilgi
+0x817afc4 W  Dijital APRS Bilgi
+0x817afea W  Analog APRS bilgi
+0x817b016 W   Rengi
+0x817b024 W  Kanal Font Rengi
+0x817b056 W  SMS Engeli
+0x817b06c W  D+A Se
+0x817b082 W  A+D Se
+0x817b098 W  DMR Se
+0x817b0ae W  Analog Se
+0x817b0ca W  Kapal
+0x817b0ec W  k se
+0x817b102 W  rekli
+0x817b10e W  Zaten 
+0x817b11c W  ncelikli
+0x817b134 W  erli
+0x817b144 W   kilitli
+0x817b156 W  Alt Kanal Gizli
+0x817b176 W  Zaman Dilimi
+0x817b190 W  SMS Bildirimi
+0x817b1ac W  Master ID Se
+0x817b1d2 W  lge Se
+0x817b1e8 W  Dil Se
+0x817b204 W  i se
+0x817b216 W  Kanal Resmi
+0x817b22e W  Kullan
+0x817b240 W   resmi
+0x817b24e W   Yeni
+0x817b25a W  NOAA Moni
+0x817b26e W  Hava Moni
+0x817b282 W  Remote Moni
+0x817b29a W  Digi Moni
+0x817b2ae W  FM Radio Moni
+0x817b2ce W  nderme 
+0x817b2f6 W  Konu
+0x817b300 W  ma izni
+0x817b310 W  APRS Tipi
+0x817b326 W  ifreleme Tipi
+0x817b342 W  Girdi Tipi
+0x817b358 W  Kanal Tipi
+0x817b378 W   tipi
+0x817b384 W  Kanal tipi
+0x817b39c W  stasyon tipi
+0x817b3b6 W  TG While Pri
+0x817b3d0 W  Geri
+0x817b3da W  Kaza Yeri
+0x817b3ee W  Cihaz Bilgileri
+0x817b412 W  lge se
+0x817b420 W  enekleri
+0x817b43a W  t se
+0x817b444 W  enekleri
+0x817b456 W  Deniz Feneri
+0x817b476 W  biri
+0x817b480 W  Kategori
+0x817b494 W  stasyon ID
+0x817b4ba W   Sesi
+0x817b4d2 W   Sesi
+0x817b4de W  Analog Bo
+0x817b4f2 W   Sesi
+0x817b4fe W  Dijital Bo
+0x817b514 W   Sesi
+0x817b526 W   Sesi
+0x817b532 W  Zil Sesi
+0x817b544 W  Dola
+0x817b558 W  lgesi
+0x817b564 W  VOX Gecikmesi
+0x817b580 W  DX K
+0x817b58a W  mesi
+0x817b59a W   Teknesi
+0x817b5bc W  ifresi
+0x817b5e4 W  resi
+0x817b5ee W  PTT Basma S
+0x817b606 W  resi
+0x817b618 W  nlatma S
+0x817b62a W  resi
+0x817b642 W  resi
+0x817b65a W  resi
+0x817b664 W  Zil sesi
+0x817b676 W  Kanal kapasitesi
+0x817b698 W  TG Listesi
+0x817b6b8 W  me Listesi
+0x817b6d4 W  i Listesi
+0x817b6e8 W  Dola
+0x817b6f4 W  m Listesi
+0x817b708 W  Rx Grup Listesi
+0x817b728 W  Tarama listesi
+0x817b74c W  i listesi
+0x817b760 W  Dola
+0x817b76c W  m listesi
+0x817b780 W  Giden listesi
+0x817b79c W  Grup listesi
+0x817b7b6 W  Rehber listesi
+0x817b7dc W  t listesi
+0x817b7f0 W  Cihaz listesi
+0x817b80c W  GPS Bilgisi
+0x817b824 W  Cihaz Bilgisi
+0x817b840 W  GPS bilgisi
+0x817b858 W  APRS bilgisi
+0x817b872 W  Her ikisi
+0x817b886 W  her ikisi
+0x817b89a W  Hepsi
+0x817b8a6 W  bitti
+0x817b8b8 W  k Mavi
+0x817b8cc W  k mavi
+0x817b8de W  ndermeyi
+0x817b8f0 W  Yaln
+0x817b908 W  Yaln
+0x817b926 W  Mesaj
+0x817b932 W  Yeni mesaj
+0x817b950 W  r mesaj
+0x817b960 W  Voltaj
+0x817b982 W  Arka I
+0x817b996 W  Dola
+0x817b9a2 W  mdan 
+0x817b9be W  tirmeden 
+0x817b9d8 W  TA A
+0x817b9e8 W  GPS A
+0x817b9fa W  BT A
+0x817ba0a W  REV A
+0x817ba1c W  VOX A
+0x817ba2e W  PTT Basma A
+0x817ba4c W  Alt Kanal A
+0x817ba6a W  Man Down A
+0x817ba86 W  Monit
+0x817baa0 W  BT a
+0x817bab0 W  mod a
+0x817bad8 W  10 Dk
+0x817bae4 W  120 Dk
+0x817baf2 W  30 Dk
+0x817bafe W  60 Dk
+0x817bb0a W  1 Dk
+0x817bb14 W  2 Dk
+0x817bb1e W  3 Dk
+0x817bb28 W  4 Dk
+0x817bb32 W  15 Dk
+0x817bb3e W  45 Dk
+0x817bb4a W  10 Dak
+0x817bb58 W  120 Dak
+0x817bb68 W  30 Dak
+0x817bb76 W  60 Dak
+0x817bb94 W  SMS Yasak
+0x817bba8 W  DataAck Yasak
+0x817bbc4 W  DataAck yasak
+0x817bc0c W  Data Ack
+0x817bc1e W  Edit Ack
+0x817bc30 W  Input Ack
+0x817bc44 W  Back
+0x817bc4e W  Loop Playback
+0x817bc6a W  Black
+0x817bc76 W  GPS Check
+0x817bc8a W  Repter Check
+0x817bca4 W  Repeater check
+0x817bcc2 W  Key Lock
+0x817bcd4 W  Busy Lock
+0x817bce8 W  Key Unlock
+0x817bcfe W  Fire Truck
+0x817bd14 W  HC Gelecek
+0x817bd2a W  Telsiz ID Se
+0x817bd44 W  enek
+0x817bd5a W  ksek
+0x817bd74 W  ksek 
+0x817bd80 W  ncelik
+0x817bd9c W  ncelik
+0x817bdae W  ksek 
+0x817bdba W  ncelik
+0x817bdd6 W  ncelik
+0x817bde4 W  Sahil G
+0x817bdf4 W  venlik
+0x817be02 W  Otomatik
+0x817be14 W  Bank
+0x817be1e W  Arka Plan Renk
+0x817be3c W  Sembol Yok
+0x817be52 W  Del Book
+0x817be64 W  Edit Book
+0x817be78 W  New Book
+0x817be8a W  View Book
+0x817bea6 W  BT + int spk
+0x817bec0 W  Park
+0x817beca W  Otopark
+0x817beda W  Not Work
+0x817beec W  Only Work
+0x817bf00 W  Inform Kiosk
+0x817bf1a W  Power D
+0x817bf46 W  Gale Fl
+0x817bf56 W  GPS bilgisi al
+0x817bf74 W  GPS bilgis al
+0x817bf90 W  Local
+0x817bf9c W  Manual Dial
+0x817bfb4 W  Lokal
+0x817bfc0 W  Normal
+0x817bfce W  Ana Kanal
+0x817bfe2 W  Hava Kanal
+0x817bff8 W  Yeni Kanal
+0x817c00e W  Dola
+0x817c01a W  m Kanal
+0x817c02a W  VFO kanal
+0x817c042 W  lgede kanal
+0x817c05e W  lge kanal
+0x817c074 W  ncelikli kanal
+0x817c092 W  Yeni kanal
+0x817c0a8 W  Dola
+0x817c0b4 W  m kanal
+0x817c0c4 W  Prazit kanal
+0x817c0de W  Alt kanal
+0x817c0f2 W  Mevcut kanal
+0x817c112 W  ersiz kanal
+0x817c12a W  Optional Signal
+0x817c14a W  D-Digital
+0x817c15e W  D-Dijital
+0x817c172 W  Hospital
+0x817c186 W  nc. KN. iptal
+0x817c1a2 W  Manual
+0x817c1b0 W  Ops. Sinyal
+0x817c1ce W  meli Sinyal
+0x817c1e6 W  Opsiyonel Sinyal
+0x817c208 W  Scan Del
+0x817c21a W  TBST Sel
+0x817c22c W  Sub Channel
+0x817c244 W  Report Channel
+0x817c262 W  Bireysel
+0x817c274 W  Otel
+0x817c27e W  Hotel
+0x817c28a W  Manuel
+0x817c298 W  AnaMic Level
+0x817c2b2 W  DigiMic Level
+0x817c2ce W  Max Vol Level
+0x817c2ea W  AM Sq Level
+0x817c302 W  Ana Sq Level
+0x817c31c W  DMR 
+0x817c32e W  etkin de
+0x817c346 W  Tarama Sil
+0x817c35c W  Kanal Sil
+0x817c37c W  Hail
+0x817c386 W  Detail
+0x817c394 W  Ses kayd
+0x817c3a6 W   sil
+0x817c3b0 W  Telsiz ID sil
+0x817c3d2 W  i sil
+0x817c3de W  Hepsini sil
+0x817c3f6 W  Listeti sil
+0x817c412 W  lgeyi sil
+0x817c426 W  Listeyi sil
+0x817c43e W  Kanal sil
+0x817c452 W  Parazit kanal sil
+0x817c482 W   sil
+0x817c48c W  Delete All
+0x817c4a2 W  Call All
+0x817c4b4 W  APRS PassAll
+0x817c4ce W  PTT Call
+0x817c4e0 W  Missed Call
+0x817c4f8 W  Private Call
+0x817c512 W  Sending Call
+0x817c52c W  Sel Call
+0x817c53e W  All Call
+0x817c550 W  Group Call
+0x817c566 W  Last Call
+0x817c57a W  Broadcast Call
+0x817c598 W  Eyeball
+0x817c5a8 W  radio Kill
+0x817c5be W  Null
+0x817c5c8 W  Ear Max Vol
+0x817c5e8 W  Area Symbol
+0x817c600 W  No Symbol
+0x817c614 W  Protocol
+0x817c626 W  Protokol
+0x817c638 W  School
+0x817c646 W  Kontrol
+0x817c656 W  GPS kontrol
+0x817c672 W  le kontrol
+0x817c688 W  Uzak kontrol
+0x817c6a2 W  Telsiz kontrol
+0x817c6c8 W  t me
+0x817c6da W  Okul
+0x817c6e4 W  GPS Dola
+0x817c6fc W  Oto Dola
+0x817c714 W  GPS dola
+0x817c72c W  Otomatik dola
+0x817c74e W  Bir kez dola
+0x817c76e W  Frekans Ad
+0x817c788 W  Kendi ad
+0x817c7b0 W  One time Roam
+0x817c7cc W  Exit Roam
+0x817c7e0 W  Kendi ID numaram
+0x817c808 W   Ortam
+0x817c81a W   Ortam
+0x817c82c W   ortam
+0x817c84c W  ersiz i
+0x817c864 W  Deprem
+0x817c87c W  Varsay
+0x817c88a W  lan Resim
+0x817c89e W  Varsay
+0x817c8ac W  lan resim
+0x817c8c0 W  Ana Kanal Se
+0x817c8e0 W  Hava Durum Alarm
+0x817c902 W  Stop Alarm
+0x817c918 W  Tx Alias Form
+0x817c934 W  Thunderstorm
+0x817c94e W  Zone Num
+0x817c960 W  Input Chan Num
+0x817c97e W  Encrypt Num
+0x817c996 W  Bilinmeyen Konum
+0x817c9b8 W  Mobil Durum
+0x817c9d0 W  Acil Durum
+0x817c9e6 W  Slot Uyum
+0x817ca06 W  Menzil 
+0x817ca20 W  * tu
+0x817ca2a W  una bas
+0x817ca3e W  Onaylay
+0x817ca52 W  Zone Be In
+0x817ca68 W  Chan Be In
+0x817ca7e W  No Work In
+0x817ca94 W  Not Work In
+0x817caac W  Only Work In
+0x817cac6 W  Not Support In
+0x817cae4 W  Already In
+0x817cafa W  RX DRC On
+0x817cb0e W  GPS On
+0x817cb1c W  BT On
+0x817cb28 W  REV On
+0x817cb36 W  Txforbid On
+0x817cb4e W  PTT Hold On
+0x817cb66 W  TalkAround On
+0x817cb82 W  Record On
+0x817cb96 W  Work Alone On
+0x817cbb2 W  Reverse On
+0x817cbc8 W  Sub Ch On
+0x817cbdc W  Radio Mon On
+0x817cbf6 W  Turn On
+0x817cc06 W  Man Down On
+0x817cc1e W  TX Prohibit On
+0x817cc3c W  Slot Suit On
+0x817cc56 W  210 Sn
+0x817cc64 W  120 Sn
+0x817cc72 W  30 Sn
+0x817cc7e W  240 Sn
+0x817cc8c W  150 Sn
+0x817cc9a W  60 Sn
+0x817cca6 W  180 Sn
+0x817ccb4 W  90 Sn
+0x817ccc0 W  15 Sn
+0x817cccc W  25 Sn
+0x817ccd8 W  35 Sn
+0x817cce4 W  45 Sn
+0x817ccf0 W  55 Sn
+0x817cd04 W  NOAA Scan
+0x817cd18 W  In CH Scan
+0x817cd2e W  CDT Scan
+0x817cd40 W  Hava Scan
+0x817cd54 W  Program Scan
+0x817cd6e W  Cdt Scan
+0x817cd80 W  NOAA Chan
+0x817cd94 W  Sub Chan
+0x817cda6 W  Add Chan
+0x817cdb8 W  None Chan
+0x817cdcc W  Zone Chan
+0x817cde0 W  Pre Chan
+0x817cdf2 W  Delete Chan
+0x817ce0a W  Roaming Chan
+0x817ce24 W  Roam Chan
+0x817ce38 W  Scan Chan
+0x817ce4c W  Vfo Chan
+0x817ce5e W  Add Cur Chan
+0x817ce78 W  Edit Chan
+0x817ce8c W  New Chan
+0x817ce9e W  PTT ba
+0x817ceb4 W  Varsay
+0x817ceca W  Kapal
+0x817ced6 W   alan
+0x817cee2 W  Her zaman
+0x817cef6 W  Duman
+0x817cf02 W  Restoran
+0x817cf14 W  Cyan
+0x817cf1e W  APRS giden
+0x817cf34 W  Green
+0x817cf4c W  Waken
+0x817cf58 W  APRS gelen
+0x817cf6e W  BT zaten
+0x817cf82 W  leti
+0x817cf8c W  im zaten
+0x817cfa0 W  anak Anten
+0x817cfb6 W  Edit CallSign
+0x817cfd2 W  Input CallSign
+0x817cff0 W  1 Min
+0x817cffc W  2 Min
+0x817d008 W  3 Min
+0x817d014 W  4 Min
+0x817d020 W  Power Off:10Min
+0x817d040 W  Power Off:120Min
+0x817d062 W  Power Off:30Min
+0x817d082 W  Power Off:60Min
+0x817d0a2 W  1Min
+0x817d0ac W  2Min
+0x817d0b6 W  3Min
+0x817d0c0 W  4Min
+0x817d0ca W  15Min
+0x817d0d6 W  45Min
+0x817d0e2 W  BT Mic Gain
+0x817d0fa W  BT Spk Gain
+0x817d112 W  Freezing Rain
+0x817d12e W  Begin
+0x817d13a W  Gezgin
+0x817d150 W  nda etkin
+0x817d166 W  ifre girin
+0x817d17c W  Metin
+0x817d18c W  tfen bekleyin
+0x817d1a8 W  Tek tu
+0x817d1c2 W  Kilidi a
+0x817d1d4 W  mak i
+0x817d1e6 W  Dijital Reset Ton
+0x817d20a W  GPS Beacon
+0x817d220 W  Upload Beacon
+0x817d23c W  Telefon
+0x817d24c W  Location
+0x817d25e W  Destination
+0x817d276 W  Operation
+0x817d28a W  NTS Station
+0x817d2a2 W  WX Station
+0x817d2b8 W  Aid Station
+0x817d2d0 W  Fire Station
+0x817d2ea W  Water Station
+0x817d306 W  Gas Station
+0x817d31e W  Radio ID Option
+0x817d33e W  Mater ID Option
+0x817d35e W  Record Option
+0x817d37a W  Zone Option
+0x817d392 W  Balon
+0x817d39e W  Balloon
+0x817d3ae W  GPS Senkron
+0x817d3c6 W  Kamyon
+0x817d3d4 W  Sky Warn
+0x817d3e6 W  No. WX Stn
+0x817d3fc W  Police Stn
+0x817d412 W  Stun
+0x817d41c W  PF1 Tu
+0x817d42a W   Uzun
+0x817d436 W  P1 Tu
+0x817d442 W   Uzun
+0x817d44e W  PF2 Tu
+0x817d45c W   Uzun
+0x817d468 W  P2 Tu
+0x817d474 W   Uzun
+0x817d480 W  PF3 Tu
+0x817d48e W   Uzun
+0x817d49a W  Man Down
+0x817d4ac W  Man-Down
+0x817d512 W  APRS
+0x817d552 W  Power Lo
+0x817d564 W  PTT No
+0x817d572 W  Zone No
+0x817d582 W  Push * To
+0x817d596 W  Save To
+0x817d5a6 W  Switch To
+0x817d5ba W  Confirm To
+0x817d5d0 W  Power Turbo
+0x817d5ee W   Turbo
+0x817d5fc W  Tornado
+0x817d60c W  GPS Info
+0x817d61e W  Ana APRS Info
+0x817d63a W  Digi APRS Info
+0x817d658 W  Device Info
+0x817d670 W  Get GPS info
+0x817d68a W  Check Radio
+0x817d6a2 W  Kill Radio
+0x817d6b8 W  Target Radio
+0x817d6d6 W  lge no
+0x817d6e6 W  ifreleme no
+0x817d6fe W  Kano
+0x817d710 W  Auto
+0x817d71a W  FM/AM Radyo
+0x817d75e W  APRS
+0x817d770 W  APRS
+0x817d77e W  Son 
+0x817d790 W   cevap
+0x817d79e W  Beep
+0x817d7a8 W  Jeep
+0x817d7b2 W  PTT Sleep
+0x817d7c6 W  AM Step
+0x817d7d6 W  Freq Step
+0x817d7ea W  Frekans Step
+0x817d80c W  ARC4 Tip
+0x817d81e W  AES Tip
+0x817d82e W  Geli
+0x817d83e W   Tip
+0x817d848 W  Normal Tip
+0x817d85e W  Roam Skip
+0x817d872 W  Add/Skip
+0x817d884 W  ARC4 tip
+0x817d896 W  AES tip
+0x817d8a6 W  Geli
+0x817d8b6 W   tip
+0x817d8c0 W  Normal tip
+0x817d8d8 W  leti
+0x817d8e2 W  im tip
+0x817d8f0 W  Loop
+0x817d8fa W  Truck Stop
+0x817d910 W  Laptop
+0x817d91e W  Rx Gourp
+0x817d930 W  Add Group
+0x817d944 W  Remove Group
+0x817d95e W  Msg Group
+0x817d972 W  Talk Group
+0x817d988 W  Edit Group
+0x817d99e W  Rx Group
+0x817d9b0 W  Mesaj Grup
+0x817d9c6 W  En az bir grup
+0x817d9e4 W  Rx grup
+0x817da1a W  Ana APRS Freq
+0x817da36 W  Input APRS Freq
+0x817da56 W  R&T Freq
+0x817da68 W  Upload Freq
+0x817da80 W  Edit Freq
+0x817da94 W  Input Freq
+0x817daaa W  Input Rx Freq
+0x817dac6 W  Input Tx Freq
+0x817dae2 W  Rx&Tx Freq
+0x817daf8 W  Display Freq
+0x817db12 W  Edit RxFreq
+0x817db2a W  Edit TxFreq
+0x817db42 W  Uyand
+0x817db52 W  NO. Car
+0x817db72 W  Grup 
+0x817db88 W  Son 
+0x817dba2 W  Sabit adlar
+0x817dbba W  Mesajlar
+0x817dbd4 W  r mesajlar
+0x817dbea W  Taslaklar
+0x817dbfe W  Cevaplananlar
+0x817dc20 W  er Ayarlar
+0x817dc36 W  Detaylar
+0x817dc48 W  Cevaps
+0x817dc56 W  zlar
+0x817dc60 W  Son 
+0x817dc72 W   tekrar
+0x817dc82 W  Diji Moni Anahtar
+0x817dca6 W  CTC/DCS Ayar
+0x817dcc0 W  Tx rumuz ayar
+0x817dcdc W  Rehber
+0x817dcec W  nce rehber
+0x817dd02 W  Yeni rehber
+0x817dd1a W  Path Header
+0x817dd32 W  Glider
+0x817dd40 W  Compander
+0x817dd54 W  Kompander
+0x817dd68 W  APRS G
+0x817dd76 W  nder
+0x817dd80 W  TBST G
+0x817dd8e W  nder
+0x817dd98 W  Tekrar g
+0x817ddaa W  nder
+0x817ddb4 W  Jogger
+0x817ddc2 W  Kamyon 18 teker
+0x817dde2 W  Linker
+0x817ddf0 W  Scrambler
+0x817de0e W  zciler
+0x817de1c W  Gelenler
+0x817de32 W  nderilenler
+0x817de4a W  Tuvaletler
+0x817de60 W  Cevaps
+0x817de6e W  zler
+0x817de78 W  TX Timer
+0x817de8a W  Unknown User
+0x817dea4 W  Mic-E Repeater
+0x817dec2 W  Auto Repeater
+0x817dede W  Character
+0x817def2 W  Karakter
+0x817df04 W  No. Shelter
+0x817df1c W  RX NR Filter
+0x817df36 W  TX NR Filter
+0x817df50 W  Info Filter
+0x817df68 W  EMG Op-Center
+0x817df84 W  Helicopter
+0x817df9a W  Helikopter
+0x817dfb0 W  DX Cluster
+0x817dfc6 W  Zaman G
+0x817dfd6 W  ster
+0x817dfe0 W  Rx rumuz g
+0x817dff6 W  ster
+0x817e000 W  Rover
+0x817e00c W  File Server
+0x817e024 W  Upload Power
+0x817e03e W  Tx Power
+0x817e050 W  Rain Shower
+0x817e068 W  Snow Shower
+0x817e080 W  FM/AM Air
+0x817e094 W  BT PTT Pair
+0x817e0ac W  WheelChair
+0x817e0c2 W  En az bir
+0x817e0d6 W  Frekas
+0x817e0e4 W   gir
+0x817e0ee W  ID gir
+0x817e0fc W  Ad gir
+0x817e10c W  lke gir
+0x817e126 W  tirmeye gir
+0x817e14e W  areti gir
+0x817e164 W  l gir
+0x817e172 W  sim gir
+0x817e182 W  Soyisim gir
+0x817e19a W  Kanal no gir
+0x817e1b4 W  Adres gir
+0x817e1c8 W  APRS frekans gir
+0x817e1ea W  Rx frekans gir
+0x817e208 W  Tx frekans gir
+0x817e226 W  Not gir
+0x817e248 W  Ad de
+0x817e260 W  AprsT
+0x817e27a W  GPS Infor
+0x817e28e W  Select As Prior
+0x817e2ae W  ChanFont Color
+0x817e2cc W  CHG FontColor
+0x817e2e8 W  Indoor
+0x817e2f6 W  Outdoor
+0x817e30c W  er Rapor
+0x817e31e W  Operation Error
+0x817e33e W  Digi Monitor
+0x817e358 W  Roam yap
+0x817e376 W  oynat
+0x817e38e W  veri g
+0x817e39c W  nderiliyor
+0x817e3b2 W  veriliyor
+0x817e3c6 W  desteklenmiyor
+0x817e3e4 W  Frekans e
+0x817e3f8 W  leniyor
+0x817e408 W  Kanal ekleniyor
+0x817e440 W  Kayd
+0x817e44a W   durdur
+0x817e45a W  Alarm
+0x817e466 W   durdur
+0x817e476 W  Dondurucu Ya
+0x817e498 W  1 Hour
+0x817e4b8 W  Rx rumuz g
+0x817e4d2 W  Plan
+0x817e4e0 W  Diji Monit
+0x817e4fa W  Dijital Monit
+0x817e51a W  FM Radyo Monit
+0x817e53c W  Radyo monit
+0x817e5a2 W  Main Chan Is
+0x817e5bc W  dial tu
+0x817e5cc W  a bas
+0x817e5d8 W  Tx With Alias
+0x817e5f4 W  Talker Alias
+0x817e60e W  BT Ba
+0x817e61a W  lant
+0x817e624 W   Kes
+0x817e62e W  Kulak. Maks. Ses
+0x817e650 W  Geli
+0x817e660 W   Ses
+0x817e66a W  Messages
+0x817e67c W  PTT ba
+0x817e68a W  lant
+0x817e694 W   kes
+0x817e69e W  BT Names
+0x817e6b0 W  Paired Names
+0x817e6ca W  Fix Names
+0x817e6de W  10 Times
+0x817e6f0 W  1 Times
+0x817e700 W  2 Times
+0x817e710 W  3 Times
+0x817e720 W  4 Times
+0x817e730 W  5 Times
+0x817e740 W  6 Times
+0x817e750 W  7 Times
+0x817e760 W  8 Times
+0x817e770 W  9 Times
+0x817e780 W  Note Times
+0x817e796 W  Gale Flags
+0x817e7ac W  Settings
+0x817e7be W  Repeater is
+0x817e7d6 W  Alias Rx Dis
+0x817e7f0 W  Polis
+0x817e7fc W  DMO/Simpleks
+0x817e816 W  Edit Remarks
+0x817e830 W  Input Remarks
+0x817e84c W  100 ms
+0x817e85a W  200 ms
+0x817e868 W  300 ms
+0x817e876 W  500 ms
+0x817e884 W  50 ms
+0x817e890 W  Restrooms
+0x817e8a4 W  Rx Frekans
+0x817e8ba W  Tx Frekans
+0x817e8d0 W  Tx frekans
+0x817e8e6 W  Ambulans
+0x817e8f8 W  Reconnections
+0x817e914 W  UnknownPos
+0x817e92a W  Set Success
+0x817e942 W  Edit Success
+0x817e95c W  Edit Address
+0x817e976 W  Input Address
+0x817e992 W  Red Cross
+0x817e9a6 W  Girl Scouts
+0x817e9be W  Boy Scouts
+0x817e9e4 W  Always
+0x817e9f2 W  Otob
+0x817ea82 W  APRS
+0x817ea9e W  GPS 
+0x817eb80 W  TOT:
+0x817ebb2 W  Uzak dinleme yan
+0x817ebd8 W  Oto yan
+0x817ebec W  Ses Kay
+0x817ec00 W  Lokal kay
+0x817ec18 W  Ses kay
+0x817ec3a W  1 Saat
+0x817ec48 W  Tarih Saat
+0x817ec5e W  Tarih/Saat
+0x817ec74 W  Dola
+0x817ec98 W  rekli ba
+0x817ecbc W   hat
+0x817ecc6 W  rlat
+0x817ecd0 W  SMS Format
+0x817ece6 W  Rapor Format
+0x817ed00 W  Dis Format
+0x817ed16 W  Tx rumuz format
+0x817ed36 W  No. Boat
+0x817ed48 W  Power Boat
+0x817ed5e W  Satellite/PACsat
+0x817ed80 W  Uydu/PACsat
+0x817ed98 W  Del Contact
+0x817edb0 W  Select Contact
+0x817edce W  Edit Contact
+0x817ede8 W  New Contact
+0x817ee00 W  View Contact
+0x817ee1a W  Zone Select
+0x817ee32 W  Off Select
+0x817ee48 W  On Select
+0x817ee5c W  Contact Select
+0x817ee7a W  View&Select
+0x817ee92 W  Disconnect
+0x817eea8 W  TOT Predict
+0x817eec0 W  Arm Cdt
+0x817eed0 W  Rx Cdt
+0x817eede W  QDC1200 Set
+0x817eef6 W  Radio ID Set
+0x817ef10 W  CH Set
+0x817ef1e W  Max VOL Set
+0x817ef36 W  CTC/DCS Set
+0x817ef4e W  APRS Set
+0x817ef60 W  Name Set
+0x817ef72 W  Fixed Time Set
+0x817ef90 W  2Tone Set
+0x817efa4 W  5Tone Set
+0x817efb8 W  Ring Set
+0x817efca W  Roaming Set
+0x817efe2 W  Roam Set
+0x817eff4 W  Chan Set
+0x817f006 W  Radio Set
+0x817f01a W  Freq Set
+0x817f02c W  Intervals Set
+0x817f048 W  Slot Set
+0x817f05a W  Alias Tx Set
+0x817f074 W  Kaydet
+0x817f086 W  lgeyi kaydet
+0x817f0a0 W  Listeyi kaydet
+0x817f0be W  Sleet
+0x817f0ca W  Rocket
+0x817f0d8 W  Roket
+0x817f0f0 W  Bisiklet
+0x817f102 W  Sersemlet
+0x817f116 W  AM Ofset
+0x817f128 W  AM Offset
+0x817f13c W  Chan Offset
+0x817f154 W  Kanal ofset
+0x817f16c W  To Draft
+0x817f17e W  Large Aircraft
+0x817f19c W  Small Aircraft
+0x817f1ba W  Yacht
+0x817f1c6 W  Back Light
+0x817f1dc W  Effect Wait
+0x817f1f4 W  ISO 7bit
+0x817f206 W  ISO 8bit
+0x817f218 W  TX Prohibit
+0x817f230 W  Roaming Edit
+0x817f24a W  DCDM TS Split
+0x817f266 W  DCDM TS split
+0x817f286 W  le CC Limit
+0x817f29e W  Rep CC Limit
+0x817f2bc W  le ID Limit
+0x817f2d4 W  Rep ID Limit
+0x817f2ee W  Rep Cc Limit
+0x817f30c W  le Id Limit
+0x817f324 W  Rep Id Limit
+0x817f33e W  Talk Permit
+0x817f356 W  Slot Suit
+0x817f36a W  Battery Volt
+0x817f384 W  PTT BatVolt
+0x817f39c W  Frekans bant
+0x817f3b6 W  Restaurant
+0x817f3cc W  Sent
+0x817f3d6 W  Silent
+0x817f3e4 W  Red Dot
+0x817f3f4 W  GPS Not
+0x817f404 W  BT Not
+0x817f412 W  Upload Slot
+0x817f42a W  Double Slot
+0x817f442 W  Single Slot
+0x817f45a W  Time Slot
+0x817f46e W  Tek Slot
+0x817f482 W  ift Slot
+0x817f494 W  Edit Slot
+0x817f4a8 W  Reprort Slot
+0x817f4c2 W  RTC not
+0x817f4d2 W  Repeater not
+0x817f4ec W  Contact not
+0x817f504 W  Dx Spot
+0x817f514 W  SMS Prompt
+0x817f52a W  Voice Hdr rpt
+0x817f546 W  Tx Interrupt
+0x817f560 W  Digi Encrypt
+0x817f57a W  DMR Standart
+0x817f594 W  Aleart
+0x817f5a2 W  Tx Start
+0x817f5b4 W  NOAA Alert
+0x817f5ca W  On Line Alert
+0x817f5e6 W  Call Alert
+0x817f5fc W  Key PF1 Short
+0x817f618 W  Key P1 Short
+0x817f632 W  Key PF2 Short
+0x817f64e W  Key P2 Short
+0x817f668 W  Key PF3 Short
+0x817f684 W  NMEA Report
+0x817f69c W  MIC-E Report
+0x817f6b6 W  SMS Report
+0x817f6cc W  Item Report
+0x817f6e4 W  Position Report
+0x817f704 W  Other Report
+0x817f71e W  Status Report
+0x817f73a W  Object Report
+0x817f756 W  Wx Report
+0x817f76a W  Not Support
+0x817f782 W  BT Test
+0x817f792 W  TG List
+0x817f7a2 W  Answered List
+0x817f7be W  Paired List
+0x817f7d6 W  Missed List
+0x817f7ee W  Record List
+0x817f806 W  Device List
+0x817f81e W  Store List
+0x817f834 W  Delete List
+0x817f84c W  Roaming List
+0x817f866 W  Book List
+0x817f87a W  Last Call List
+0x817f898 W  Roam List
+0x817f8ac W  Add Scan List
+0x817f8c8 W  Add Group List
+0x817f8e6 W  Edit Group List
+0x817f906 W  Rx Group List
+0x817f922 W  Select Cur List
+0x817f942 W  Draft List
+0x817f958 W  Sent List
+0x817f96c W  Inbox List
+0x817f982 W  Outbox List
+0x817f99a W  Record list
+0x817f9b2 W  Milepost
+0x817f9c4 W  Alias First
+0x817f9dc W  Contact First
+0x817f9f8 W  Blowing Dust
+0x817fa12 W  Sub Ptt
+0x817fa22 W  PTT Batt
+0x817fa34 W  Low Batt
+0x817fa46 W  Input Out
+0x817fa5a W  DIM Shut
+0x817fa6c W  Huni Bulut
+0x817fa82 W  Sesli komut
+0x817fa9a W  Ana APRS Text
+0x817fab6 W  Upload Text
+0x817face W  Sending Text
+0x817fae8 W  Quick Text
+0x817fafe W  No Text
+0x817fb24 W  Slot Uygunlu
+0x817fb42 W  Turuncu
+0x817fb60 W  Dosya Sunucu
+0x817fb7a W  BT PIN Kodu
+0x817fb92 W  Rx Renk Kodu
+0x817fbac W  Tx Renk Kodu
+0x817fbc6 W  FM Modu
+0x817fbd6 W  DMR Modu
+0x817fbe8 W  GPS Modu
+0x817fbfa W  PTT Modu
+0x817fc0c W  Tarama Modu
+0x817fc24 W  Susturma Modu
+0x817fc40 W  Gece Modu
+0x817fc58 W  le Modu
+0x817fc68 W  Yaln
+0x817fc7c W  i Modu
+0x817fc8a W  Ekran Modu
+0x817fca0 W  DTMF kodu
+0x817fcb4 W  Pin kodu
+0x817fcc6 W  Tarama modu
+0x817fcde W  Susturma modu
+0x817fcfa W  Gece modu
+0x817fd12 W  le modu
+0x817fd22 W  Tasarruf modu
+0x817fd3e W  TBST durdu
+0x817fd54 W  Uydu
+0x817fd64 W   Tasarrufu
+0x817fd7a W  Bilgi Kiosku
+0x817fd94 W  PTT Uyku
+0x817fda6 W  Dolu
+0x817fdb0 W  Dek. yolu
+0x817fdc4 W  Sinyal yolu
+0x817fde8 W   yolu
+0x817fe02 W   Bulutlu
+0x817fe18 W  nderme durumu
+0x817fe34 W  Slot uyumu
+0x817fe4a W  Main Menu
+0x817fe6c W  zin Tonu
+0x817fe7e W  D-Reset Tonu
+0x817fe98 W  Tx sonu
+0x817fea8 W  NTS 
+0x817feb2 W  stasyonu
+0x817fec4 W  Benzin 
+0x817fed4 W  stasyonu
+0x817fee6 W  Polis 
+0x817fef4 W  stasyonu
+0x817ff0e W  stasyonu
+0x817ff24 W  le istasyonu
+0x817ff3e W  NMEA Raporu
+0x817ff56 W  ID Raporu
+0x817ff6a W  MIC-E Raporu
+0x817ff84 W  SMS Raporu
+0x817ff9a W  PTT Raporu
+0x817ffb4 W  e Raporu
+0x817ffc6 W  Nesne Raporu
+0x817ffe0 W  Konum Raporu
+0x817fffa W  Durum Raporu
+0x8180014 W  Slot Raporu
+0x818002c W  Wx Raporu
+0x8180040 W  Kar Motoru
+0x8180056 W  Giden kutusu
+0x8180070 W  Gelen kutusu
+0x818008a W  Rapor slotu
+0x81800a2 W  Duvar Bulutu
+0x81800c2 W  TNC Stream Sw
+0x81800de W  Too Few
+0x81800ee W   New
+0x81800f8 W  Inbox View
+0x818010e W  Outbox View
+0x8180126 W  Tx Allow
+0x8180138 W  Yellow
+0x8180146 W  Blowing Snow
+0x8180160 W  Narrow
+0x818016e W  Ana Rx
+0x818017c W  Analog Rx
+0x8180190 W  Digi Rx
+0x81801a0 W  Dijital Rx
+0x81801b6 W  Rx & Tx
+0x81801c6 W  Ana Tx
+0x81801d4 W  Dijital Bo
+0x81801ea W  ta Tx
+0x81801f6 W  Rumuz ile Tx
+0x8180210 W  Rx ve Tx
+0x8180222 W  Analog Tx
+0x8180236 W  Digi Tx
+0x8180246 W  Dijital Tx
+0x818025c W  SubSpk In Tx
+0x8180276 W  DMO/simplex
+0x818028e W  No. Box
+0x818029e W  No. Blk Box
+0x81802be W  APRS Inbox
+0x81802d4 W  APRS Outbox
+0x81802ec W  Record Play
+0x8180304 W  BT RX Delay
+0x818031c W  Ack Delay
+0x8180330 W  Vox Delay
+0x8180344 W  Last Call Replay
+0x8180366 W  Time Display
+0x8180380 W  Start Display
+0x818039c W  Onay
+0x81803a6 W  CRC Yoksay
+0x81803bc W  CRC yoksay
+0x81803d2 W  HF Gateway
+0x81803e8 W  Pharmacy
+0x81803fa W  Emergency
+0x818040e W  BT Already
+0x8180424 W  Linker Already
+0x8180442 W  Partly Cloudy
+0x818045e W  Unlock Key
+0x8180474 W  Press Dial Key
+0x8180492 W  SMS Notify
+0x81804a8 W  Sq Only
+0x81804b8 W  LastCall Reply
+0x81804d6 W  Moni reply
+0x81804ec W  Sunny
+0x81804f8 W  Nave-Buoy
+0x818050c W  Edit Country
+0x8180526 W  Input Country
+0x8180542 W  Record Busy
+0x818055a W  Infinity
+0x818056c W  High Priority
+0x8180588 W  Low Priority
+0x81805a2 W  gg/aa/yyyyy
+0x81805ba W  dd/mm/yyyyy
+0x81805d2 W  Radio ID
+0x81805e8 W  Mater ID
+0x8180624 W  55.2 Hz
+0x8180634 W  259.2 Hz
+0x8180646 W  TBST 1000Hz
+0x818065e W  TBST 2100Hz
+0x8180676 W  TBST 1450Hz
+0x818068e W  TBST 1750Hz
+0x81806a6 W  55.2Hz
+0x81806b4 W  259.2Hz
+0x81806c4 W  134.4Hz
+0x81806d4 W  55Hz
+0x81806de W  162.400MHz
+0x81806f4 W  162.500MHz
+0x818070a W  162.450MHz
+0x8180720 W  162.550MHz
+0x8180736 W  161.650MHz
+0x818074c W  162.425MHz
+0x8180762 W  162.525MHz
+0x8180778 W  163.275MHz
+0x818078e W  162.475MHz
+0x81807a4 W  161.775MHz
+0x81807c0 W  bir cihaz
+0x81807d4 W  Beyaz
+0x81807e0 W  Hedef telsiz
+0x81807fa W  Yetersiz
+0x818080c W  modunda ge
+0x8180822 W  ersiz
+0x8180832 W  reli Sessiz
+0x818084e W  reli sessiz
+0x8180866 W  Rumuz
+0x8180874 W  nce rumuz
+0x8180946 W  DTMF
+0x818099c W  APRS
+0x81809ae W  APRS
+0x81809bc W  TBST
+0x8180a72 W  APRS
+0x8180b4a W  GPS+
+0x8180bd8 W  2Tone
+0x8180bec W  5Tone
+0x8180f14 W  2TONE
+0x8180f26 W  5TONE
+0x8180f38 W  2TONE
+0x8180f5a W  ARC4
+0x818107e W  TOT:210
+0x8181090 W  TOT:120
+0x81810a2 W  TOT:30
+0x81810b2 W  TOT:240
+0x81810c4 W  TOT:150
+0x81810d6 W  TOT:60
+0x81810e6 W  TOT:180
+0x81810f8 W  TOT:90
+0x8181216 W  100 
+0x8181224 W  200 
+0x8181232 W  300 
+0x8181240 W  500 
+0x8181378 W  APRS
+0x81813e0 W  l Ha
+0x81813ec W  Ana APRS Se
+0x8181406 W  Dijital APRS Se
+0x8181428 W  TBST Se
+0x818143e W  lge Se
+0x8181452 W  r&Se
+0x8181460 W  una ge
+0x8181472 W  nc. KN1 se
+0x818148a W  Telsiz ID se
+0x81814a6 W  A APRS se
+0x81814bc W  D APRS se
+0x81814d6 W  lge se
+0x81814e6 W  Mevcut liste se
+0x818150e W  i se
+0x818151c W  ncelikli se
+0x8181536 W  Tx Oto Kazan
+0x8181552 W  BT Mik.Kazan
+0x818156e W  BT Hop.Kazan
+0x818158a W  Orta g
+0x81815a0 W  ksek g
+0x81815c6 W  Turbo g
+0x8181914 W  Tx G
+0x8181924 W  Alan Sembol
+0x818193e W  Menzil 
+0x818195a W  Menzil 
+0x8181980 W  Ana men
+0x8181992 W  TOT 
+0x81819aa W  ifreleme T
+0x81819ca W  kleme T
+0x81819e0 W  Girdi T
+0x81819f6 W  Kanal T
+0x8181a0c W  TOT 
+0x8181a38 W  Uyar
+0x8181a6a W  Rx G
+0x8181a80 W  Tx G
