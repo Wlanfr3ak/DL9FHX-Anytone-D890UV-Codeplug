@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.29.2 – 2026-12-11
+- **NEU: `tools/forensic_dump.py` — forensisches Gesamt-Image der NAND**
+  (reine Read-Session, nicht-destruktiv). Komplette Kartierung des
+  logischen Raums 0x0–0x20000000: 1-MB-Grobscan, 64-KB-Verfeinerung,
+  Dense-Read aller Datenbloecke, Muster-Proofs + Aliasing-Check.
+  Ergebnis: 42,7 MB in 377 s, 284 Datenbloecke, null Fehler.
+- **Boot-Logo gesichert**: Geraet @0x40000 enthaelt echte Bitmap-Daten,
+  abweichend vom Stock-`anytone.bin` = das Verkäufer-Logo ist jetzt im
+  Forensik-Image erfasst (Datei gitignored, persoenliche Daten).
+- **Aliasing byte-bewiesen**: alle 367 „55 55…"-Proof-Bloecke im hohen
+  Raum teilen einen SHA-256 — keine echten eigenen Inhalte dort.
+- **Hardware-Architektur dokumentiert** (FCC-interne Fotos + Datenblatt):
+  STM32U575 MCU, **Kioxia TC58CVG2S0H = 512 MB SPI-NAND** (logischer
+  Raum = exakt die NAND: Codeplug + Fonts/Icons/Logo + Sprachaufzeich-
+  nungen), SCT3288QD DMR-Basisband, 2× WX4818N RF, CC1167Q GPS,
+  JL BP2K240 BT. Konsequenz: NAND-Bad-Block-Liste existiert; ihr Verlust
+  triggert „Checking Flash" = **Total-Erase inkl. Kalibrierung** —
+  der Forensik-Dump ist die Versicherung.
+- Korrektur einer Erstannahme in WRITE-SAFETY Punkt 6: Grafikspeicher
+  ist **derselbe NAND-Chip** (nicht separat), aber in Regionen, die nie
+  adressiert werden — Schutzargument bleibt, jetzt mit Backup dahinter.
+- Recherche-Ertrag: F4NJU-Emulatorprojekt (STM32U575, trace-getrieben),
+  MM9PDY-Modded-Firmware (nur V1.05 — nicht fuer uns), wouxun.us-Hinweis
+  zu den zwei Toshiba-Flash-Varianten (erklaert FW 1.03→1.04).
+
 ## 0.29.1 – 2026-12-11
 - **Doku: Vendor-Paket `Downloads/D890UV_V1.04` gesichtet und ausgewertet.**
 - **Boot-Logo (Verkäufer-Logo) — Erhalt strukturell garantiert + wie es

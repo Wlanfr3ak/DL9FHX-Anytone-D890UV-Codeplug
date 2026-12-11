@@ -148,14 +148,19 @@ Verwaltung) und gilt unabhaengig von der Firmware.
    **kein END** gesendet werden (END wuerde das Flag loeschen und
    LocalInfo erasen/rewriten) — Port ohne END schliessen, Power-Cycle.
 6. **Boot-Logo / UI-Grafik niemals anfassen** (Verkäufer-Logo muss
-   erhalten bleiben): Startlogo + UI-Bitmaps + Fonts liegen in einem
-   **separaten Grafikspeicher**, der ausschliesslich im dedizierten
-   UPDATE-MODE (PTT+**PF2** beim Einschalten, Display zeigt „UPDATE MODE")
-   über CPS → Tool → „Firmware and Icon Update" mit `.spi`-Paketen
-   beschrieben wird. Weder die CPS im normalen Modus noch unsere
-   Pipeline adressiert diesen Speicher jemals; er ist in keinem
-   bitmap-markierten Segment. Solange wir UPDATE-MODE nie betreten (und
-   wir betreten ihn nie), ist das Logo strukturell sicher.
+   erhalten bleiben): Startlogo + UI-Bitmaps + Fonts liegen in eigenen
+   NAND-Regionen im unteren logischen Raum (`anytone.bin` → `0x00040000`,
+   Fonts darumherum — `.CDI`-Zieladressen), beschreibbar nur im
+   dedizierten UPDATE-MODE (PTT+**PF2**, Display „UPDATE MODE") via CPS →
+   Tool → „Firmware and Icon Update". Korrektur zur Erstannahme: es ist
+   **derselbe NAND-Chip** wie der Codeplug (AesApp-Bootscreen-Doku: der
+   „Checking Flash"-Selbsttest erasesst im Fehlerfall Codeplug **und**
+   Icons/Fonts/Logo **und** Kalibrierung), aber in Regionen, die weder
+   die CPS im Normalmodus noch unsere Pipeline je adressieren. Solange
+   wir UPDATE-MODE nie betreten, ist das Logo strukturell sicher — und
+   seit dem Forensik-Dump (`forensic_dump.py`) sind seine Bytes
+   zusaetzlich **gesichert** (Geraet @0x40000 enthaelt echte Bitmap-
+   Daten, abweichend vom Stock-`anytone.bin` = Verkäufer-Logo).
 
 ### Icon-Paket-Format (aus `D890UV_ICON_V101.*` analysiert)
 
@@ -178,6 +183,42 @@ Verwaltung) und gilt unabhaengig von der Firmware.
   up" laut Icon-Update-Anleitung) — das Verkäufer-Logo ersetzt eines
   davon. Icon-Version unseres Pakets: **V1.01** (lt. FW-Changelog bei
   1.03/1.04 unverändert).
+
+## Hardware-Architektur (FCC-interne Fotos T4K-D890UV + Datenblatt)
+
+| Chip | Funktion |
+|---|---|
+| STM32U575 (Cortex-M33) | Haupt-MCU; Firmware @0x08000000+ (interner Flash, nie gelesen — Bootloader-Protokoll ist write-only) |
+| **Kioxia/Toshiba TC58CVG2S0H** | **4 Gbit = 512 MB SPI-NAND** — Codeplug + Fonts/Icons/Logo + Sprachaufzeichnungen („500 Hour Record" laut Vendor-Changelog). Der logische Adressraum 0x0–0x20000000 = exakt 512 MB = **die gesamte NAND** |
+| SCT3288QD | DMR-Basisband (eigene FW, eigener Update-Pfad) |
+| 2× WX4818N (abgeschirmt) | RF-Transceiver (VHF/UHF) |
+| CC1167Q | GPS (nahe GPS-Antenne) |
+| JL BP2K240-56A4 | Bluetooth (eigenes Board, eigene FW) |
+
+Wichtig: NAND ⇒ **Bad-Block-Verwaltung** — das Geraet haelt eine
+Bad-Block-Liste; kann es sie nicht lesen, testet es alle Bloecke neu
+(„Checking Flash Please Wait") und **erasest dabei den gesamten NAND**
+(Codeplug, Icons, Fonts, Logo, Kalibrierung!). Vendor-Hintergrund: zwei
+intern verschiedene Toshiba-Flash-Varianten zwangen den FW-Fix
+1.03→1.04; falsche Kombination zeigt „Flash Error!! Check&Change".
+
+### Forensisches Gesamt-Image (`forensic_dump.py`, 2026-12-11)
+
+Komplette Kartierung 0x0–0x20000000 (1-MB-Grobscan + 64-KB-Verfeinerung
++ Dense-Read aller Datenbloecke), reine Read-Session, nicht-destruktiv:
+- **284 Datenbloecke (~18,5 MB)** + 367 Muster-Proof-Bloecke + Marker,
+  42,7-MB-Image in 377 s, null Fehler.
+- **Aliasing byte-bewiesen**: alle 367 „55 55…"-Proof-Bloecke ueber den
+  gesamten hohen Raum haben denselben SHA-256 — die hohen logischen
+  Adressen sind keine echten eigenen Inhalte (MCU-Antworten fuer
+  ungemappte NAND-Bereiche oder Werks-Fuellmuster).
+- **Alles Reale ist erfasst**: Fonts/Bitmaps/Logo (0x0–0x410000),
+  Kanaele (0xFC0000+), Zonen/Settings/Kontakte (0x02…/0x03…),
+  NXDN/Satelliten/Vital (0x04A…-0x04F…), ID-DB (0x07…), diverse kleine
+  NXDN-Reste (0x17FF…/0x1827…/0x1CFF…). Aufzeichnungsbereiche: FF
+  (nie aufgenommen).
+- Datei: `export/geraet-backups/2026-12-11_forensik.img` (gitignored,
+  enthaelt persoenliche Daten).
 
 ## Memory-Map (Geraet, nicht .rdt!)
 
