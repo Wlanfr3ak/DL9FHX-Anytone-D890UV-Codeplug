@@ -692,6 +692,50 @@ def fmt5(x):
     return f"{x:.5f}"
 
 
+def load_dmr_id_db(idb_cfg, cache_dir):
+    """DMR-ID-Datenbank von radioid.net (users.json), gefiltert auf die
+    Laender aus der Config. Cache: cache_dir/.radioid-users.json mit TTL
+    max_age_days (Default 7). Rueckgabe: Zeilen fuer
+    DMRDigitalContactList.CSV (No., Radio ID, Callsign, Name, City,
+    State, Country, Remarks, Call Type, Call Alert)."""
+    import time as _time
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache = cache_dir / ".radioid-users.json"
+    ttl = int(idb_cfg.get("max_age_days", 7)) * 86400
+    if cache.exists() and _time.time() - cache.stat().st_mtime < ttl:
+        data = json.loads(cache.read_text(encoding="utf-8"))
+        src = "cache"
+    else:
+        r = requests.get("https://www.radioid.net/static/users.json",
+                         timeout=180, headers={"User-Agent": "cpsgen"})
+        r.raise_for_status()
+        cache.write_bytes(r.content)
+        data = r.json()
+        src = "fetch"
+    users = data.get("users") or data.get("results") or []
+    countries = set(idb_cfg.get("countries") or [])
+    seen, rows = set(), []
+    for u in sorted(users, key=lambda x: int(x.get("radio_id") or 0)):
+        if countries and (u.get("country") or "") not in countries:
+            continue
+        rid = u.get("radio_id") or u.get("id")
+        cs = (u.get("callsign") or "").strip()
+        if not rid or not cs or str(u.get("has_valid_callsign", "1")) != "1":
+            continue
+        if rid in seen:
+            continue
+        seen.add(rid)
+        name = (u.get("name") or "").strip() or " ".join(
+            x for x in [(u.get("fname") or "").strip(),
+                        (u.get("surname") or "").strip()] if x)
+        rows.append([len(rows) + 1, rid, cs, name,
+                     u.get("city") or "", u.get("state") or "",
+                     u.get("country") or "", "", "Private Call", "None"])
+    print(f"  DMR-ID-DB: {len(rows)} Eintraege ({src}, "
+          f"Laender: {', '.join(sorted(countries))})")
+    return rows
+
+
 def gen_csvs(selected, cfg, outdir):
     """Erzeugt alle CPS-CSVs. Nicht-generierte Dateien werden 1:1 aus der
     Werksvorlage kopiert (Defaults passthrough)."""
@@ -1181,6 +1225,17 @@ def gen_csvs(selected, cfg, outdir):
                 fh.write(qline(r))
         written[fname] = len(rows)
 
+    # --- DMR-ID-Datenbank (Anruferanzeige) ------------------------------
+    # radioid.net users.json, Laenderfilter aus Config. Datenschutz: die
+    # generierte CSV enthaelt personenbezogene Daten Dritter -> bleibt in
+    # gitignoriertem export/, wird NIEMALS ins Repo committet.
+    idb = cfg.get("dmr_id_db") or {}
+    if idb.get("enabled"):
+        idb_rows = load_dmr_id_db(idb, outdir.parent)
+        if idb_rows:
+            idb_hdr, _ = load_factory("DMRDigitalContactList.CSV")
+            emit("DMRDigitalContactList.CSV", idb_hdr, idb_rows)
+
     emit("Channel.CSV", ch_hdr, chan_rows)
     emit("DMRZone.CSV", zn_hdr, zn_rows)
     emit("ScanList.CSV", sl_hdr, sl_rows)
@@ -1209,6 +1264,7 @@ def gen_csvs(selected, cfg, outdir):
     # Import-Set: .LST-Listenimport ist in CPS 1.04 defekt -> Einzelimport.
     # Nur geaenderte Dateien, in Abhaengigkeitsreihenfolge.
     imp_order = ["RadioIDList.CSV", "DMRTalkGroups.CSV",
+                 "DMRDigitalContactList.CSV",
                  "DMRReceiveGroupCallList.CSV", "Channel.CSV",
                  "DMRZone.CSV", "ScanList.CSV",
                  "FM.CSV", "AMAir.CSV", "AMZone.CSV",
@@ -1228,6 +1284,28 @@ def gen_csvs(selected, cfg, outdir):
         if src.exists():
             shutil.copy2(src, imp_dir / name)
             imp_files.append(name)
+    # Kuratierte 1.LST fuer den CPS-Listenimport (funktioniert mit DIESEM
+    # Set, anders als der Werkslisten-Import). ScanList.CSV wird absichtlich
+    # weggelassen — der CPS-Import crasht (runtime error 9/13), Scanlisten
+    # werden binaer via rdt_scanlist.py injiziert. Indizes aus der Werks-
+    # 1.LST, Reihenfolge wie das bewaehrte manuelle Set.
+    lst_order = ["Channel.CSV", "RadioIDList.CSV", "DMRZone.CSV",
+                 "DMRTalkGroups.CSV", "DMRDigitalContactList.CSV",
+                 "FM.CSV", "DMRReceiveGroupCallList.CSV",
+                 "RoamingChannel.CSV", "RoamingZone.CSV", "APRS.CSV",
+                 "GPSRoaming.CSV", "AMAir.CSV", "AMZone.CSV"]
+    idx_map = {}
+    if (FACTORY_DIR / "1.LST").exists():
+        for ln in (FACTORY_DIR / "1.LST").read_text(
+                encoding="utf-8", errors="replace").splitlines()[1:]:
+            m = re.match(r'(\d+),\s*"(.*)"', ln.strip())
+            if m:
+                idx_map[m.group(2)] = int(m.group(1))
+    lst_entries = [n for n in lst_order if n in imp_files]
+    (imp_dir / "1.LST").write_text(
+        "\r\n".join([str(len(lst_entries))]
+                    + [f'{idx_map.get(n, 0)},"{n}"' for n in lst_entries])
+        + "\r\n", encoding="utf-8")
     anleitung = ["IMPORT-ANLEITUNG – AnyTone CPS 1.04 (D890UV)", "",
                  "Der '.LST'-Listenimport schlaegt in dieser CPS-Version",
                  "fehl (auch mit Werksdateien). Einzeldatei-Import geht.", "",

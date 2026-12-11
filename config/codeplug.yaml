@@ -67,6 +67,18 @@ radio_ids:
     name: "env:CALLSIGN"
 
 # ----------------------------------------------------------------------------
+# DMR-ID-Datenbank (Anruferanzeige) -> DMRDigitalContactList.CSV
+# Quelle: radioid.net users.json, Laenderfilter. Geraet fasst 500.000
+# Eintraege (Vendor); DL+NZ+OE+CH ~25-30k. Datenschutz: die generierte CSV
+# enthaelt personenbezogene Daten Dritter und bleibt in gitignoriertem
+# export/ — NIEMALS ins Repo committen!
+# ----------------------------------------------------------------------------
+dmr_id_db:
+  enabled: true
+  countries: ["Germany", "Austria", "Switzerland", "New Zealand"]
+  max_age_days: 7
+
+# ----------------------------------------------------------------------------
 # DMR-Kontakte / Talkgroups -> DMRTalkGroups.CSV (+ DMRDigitalContactList.CSV)
 # IDs aus BrandMeister-Talkgroup-Liste (api.brandmeister.network/v2/talkgroup)
 # ----------------------------------------------------------------------------

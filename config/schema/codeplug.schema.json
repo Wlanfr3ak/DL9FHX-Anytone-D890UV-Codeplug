@@ -182,7 +182,10 @@
       }
     },
     "rx_group_lists": {
-      "type": ["array", "null"],
+      "type": [
+        "array",
+        "null"
+      ],
       "items": {
         "type": "object",
         "required": [
@@ -203,7 +206,10 @@
       }
     },
     "analog_address_book": {
-      "type": ["array", "null"],
+      "type": [
+        "array",
+        "null"
+      ],
       "items": {
         "type": "object",
         "required": [
@@ -221,7 +227,10 @@
       }
     },
     "channels": {
-      "type": ["array", "null"],
+      "type": [
+        "array",
+        "null"
+      ],
       "items": {
         "type": "object",
         "required": [
@@ -292,7 +301,10 @@
       }
     },
     "zones": {
-      "type": ["array", "null"],
+      "type": [
+        "array",
+        "null"
+      ],
       "items": {
         "type": "object",
         "required": [
@@ -323,7 +335,10 @@
       }
     },
     "scan_lists": {
-      "type": ["array", "null"],
+      "type": [
+        "array",
+        "null"
+      ],
       "items": {
         "type": "object",
         "required": [
@@ -371,7 +386,10 @@
       }
     },
     "fm_broadcast": {
-      "type": ["array", "null"],
+      "type": [
+        "array",
+        "null"
+      ],
       "items": {
         "type": "object",
         "required": [
@@ -405,7 +423,10 @@
       "type": "object",
       "properties": {
         "channels": {
-          "type": ["array", "null"],
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "type": "object",
             "required": [
@@ -429,7 +450,10 @@
           }
         },
         "zones": {
-          "type": ["array", "null"],
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "type": "object",
             "required": [
@@ -455,7 +479,10 @@
       }
     },
     "marine": {
-      "type": ["array", "null"],
+      "type": [
+        "array",
+        "null"
+      ],
       "items": {
         "type": "object",
         "required": [
@@ -492,34 +519,82 @@
         "freenet": {
           "type": "object",
           "properties": {
-            "enabled": {"type": "boolean"},
-            "tx_allowed": {"type": "boolean"},
-            "power": {"type": "string", "enum": ["low", "mid", "high", "turbo"]}
+            "enabled": {
+              "type": "boolean"
+            },
+            "tx_allowed": {
+              "type": "boolean"
+            },
+            "power": {
+              "type": "string",
+              "enum": [
+                "low",
+                "mid",
+                "high",
+                "turbo"
+              ]
+            }
           }
         },
         "pmr446": {
           "type": "object",
           "properties": {
-            "enabled": {"type": "boolean"},
-            "tx_allowed": {"type": "boolean"},
-            "power": {"type": "string", "enum": ["low", "mid", "high", "turbo"]}
+            "enabled": {
+              "type": "boolean"
+            },
+            "tx_allowed": {
+              "type": "boolean"
+            },
+            "power": {
+              "type": "string",
+              "enum": [
+                "low",
+                "mid",
+                "high",
+                "turbo"
+              ]
+            }
           }
         },
         "lpd433": {
           "type": "object",
           "properties": {
-            "enabled": {"type": "boolean"},
-            "tx_allowed": {"type": "boolean"},
-            "power": {"type": "string", "enum": ["low", "mid", "high", "turbo"]}
+            "enabled": {
+              "type": "boolean"
+            },
+            "tx_allowed": {
+              "type": "boolean"
+            },
+            "power": {
+              "type": "string",
+              "enum": [
+                "low",
+                "mid",
+                "high",
+                "turbo"
+              ]
+            }
           }
         },
         "prs": {
           "type": "object",
           "description": "NZ PRS/UHF-CB, 80 Kanaele 476.425-477.4125 MHz (GURL-Plan)",
           "properties": {
-            "enabled": {"type": "boolean"},
-            "tx_allowed": {"type": "boolean"},
-            "power": {"type": "string", "enum": ["low", "mid", "high", "turbo"]}
+            "enabled": {
+              "type": "boolean"
+            },
+            "tx_allowed": {
+              "type": "boolean"
+            },
+            "power": {
+              "type": "string",
+              "enum": [
+                "low",
+                "mid",
+                "high",
+                "turbo"
+              ]
+            }
           }
         }
       }
@@ -527,8 +602,15 @@
     "hotspot": {
       "description": "Pi-Star/MMDVM-DMR-Hotspot(s): Einzel-Objekt ODER Liste – je Eintrag eine eigene Zone mit minimaler Sendeleistung",
       "oneOf": [
-        {"$ref": "#/$defs/hotspot_zone"},
-        {"type": "array", "items": {"$ref": "#/$defs/hotspot_zone"}}
+        {
+          "$ref": "#/$defs/hotspot_zone"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hotspot_zone"
+          }
+        }
       ]
     },
     "satellites": {
@@ -650,7 +732,10 @@
           "type": "array"
         },
         "rx_group_lists": {
-          "type": ["array", "null"]
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "state_messages": {
           "type": "array",
@@ -666,10 +751,16 @@
       "type": "object",
       "properties": {
         "channels": {
-          "type": ["array", "null"]
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "zones": {
-          "type": ["array", "null"]
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "gps_zones": {
           "type": "array",
@@ -746,26 +837,84 @@
           "dmr": 30
         }
       ]
+    },
+    "dmr_id_db": {
+      "description": "DMR-ID-Datenbank (Anruferanzeige) von radioid.net, Laenderfilter. Generierte CSV enthaelt personenbezogene Daten Dritter -> nur in gitignoriertem export/, nie im Repo.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "radioid.net country-Namen, z. B. Germany, Austria, Switzerland, New Zealand"
+        },
+        "max_age_days": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Cache-TTL fuer users.json in Tagen"
+        }
+      }
     }
   },
   "$defs": {
     "hotspot_zone": {
       "type": "object",
       "properties": {
-        "enabled": {"type": "boolean"},
-        "name": {"type": "string", "maxLength": 13},
-        "rx_freq": {"type": "number", "exclusiveMinimum": 0},
-        "tx_freq": {"type": "number", "exclusiveMinimum": 0},
-        "color_code": {"type": "integer", "minimum": 0, "maximum": 15},
+        "enabled": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 13
+        },
+        "rx_freq": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tx_freq": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "color_code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
         "slots": {
           "type": "array",
-          "items": {"type": "integer", "enum": [1, 2]}
+          "items": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          }
         },
-        "power": {"type": "string", "enum": ["low", "mid", "high", "turbo"]},
-        "rx_group_all": {"type": "boolean"},
+        "power": {
+          "type": "string",
+          "enum": [
+            "low",
+            "mid",
+            "high",
+            "turbo"
+          ]
+        },
+        "rx_group_all": {
+          "type": "boolean"
+        },
         "talkgroups": {
           "type": "array",
-          "items": {"type": "string"},
+          "items": {
+            "type": "string"
+          },
           "description": "Kontaktnamen aus contacts[] - je TG ein Kanal <name>-<TGID>"
         }
       }

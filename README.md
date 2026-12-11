@@ -56,6 +56,12 @@ inkl. Pflicht-Backup vor jedem Schreibzugriff.
   deckt Netze ab, die der DARC-Liste fehlen – z. B. das komplette
   ZL-TRBO-Netz inkl. ZL2JA Whanganui 439.2375 MHz); Scanlisten je
   Region+Netz getrennt (`NZ-NORD TRBO SC` vs. `NZ-NORD BM SC`)
+- **DMR-ID-Datenbank für die Anruferanzeige** (`dmr_id_db`):
+  radioid.net `users.json` gefiltert per Länderliste (z. B. DL+AT+CH+NZ
+  ≈ 25.000 von max. 500.000 Einträgen) → `DMRDigitalContactList.CSV`;
+  Display zeigt Rufzeichen/Name/Ort des Rufenden. Cache mit TTL;
+  **Datenschutz:** generierte CSV bleibt in gitignoriertem `export/`,
+  niemals im Repo
 - **Bandsperre gelöst & dokumentiert:** „Band Error" auf dem Gerät war
   der Werks-Bandmode; Umstellung auf **Mode 0** (TX 136–174 / 400–480)
   über CPS – Verifikation jetzt auch über das Identify-Byte 8

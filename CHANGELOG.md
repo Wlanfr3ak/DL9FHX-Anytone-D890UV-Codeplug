@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.27.0 – 2026-12-11
+- **NEU: DMR-ID-Datenbank für die Anruferanzeige** (`dmr_id_db` in beiden
+  Configs). `build` lädt radioid.net `users.json` (Cache in
+  `export/<preset>/.radioid-users.json`, TTL 7 Tage), filtert per
+  Länderliste (DL+AT+CH+NZ) und schreibt `DMRDigitalContactList.CSV`
+  (24.802 Einträge von max. 500.000 laut Vendor). Spalten exakt im
+  CPS-Format; eigene ID verifiziert vorhanden.
+- **Datenschutz-Umsetzung:** die CSV enthält personenbezogene Daten
+  Dritter → sie existiert nur im gitignorierten `export/`; im Repo steht
+  ausschließlich der Länderfilter. Hinweis in Config + README.
+- **Import-Set `1.LST` wird jetzt generiert** (vorher manuell kuratiert):
+  Werks-Indizes aus der Factory-`1.LST`, Reihenfolge wie das bewährte
+  Set, ScanList.CSV weiterhin ausgenommen (CPS-Import crasht).
+  Neu: Eintrag `15,"DMRDigitalContactList.CSV"` (13 Dateien).
+- Schema: `dmr_id_db`-Block ergänzt (`additionalProperties: false`
+  würde die Config sonst invalidieren).
+
 ## 0.26.0 – 2026-12-11
 - **Zonennamen mit Ort** (Nutzerwunsch): DMR-Zonen heißen jetzt
   `<CALL> <ORT>` statt nur `<CALL>` — z. B. `ZL2JA WHANGANUI`,
