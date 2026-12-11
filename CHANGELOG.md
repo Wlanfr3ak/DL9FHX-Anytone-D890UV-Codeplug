@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.36.0 – 2026-12-12
+- **Region-Onboarding 3: Roaming-Kanaele + -Zonen** — voll modelliert
+  (Decode/Encode in `flashimg.py`, CSV-Pfad `RoamingChannel.CSV`/
+  `RoamingZone.CSV` in `csv2model.py`):
+  - **Roaming-Kanaele** `0x02080000` (0x40-B-Records, max. 256): RX + TX als
+    BCD 10-Hz — TX ist die **volle Frequenz, kein Offset**; Color Code @8,
+    Timeslot−1 @9, Name UTF-16LE @0x0a.
+  - **Roaming-Zonen** `0x02085000` (0x80 B, max. 128): Memberliste 64×**u8**
+    0-basige Indizes mit FF-Terminator @0x00, Name @0x40.
+  - Bitmaps **positiv**: Kanaele `0x02084000` (0x20 B), Zonen `0x02084080`
+    (0x10 B) — HW-verifiziert (`ff ff ff 3f` = je 30 Eintraege).
+  - Komplette Roaming-Region in **einer** Erase-Unit `0x2080000` —
+    RMW-freundlich.
+  - **Golden-Tests 0 Mismatches**: Image-Level jetzt ueber **175.338 Bytes**
+    (1120 Regionen, vorher 169.530), CSV-Pfad ebenfalls 0 — nur die 5
+    bekannten Verschleiss-Noise-Positionen. Geraete-Bestand: 30 Roaming-
+    Kanaele + 30 Zonen (je 1 Member, NZ-DMR-Repeater).
+  - Encoder-Fallstrick behoben: Roaming-Zonen-Name wird auf volle 0x40-B-
+    Feldbreite gepaddet (Slice-Width-Bug vermieden).
+- Erratum v0.35.0: Airband-Bestand ist 25 Kanaele (nicht 26) —
+  `ffffff01` = Bits 0..24. In flash-layout.md + Changelog korrigiert.
+- Doku: Roaming-Layouts + Memory-Map-Eintraege in docs/flash-layout.md.
+- Tests: 86/86 gruen (28 flashimg inkl. TestRoaming + 13 csv2model inkl.
+  Roaming-Counts + 25 minwrite + 20 settings).
+
 ## 0.35.0 – 2026-12-12
 - **Region-Onboarding 2: FM-Rundfunk + AM-Airband (AP 6)** — die drei
   dedizierten RX-Regionen sind jetzt voll modelliert (Decode/Encode in
@@ -21,7 +46,7 @@
   - **Golden-Tests 0 Mismatches**: Image-Level jetzt ueber **169.530 Bytes**
     (vorher 165.336; 1058 Regionen), CSV-Pfad (`goldendiff`) ebenfalls 0 —
     nur die 5 bekannten Flash-Verschleiss-Noise-Positionen. Bestand auf dem
-    Geraet: 32 FM-Sender, 26 Airband-Kanaele (NZ: Ohakea/Wellington/
+    Geraet: 32 FM-Sender, 25 Airband-Kanaele (NZ: Ohakea/Wellington/
     Auckland/Palmerston North u.a.), 1 AM-Zone.
   - CSV-Quirks behandelt: AMAir-Namen mit embedded NUL + Padding (am NUL
     abschneiden), AMZone-Memberaufloesung gegen Roh-CSV-Namen.

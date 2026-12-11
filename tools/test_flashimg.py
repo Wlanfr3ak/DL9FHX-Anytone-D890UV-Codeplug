@@ -19,8 +19,11 @@ from flashimg import (CH_SIZE, SCAN_SIZE, GRP_SIZE, TG_SIZE, ZONE_MEM_SIZE,
                       decode_contact, encode_contact, encode_contact_id_table,
                       decode_fm, encode_fm, decode_amair, encode_amair,
                       decode_amzone, encode_amzone,
+                      decode_roamch, encode_roamch,
+                      decode_roamzone, encode_roamzone,
                       build_regions, decode_image, cmd_imagediff, BM_CONTACT,
-                      BM_AMAIR, BM_AMZONE, AMZONE_ACH, AMZONE_SCAN)
+                      BM_AMAIR, BM_AMZONE, AMZONE_ACH, AMZONE_SCAN,
+                      BM_ROAMCH, BM_ROAMZONE)
 
 GOLDEN = os.path.join(os.path.dirname(__file__), "..", "export",
                       "geraet-backups", "2026-12-11_nach-v0270-flash.img")
@@ -216,6 +219,54 @@ class TestRxBanks(unittest.TestCase):
         # positive Bitmaps: Bit 0 gesetzt = belegt
         self.assertEqual(regions[BM_AMAIR][0] & 1, 1)
         self.assertEqual(regions[BM_AMZONE][0] & 1, 1)
+
+
+class TestRoaming(unittest.TestCase):
+    """Roaming-Kanaele + -Zonen (Region-Onboarding 3).
+    Byte-Muster HW-verifiziert gegen Backup 2026-12-11."""
+
+    def test_roamch_record(self):
+        c = dict(name="RM ZL2JA", rx_hz=439237500, tx_hz=434237500,
+                 colorcode=1, slot=1)
+        rec = encode_roamch(c)
+        # HW-Bytes: 43 92 37 50 | 43 42 37 50 | 01 00 | Name
+        self.assertEqual(rec[0:4], bytes([0x43, 0x92, 0x37, 0x50]))
+        self.assertEqual(rec[4:8], bytes([0x43, 0x42, 0x37, 0x50]))
+        self.assertEqual(rec[8], 1)          # Color Code
+        self.assertEqual(rec[9], 0)          # Slot 1 -> wire 0
+        d = decode_roamch(rec)
+        self.assertEqual(d["rx_hz"], 439237500)
+        self.assertEqual(d["tx_hz"], 434237500)
+        self.assertEqual(d["slot"], 1)
+        self.assertEqual(d["name"], "RM ZL2JA")
+        self.assertEqual(len(rec), 0x40)
+
+    def test_roamch_tx_full_freq(self):
+        # TX steht als VOLLE Frequenz im Record (kein Offset) —
+        # auch ueber 440 MHz normal kodiert (HW: 44 44 00 00 = 444.4 MHz)
+        c = dict(name="X", rx_hz=439400000, tx_hz=444400000,
+                 colorcode=2, slot=1)
+        rec = encode_roamch(c)
+        self.assertEqual(rec[4:8], bytes([0x44, 0x44, 0x00, 0x00]))
+
+    def test_roamzone_record(self):
+        z = dict(name="ZL1TPD", members=[29])
+        rec = encode_roamzone(z)
+        self.assertEqual(rec[0], 29)         # 0-basiger Kanalindex
+        self.assertEqual(rec[1], 0xFF)       # Terminator
+        self.assertEqual(wide_decode(rec, 0x40, 0x10), "ZL1TPD")
+        self.assertEqual(len(rec), 0x80)     # kein Slice-Shrink
+        self.assertEqual(decode_roamzone(rec)["members"], [29])
+
+    def test_roaming_bitmaps_positive(self):
+        regions = dict((a, d) for a, d in build_regions(
+            {"channels": [], "vfos": [], "zones": [], "scanlists": [],
+             "grouplists": [], "radioids": [], "contacts": [],
+             "roamchs": [dict(name="R", rx_hz=439000000, tx_hz=434000000,
+                              colorcode=1, slot=1)],
+             "roamzones": [dict(name="Z", members=[0])]}))
+        self.assertEqual(regions[BM_ROAMCH][0] & 1, 1)
+        self.assertEqual(regions[BM_ROAMZONE][0] & 1, 1)
 
 
 class TestBitmaps(unittest.TestCase):

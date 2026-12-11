@@ -66,6 +66,11 @@ AMZONE_BASE, AMZONE_SIZE, AMZONE_MAX = 0x03888000, 0x80, 16
 BM_AMZONE = 0x03884400                # positive Bitmap
 AMZONE_ACH = 0x03884600               # u16 je Zone: Member-LISTENPOSITION des A-Kanals
 AMZONE_SCAN = 0x03884800              # 4 B je Zone: Scan-Bits je Memberposition
+# Roaming (Onboarding 3): komplett in Erase-Unit 0x2080000
+ROAMCH_BASE, ROAMCH_SIZE, ROAMCH_MAX = 0x02080000, 0x40, 256
+ROAMZONE_BASE, ROAMZONE_SIZE, ROAMZONE_MAX = 0x02085000, 0x80, 128
+BM_ROAMCH = 0x02084000                # positive Bitmap (Bit gesetzt = belegt)
+BM_ROAMZONE = 0x02084080              # positive Bitmap
 # AMAIR_VFO @0x3884000 und FM-Tail ab +0x2000 sind Geraete-Zustand —
 # werden nie modelliert/geschrieben (RMW-Passthrough).
 
@@ -455,6 +460,50 @@ def encode_amzone(z, template=None):
 
 
 # ---------------------------------------------------------------------------
+# Roaming-Kanal (0x40 B): RX BCD @0, TX BCD @4 (volle TX-Frequenz, kein
+# Offset!), Color Code @8, Timeslot-1 @9, Name UTF-16LE @0x0a.
+# HW-verifiziert gegen Backup 2026-12-11 (30 Kanaele).
+# ---------------------------------------------------------------------------
+def decode_roamch(rec):
+    return {"raw": rec, "name": wide_decode(rec, 0x0A, 0x10),
+            "rx_hz": freq_decode(rec[0:4]), "tx_hz": freq_decode(rec[4:8]),
+            "colorcode": rec[8], "slot": rec[9] + 1}
+
+
+def encode_roamch(c, template=None):
+    rec = bytearray(template if template is not None else bytes(ROAMCH_SIZE))
+    rec[0:4] = freq_encode(c["rx_hz"])
+    rec[4:8] = freq_encode(c["tx_hz"])
+    rec[8] = c["colorcode"]
+    rec[9] = c["slot"] - 1
+    rec[0x0A:0x0A + 0x20] = wide_field(c["name"], 0x10)
+    return bytes(rec)
+
+
+# ---------------------------------------------------------------------------
+# Roaming-Zone (0x80 B): Memberliste @0x00 (u8 0-basige Roaming-Kanal-
+# Indizes, 0xFF = frei), Name UTF-16LE @0x40. HW-verifiziert.
+# ---------------------------------------------------------------------------
+def decode_roamzone(rec):
+    members = []
+    for i in range(0x40):
+        v = rec[i]
+        if v == 0xFF:
+            break
+        members.append(v)
+    return {"raw": rec, "name": wide_decode(rec, 0x40, 0x10),
+            "members": members}
+
+
+def encode_roamzone(z, template=None):
+    rec = bytearray(template if template is not None else b"\xff" * ROAMZONE_SIZE)
+    for i in range(0x40):
+        rec[i] = z["members"][i] if i < len(z["members"]) else 0xFF
+    rec[0x40:0x80] = wide_field(z["name"], 0x10) + b"\x00" * (0x40 - 0x20)
+    return bytes(rec)
+
+
+# ---------------------------------------------------------------------------
 # Image-Ebene
 # ---------------------------------------------------------------------------
 class Image:
@@ -541,10 +590,21 @@ def decode_image(path):
         if scan_raw:
             z["scan_bits"] = le32(scan_raw, i * 4)
 
+    roamchs = [decode_roamch(r) for r in
+               _records(img, lambda i: ROAMCH_BASE + i * ROAMCH_SIZE,
+                        ROAMCH_MAX, ROAMCH_SIZE)
+               if any(b != 0xFF for b in r) and any(r)]
+
+    roamzones = [decode_roamzone(r) for r in
+                 _records(img, lambda i: ROAMZONE_BASE + i * ROAMZONE_SIZE,
+                          ROAMZONE_MAX, ROAMZONE_SIZE)
+                 if any(b != 0xFF for b in r) and any(r)]
+
     model = {
         "channels": channels, "vfos": vfos, "zones": zones,
         "scanlists": scans, "grouplists": groups, "contacts": tgs,
         "radioids": rids, "fm": fms, "amair": ams, "amzones": amzones,
+        "roamchs": roamchs, "roamzones": roamzones,
         "_img": img,
     }
     if channels and not zones:
@@ -625,6 +685,18 @@ def build_regions(model):
                     struct.pack_into("<I", scan, i * 4, z.get("scan_bits", 0))
             out.append((AMZONE_ACH, bytes(ach)))
             out.append((AMZONE_SCAN, bytes(scan)))
+    # Roaming (Onboarding 3): Records + positive Bitmaps — alles in
+    # Erase-Unit 0x2080000
+    for i, c in enumerate(model.get("roamchs", [])):
+        out.append((ROAMCH_BASE + i * ROAMCH_SIZE, encode_roamch(c)))
+    for i, z in enumerate(model.get("roamzones", [])):
+        out.append((ROAMZONE_BASE + i * ROAMZONE_SIZE, encode_roamzone(z)))
+    if model.get("roamchs"):
+        out.append((BM_ROAMCH, bitmap_bytes(len(model["roamchs"]),
+                                            ROAMCH_MAX)))
+    if model.get("roamzones"):
+        out.append((BM_ROAMZONE, bitmap_bytes(len(model["roamzones"]),
+                                              ROAMZONE_MAX)))
     return out
 
 

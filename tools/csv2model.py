@@ -288,10 +288,34 @@ def parse_import_set(dirpath):
     except FileNotFoundError:
         amair, amzones = [], []
 
+    # --- Roaming (Onboarding 3): RoamingChannel.CSV + RoamingZone.CSV
+    try:
+        rc_hdr, rc_rows = read_csv(dirpath, "RoamingChannel.CSV")
+        rc_ix = colmap(rc_hdr)
+        roamchs = [{"name": r[rc_ix["Name"]].rstrip(),
+                    "rx_hz": mhz(r[rc_ix["Receive Frequency"]]),
+                    "tx_hz": mhz(r[rc_ix["Transmit Frequency"]]),
+                    "colorcode": int(r[rc_ix["Color Code"]]),
+                    "slot": int(r[rc_ix["Slot"]])} for r in rc_rows]
+        rc_name_idx = {c["name"]: i for i, c in enumerate(roamchs)}
+
+        rz_hdr, rz_rows = read_csv(dirpath, "RoamingZone.CSV")
+        rz_ix = colmap(rz_hdr)
+        roamzones = []
+        for r in rz_rows:
+            members = [rc_name_idx[t.rstrip()]
+                       for t in str(r[rz_ix["Roaming Channel Member"]]).split("|")
+                       if t.strip()]
+            roamzones.append({"name": r[rz_ix["Name"]].rstrip(),
+                              "members": members})
+    except FileNotFoundError:
+        roamchs, roamzones = [], []
+
     return {"channels": channels, "vfos": vfos, "zones": zones,
             "scanlists": scanlists, "grouplists": grouplists,
             "contacts": contacts, "radioids": radioids,
-            "fm": fm, "amair": amair, "amzones": amzones}
+            "fm": fm, "amair": amair, "amzones": amzones,
+            "roamchs": roamchs, "roamzones": roamzones}
 
 
 def cmd_goldendiff(import_dir, backup_path):

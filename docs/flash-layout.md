@@ -28,10 +28,12 @@ Feld-für-Feld-Dokumentation des CPS-Ersatz-Codecs (`tools/flashimg.py`).
 | FM-Rundfunk-Kanäle | `0x03400000` | 0x40 B | 128 | [GOLDEN][GOLDEN-CSV] |
 | AM-Airband-Kanäle | `0x03880000` | 0x40 B | 256 (+VFO-Slot 256) | [GOLDEN][GOLDEN-CSV] |
 | AM-Zonen | `0x03888000` | 0x80 B | 16 | [GOLDEN][GOLDEN-CSV] |
+| Roaming-Kanäle | `0x02080000` | 0x40 B | 256 | [GOLDEN][GOLDEN-CSV] |
+| Roaming-Zonen | `0x02085000` | 0x80 B | 128 | [GOLDEN][GOLDEN-CSV] |
 
 RX-Bank-Bitmaps (**positiv**: bit=1 heisst belegt — Gegenteil der
 Kontakt-Bitmap!): AM-Airband `0x03884200`, AM-Zonen `0x03884400`
-(beide HW-verifiziert: `ffffff01` = 26 Kanäle / `01` = 1 Zone).
+(beide HW-verifiziert: `ffffff01` = 25 Kanäle / `01` = 1 Zone).
 Ob FM eine Bitmap nutzt, ist **unbekannt** (Adresse liegt außerhalb der
 Backup-Segmente) — wir schreiben FM-Records ohne Bitmap, exakt wie der
 Golden-Stand. Hilfstabellen: A-Kanal je AM-Zone `0x03884600`
@@ -154,11 +156,12 @@ Weitere CPS-Konventionen (empirisch):
 
 ## Grenzen des Modells (bewusst nicht abgedeckt)
 
-Encryption-Keys, NXDN, Roaming, Messages:
+Encryption-Keys, NXDN, Messages:
 werden vom CPS-Ersatz **niemals geschrieben** (Minimal-Diff-
 Strategie in Phase 3). Werden sie später benötigt, kommt jede Region mit einem
 eigenen Golden-Test hinzu. FM/AM-RX-Kanäle sind seit v0.35.0 modelliert
-(Region-Onboarding 2, eigener Abschnitt unten).
+(Region-Onboarding 2), Roaming seit v0.36.0 (Region-Onboarding 3) —
+eigene Abschnitte unten.
 
 ## Settings-Region `0x03500000`+`0x2600` (Region-Onboarding 1, v0.34.0)
 
@@ -228,7 +231,7 @@ Codec in `tools/flashimg.py` (`decode/encode_fm|amair|amzone`), CSV-Pfad in
 `csv2model.py` (`FM.CSV`/`AMAir.CSV`/`AMZone.CSV`). Byte-exakter Golden-Test
 gegen das CPS-Backup: **0 Mismatches** — Image-Level jetzt über
 **169.546 Bytes** (vorher 165.336). Bestand auf dem Gerät: 32 FM-Sender,
-26 Airband-Kanäle (NZ: Ohakea GND/TWR/APP/CTR, Wellington, Auckland,
+25 Airband-Kanäle (NZ: Ohakea GND/TWR/APP/CTR, Wellington, Auckland,
 Palmerston North …), 1 AM-Zone.
 
 ### FM-Rundfunk-Kanal (`0x03400000`, 0x40 B, max. 128)
@@ -267,3 +270,35 @@ Hilfstabellen `0x03884600`/`0x03884800` (s. Memory-Map).
   Auflösung gegen die Roh-CSV-Namen, nicht gegen die gestripten Modellnamen.
 - FM-Frequenzen in der CSV in MHz mit Punkt (`93.6`) → ×1e6 Hz, Rundung auf
   100 Hz; Airband in MHz mit 10-Hz-Auflösung.
+
+## Roaming (Region-Onboarding 3, v0.36.0)
+
+Komplett in **einer** Erase-Unit (`0x2080000`) — RMW-freundlich.
+Bestand auf dem Gerät: 30 Roaming-Kanäle + 30 Roaming-Zonen (je 1 Member,
+NZ-DMR-Repeater für Auto-Roaming). Golden-Tests: **0 Mismatches** —
+Image-Level jetzt über **175.338 Bytes** (1120 Regionen).
+
+### Roaming-Kanal (`0x2080000`, 0x40 B, max. 256)
+
+| Offset | Inhalt |
+|---|---|
+| `0x00`–`0x03` | RX-Frequenz BCD, 10-Hz-Schritte (wie Kanäle) |
+| `0x04`–`0x07` | **TX-Frequenz BCD — volle Frequenz, kein Offset!** (auch >440 MHz normal kodiert: `44 44 00 00` = 444,4 MHz) |
+| `0x08` | Color Code u8 |
+| `0x09` | Timeslot − 1 (CSV `1` → wire `0`) |
+| `0x0a`–`0x29` | Name UTF-16LE, 16 Zeichen, zero-padded |
+
+### Roaming-Zone (`0x2085000`, 0x80 B, max. 128)
+
+| Offset | Inhalt |
+|---|---|
+| `0x00`–`0x3f` | Memberliste: 64 × **u8** 0-basige Roaming-Kanalindizes, `0xFF` = frei/Terminator |
+| `0x40`–`0x7f` | Name UTF-16LE, 16 Zeichen, zero-padded (Rest Nullen) |
+
+### Bitmaps (beide **positiv**: bit=1 = belegt)
+
+- Roaming-Kanäle `0x2084000` (0x20 B = 256 Bits) — HW: `ff ff ff 3f` = 30 Kanäle
+- Roaming-Zonen `0x2084080` (0x10 B = 128 Bits) — HW: `ff ff ff 3f` = 30 Zonen
+
+CSV-Pfad: `RoamingChannel.CSV` (RX/TX in MHz, CC, Slot, Name),
+`RoamingZone.CSV` (Member per Name, `|`-separiert).
