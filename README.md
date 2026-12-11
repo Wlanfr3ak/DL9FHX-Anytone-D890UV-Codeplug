@@ -86,6 +86,32 @@ inkl. Pflicht-Backup vor jedem Schreibzugriff.
 - **Versionierung + Changelog-Pflicht** (`VERSION`, `CHANGELOG.md`),
   README/Tag-Pflege geregelt in `AGENTS.md`
 
+## Firmware-Vergleich: 1.04 ↔ 1.05
+
+Vollständiger Eigen-Diff der offiziellen Pakete in
+`docs/firmware-1.05-diff.md` (binär verifiziert, kein Vendor-Hörensagen).
+**Unser Gerät bleibt auf 1.04** – die Tabelle dient der Kenntnis:
+
+| Punkt | FW 1.04 (unser Stand) | FW 1.05 (2026-05-21) |
+|---|---|---|
+| MCU-Image (.CDD) | 1.674.504 B | 1.675.272 B (**+768 B**) |
+| Bootloader ≤ `0x0800c000` | – | ~70 % byte-identisch, Reset-Handler gleich (`0x0800c24d`) |
+| Action-Registry (Hotkeys) | `0x0813ffc4` | `0x081405a0` – **51 Records identisch**, keine neuen Aktionen (Record = `0x10` gilt weiter) |
+| **UI-Sprachen** | EN + Türkisch (+CJK) | EN + **Russisch** (+CJK) – Türkisch komplett entfernt (~758 Strings), Russisch neu (~700) |
+| Zeitzonen | UTC+ 18× / UTC− 13× | **+UTC+09:30, +10:30** (20/13) |
+| BT/AT-Kommandos | – | `+SPK:0`/`+SPK:1` neu (Speaker-Routing, BT03/KISS-Kontext) |
+| Undokumentierte Neuerungen | – | `Hytera SMS`/`Motorola SMS`, Freq-Steps 2.5K–4.095K, `Ch FontColor`, `TX Pow AGC`, `BOT/EOT 5Tone` |
+| Vendor-Fixes (Log) | – | 14 Punkte: XBand-Repeat-Audio, Online-Alert, DTMF auf VFO B, 2-Tone-Decoder (18,5 Hz), BT03-Mic, Airband-Scan-Speed, Digi-Monitor, KISS-TNC (APRSDroid), „Flash Error"-Fix; **Scan-Limit 50→100**; NR-Recovery PF1+PF3 |
+| Nicht lösbar laut Vendor | – | MMDVM-Duplex-Hold-Time-Race → Workaround `TXHang > 10` (Pi-Star/WPSD) |
+| Basisband / NR / BT-Modul | SCT `V3_01_01A6` · NR `V112` · BT `10024` | **identisch** (md5-verifiziert) |
+| Icon-Pack | V1.01 | V1.02 (+14 KiB) |
+| English-Label-Pflege | `Rx`/`Id`/`Cc` | normalisiert zu `RX`/`ID`/`CC` |
+
+Was **gleich** bleibt: Element-Interface/Protokoll, .CDI-Semantik
+(nur ≥ `0x0800c000` flashbar), Action-Enum, Record-Subsystem,
+Wire-Protokoll-Annahmen – unsere 1.04-RE-Artefakte
+(`analysis/ghidra/`) gelten strukturell auch für 1.05.
+
 ## Verzeichnisstruktur
 
 ```
@@ -110,7 +136,8 @@ inkl. Pflicht-Backup vor jedem Schreibzugriff.
 │   ├── rdt-format.md         # .rdt-Reverse-Engineering (Felder, Offsets)
 │   ├── ghidra-re.md          # Ghidra-Befunde (Serializer, Versionslisten)
 │   ├── firmware-internals.md # FW-Image-Autopsie: Strings, Features, Architektur
-│   ├── firmware-re.md        # FW-Decompile-Serie RE-1..RE-7 (Boot, Menüs, AT, Speex, Orbit)
+│   ├── firmware-re.md        # FW-Decompile-Serie RE-1..RE-12 (Boot, Menüs, AT, Speex, Orbit, Protokoll)
+│   ├── firmware-1.05-diff.md # Paket-/Binär-Diff FW 1.04↔1.05 (Sprachen, Enum, Strings)
 │   ├── datenquellen.md       # Quellen & Datenqualität
 │   └── schema/               # CPS-CSV-Formatdoku je Dateigruppe
 ├── tools/

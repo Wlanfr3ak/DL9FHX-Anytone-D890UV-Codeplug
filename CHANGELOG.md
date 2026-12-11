@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.51.1 – 2026-12-14
+- **README**: prominente Firmware-Vergleichstabelle 1.04↔1.05
+  (Image-Größen, Sprachen-Swap, Registry, Zeitzonen, +SPK,
+  undokumentierte Neuerungen, Vendor-Fixes, identische Module)
+  + Doku-Baum aktualisiert (firmware-1.05-diff.md, RE-Range korrigiert).
+
 ## 0.51.0 – 2026-12-14
 - **FW-1.05-Vollvergleich** (`docs/firmware-1.05-diff.md`): kompletter
   Eigen-Diff der offiziellen Pakete 1.04↔1.05 (CDD/CDI/spi, SCT3288,
