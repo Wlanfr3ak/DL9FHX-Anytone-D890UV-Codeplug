@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.43.0 – 2026-12-13
+- **RE-5: Recording-Pfad vermessen — Codec belegt, Engine-Entry offen**
+  (`docs/firmware-re.md`, neuer Abschnitt):
+  - **Speex-NB im MCU belegt**: `../SPEEX/nb_celp.c`, `SUBMODE(ltp_quant)`,
+    `innovation_quant`, `narrowband` — nur Narrowband (8-kHz-CELP).
+    Fallstrick dokumentiert: `SPEEX` ist uppercase — `'speex'`/`'Speex'`-
+    Suche läuft ins Leere.
+  - **Peripherie-Karte** aus korrigiertem movw/movt-Zensus (Thumb-imm16-
+    Layout: `imm4<<12|i<<11|imm3<<8|imm8`): GPIO A–E `0x4202xxxx` (Stride
+    0x400/Port), OCTOSPI1 `0x46020000` (externer Flash), USB-OTG
+    `0x46007000`, USART1/2/3 + UART4, TIM1–17, SPI1/SPI2 (SCT3288-DSP an
+    SPI2, CS/Reset-GPIO-Sequenz `FUN_080cab48`).
+  - **Storage-Callchain**: `FUN_080ca99c` (Flash-Service) →
+    `FUN_08113ce4`/`FUN_081141f8` → OCTOSPI-Layer `FUN_08047f40` +
+    Geometrie `FUN_08045f0c` (Größenklassen 0x8000/0x7d00/0x5b8d8/0xfa).
+  - **Hotkey-Dispatch komplett**: RAM-Tabellen `0x20000c64`/`0x20000d68`
+    (je 65 Einträge, programmatisch gefüllt — kein Flash-Array);
+    `DAT_20002a88` ∈ {0x15,0x16,0x17} = PF1/2/3, `DAT_200148fX`/`DAT_2001492X`
+    = Kurz/Lang-Aktionscodes, `FUN_081112c4` = Code-Validator.
+  - **`0x815xxxx` revidiert**: überwiegend multilinguale UI-Tabellen
+    (stride-8), nicht Speex-Codebooks.
+  - **Callgraph-Artefakt**: `callgraph.pkl` (24.092 BL-Kanten, Thumb-BL-
+    Decode mit korrektem S:I1:I2-Layout) — RE-Infrastruktur.
+  - Offen: Record-Engine-Entry (Hotkey-Aktionscode am Gerät), NAND-Region
+    (empirisch: Aufnahme → Diff).
+
 ## 0.42.0 – 2026-12-13
 - **RE-4: Kommando-/Tabellen-Architektur `0x814xxxx` dekodiert**
   (`docs/firmware-re.md`, neuer Abschnitt):

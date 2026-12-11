@@ -289,14 +289,80 @@ finden (USART2 `0x40004400` ×12 / UART4 `0x40004c00` ×13 / USART1
 `0x40013800` ×8 — BT wahrscheinlich UART4) oder empirisch am Gerät ein
 AT-Kommando senden und Antwort beobachten.
 
+## RE-5: Recording-Pfad — Peripherie-Topologie & Codec-Fazit (2026-12-13)
+
+### Peripherie-Karte (movw/movt-Zensus, imm16-Layout korrigiert)
+
+| Basis | Peripherie | Beleg |
+|---|---|---|
+| `0x42020000`+0x400-Stride | **GPIO A/B/C/D** (+`0x42021000` GPIOE Keypad, RE-3) | ×248 Sites, 78 Fn |
+| `0x46020000` | **OCTOSPI1** — externer Flash/NAND-Controller | ×494 Sites, 50 Fn |
+| `0x46007000` | **USB-OTG** (Chip-Reg `0x46007800==0x6060` → Screen-0x22-Gate) | ×51 |
+| `0x40004400/4800/4c00` | **USART2/USART3/UART4** — GPS + BT + ggf. DSP | ×27 |
+| `0x40013800` | **USART1** | ×8 |
+| `0x40012c00–0x40014800` | TIM1/8/15/16/17 (RE-3: Input-Capture-Handler) | ×37 |
+| `0x40001000/1400` | TIM6/TIM7 (Basis-Ticker) | ×15 |
+| `0x40013000` | **SPI1** — ext. Gerät (`FUN_080cab48` CS/Reset-GPIO-Sequenz: GPIOC.6, GPIOB.12, GPIOD.8/9/10) | ×31 |
+| `0x40003800` | **SPI2** — SCT3288-DSP (`FUN_0804a1d4` ← `FUN_080fe120`/`FUN_080fe0b8`) | ×5 |
+
+### Storage-Callchain (callgraph.pkl — 24.092 BL-Kanten)
+
+```
+FUN_080ca99c (Flash-Service: read FUN_08113ce4 / write FUN_081141f8)
+  → FUN_08047f40 (OCTOSPI-Transfer, Timing/Divider-Mathe in FUN_08045600)
+  → FUN_08045f0c (Geometrie: param 0x40000/0x2000 → Größen 0x8000/0x7d00/0x5b8d8/0xfa)
+Boot (FUN_081326c8) liest via FUN_081141f8; Key-Task via FUN_080ca6cc.
+```
+
+### Codec-Befund — **Speex-NB ist im MCU** (Assert-Beweis)
+
+- `../SPEEX/nb_celp.c` @ `0x816eeab`, `SUBMODE(ltp_quant)` @ `0x813507e`,
+  `innovation_quant` @ `0x81350a6`, `narrowband` @ `0x816ee9d` —
+  libspeex **nb_celp kompiliert** (nur NB, kein `sb_celp`/`wideband` →
+  8-kHz-CELP für die „500 Hour Record"-Aufzeichnungen).
+- ⚠️ Fallstrick: `'Speex'`/`'speex'`/`'OggS'` finden nichts — der Pfad ist
+  `SPEEX` **uppercase**. Case-sensitive Suche zuerst falsch-negativ.
+- Region `0x815xxxx` ("Codebook"-Verdacht v0.38) ist **überwiegend
+  multilinguale UI-Tabellen** (stride 8: `{u32 ptr, u8 x, u8 y}`, Index
+  `DAT_200148e5`) — Float-Scan: 0 plausible Floats in 64 KiB; Speex-NB-
+  Fixed-Point-Codebooks (int16) sind darunter nicht auszumachen.
+- Die eigentlichen Encoder-Aufrufstellen bleiben **anchor-opak**: Assert-
+  Strings werden (wie alle Ressourcen, s. RE-4/RE-1) über Basis+Index
+  adressiert — kein LE32-Zeiger, kein movw/movt, kein LDR-Pool-Eintrag.
+- Audio-Datenweg (Modell): **SCT3288 → SPI2** (`FUN_0804a1d4` ←
+  `FUN_080fe120`/`FUN_080fe0b8`) → Speex-Enc im MCU → **OCTOSPI-Flash**.
+  `Record_En`/`RecordDelay`/`WtRecordNote` existieren im OptionalSetting-
+  Layout (CPS-Felder).
+
+### Hotkey-Dispatch vollständig dekodiert
+
+- Kurz/Lang-Tabellen `0x20000c64`/`0x20000d68`: **65 Einträge** je Tabelle
+  (0x104-Byte-Abstand), RAM-gefüllt — Flash-Array existiert **nicht**
+  (0 Code-Ptr-Runs im Image) → initiales Programm-Füllen
+- `DAT_20002a88` ∈ {0x15,0x16,0x17} = PF1/PF2/PF3; `DAT_200148f0–f4` =
+  Kurz-Aktionscodes, `DAT_20014921–25` = Lang-Aktionscodes;
+  `DAT_200148f3==0xc` = Sonderzweig; `FUN_081112c4` validiert Codes
+- Aktion `0x06`/`0x09` geprüft via `FUN_080ba6f0`/`FUN_080c680c`
+  (Nebenbedingung `DAT_20013203`, Lang über `DAT_200149xx`)
+
+### Scan-Fix (Nebenbefund)
+
+Thumb-**imm16**-Layout in Inline-Scans war falsch (`i<<15|imm4<<12` statt
+korrekt `imm4<<12|i<<11|imm3<<8|imm8`) → korrigiert; `scan_refs.py` nutzte
+bereits das richtige Layout. Dadurch wurden Peripherie- + RAM-Konstanten
+erst sichtbar (`0x400xxxxx`, `0x20000c64`).
+
 ## Offene Folgarbeit (priorisiert)
 
-1. ~~Testmodus-Entry~~ → gelöst in RE-3 (s. oben); offen nur physische
-   Pin-Zuordnung + `DAT_200148e7`-Writer.
+1. ~~Testmodus-Entry~~ → gelöst in RE-3; offen nur physische Pin-Zuordnung
+   + `DAT_200148e7`-Writer.
 2. ~~AT-Parser~~ → Vokabular + Struktur dekodiert (RE-4); **Handler-
    Dispatch** braucht UART-RX-Task-Verfolgung oder Gerät.
-3. **Recording-Pfad**: Speex-Encoder-Callchain (Codebook-Keys → rufende
-   Funktionen) + NAND-Region-Verdacht (empirisch mit Gerät).
+3. ~~Recording-Topologie + Codec~~ → vermessen (RE-5: Speex-NB belegt,
+   Peripherie/Storage-Callchain kartiert); **Record-Engine-Entry**
+   offen: Record-Aktionscode im Hotkey-Enum (am Gerät konfiguriert →
+   `DAT_200148fX`-Wert) oder Menü-Item-Verfolgung; Recording-NAND-
+   Region empirisch (Aufnahme anlegen → Flash-Diff).
 4. **Satelliten-Propagator**: TLE-Zeilen haben fixe 69-Zeichen-Stride —
    Verzehr via `base + idx*stride` plausibel (erklärt Zeigerlosigkeit);
    Propagator-Funktion über Doubles-Cluster `0x8136958` (π/2, π, 2π) +
