@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.24.2 – 2026-12-11
+- **Pflichtregeln aus der User-Standard-AGENTS** (mixed-scripts) übernommen
+  und auf das Projekt adaptiert:
+  - Regel 3 erweitert: GitHub-Release-Format spezifiziert
+    (`$projektname X.Y.Z`, Text `## Aenderungen gegenueber <vorherige>`,
+    ASCII ohne Umlaute, Verweis auf Changelog; Tag auf Versions-Commit).
+  - **Neu Regel 4:** keine neuen externen Abhängigkeiten ohne Freigabe;
+    freigegebene Dependencies vollständig in requirements + README.
+  - **Neu Regel 5:** Geheimnisse nie committen (`.env`/`env:VAR`),
+    sensible Inhalte in `.gitignore`, Datensparsamkeit — mit
+    dokumentiertem Bestand (DMR-ID in Config, Rufzeichen im Repo-Namen).
+
 ## 0.24.1 – 2026-12-11
 - **README + Releases nachgezogen** (Nutzerhinweis: beide waren seit v0.10.x
   verwaist):

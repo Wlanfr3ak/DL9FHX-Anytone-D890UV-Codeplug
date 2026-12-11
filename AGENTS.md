@@ -34,13 +34,41 @@ Erstellung eines Codeplugs für das Anytone **D890UV** Funkgerät.
 ### 3. README & Releases mitpflegen
 
 - **`README.md`** wird bei jeder Feature-, Workflow- oder Struktur-Änderung **im selben Commit** aktualisiert (Features, Verzeichnisstruktur, Workflow, Fallen). README ist kein Nachzügler.
-- **Bei jedem Version-Bump** wird ein annotierter Git-Tag `vX.Y.Z` auf den Version-Commit gesetzt und mitgepusht:
+- **Bei jedem Version-Bump** wird ein annotierter Git-Tag `vX.Y.Z` auf den **Versions-Commit** gesetzt und mitgepusht:
   ```bash
   git tag -a vX.Y.Z -m "vX.Y.Z: <Kernpunkte aus dem Changelog>"
   git push origin main vX.Y.Z
   ```
-  Die Tags erscheinen auf GitHub unter **Releases** — so bleibt die Release-Liste ohne Zusatztooling aktuell.
+- Bei MINOR/MAJOR zusätzlich ein **GitHub-Release** `$projektname X.Y.Z`
+  anlegen (sofern `gh`-CLI/Token verfügbar). Release-Text in der Form
+  `## Aenderungen gegenueber <vorherige>` — **ASCII ohne Umlaute**,
+  mit Verweis auf den `CHANGELOG.md`-Eintrag. Ohne Release-Tooling
+  genügt der Tag (erscheint auf GitHub unter Releases).
 - Bei MINOR/MAJOR trägt die Tag-Message die Kernpunkte des Changelog-Eintrags; bei PATCH genügt die Kurzzeile.
+
+### 4. Externe Abhängigkeiten
+
+- **Keine neuen externen Abhängigkeiten ohne ausdrückliche Freigabe**
+  des Users. Bestehende, abgesprochene Dependencies: `requests`,
+  `pyyaml`, `pyserial` (+ Windows-only `pywinauto`/`pygetwindow` für
+  `cps_auto.py`) — vollständig in `tools/requirements.txt` und der
+  README dokumentiert.
+- Neue freigegebene Dependencies müssen **im selben Commit** in
+  `tools/requirements.txt` (mit Mindestalter ~7 Tage, keine floating
+  `latest`) und README eingetragen werden.
+
+### 5. Geheimnisse & sensible Daten
+
+- **Geheimnisse niemals in committete Dateien** — Passwörter/Keys nur
+  über `.env` oder `env:VARIABLE`-Referenzen.
+- Alles Sensible/Private gehört in `.gitignore` (bereits ausgenommen:
+  `export/` inkl. Geräte-Backups, `Factory Config/`, fremde Codeplugs).
+- **Datensparsamkeit:** Keine personenbezogenen Daten, Verlinkungen
+  oder Erwähnungen im Repo, soweit vermeidbar. Auf mögliche
+  Informationen dieser Art immer **hinweisen**. Bekannter, bewusst
+  akzeptierter Bestand: Rufzeichen im Repo-Namen/Import-Pfaden und die
+  eigene DMR-ID in `config/*/radio_ids` (Stand 2026-12: dort committed —
+  vom User bestätigt/zu entscheiden, ob künftig per `env:`-Referenz).
 
 ## Vorhandene Daten / Ausgangslage
 
