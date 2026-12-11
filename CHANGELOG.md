@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.29.3 – 2026-12-11
+- **Boot-Logo-Ladepfad in der Firmware lokalisiert**: Literal-Pool-
+  Referenzen auf NAND `0x00040000` im Grafik-Subsystem (um 0x08146224)
+  der V1.04-.CDD — die Firmware laedt den Splash genau von dort.
+- **Icon-NAND-Karte komplett entschluesselt**: `.CDI`-Format geparst
+  (Name NUL-terminiert + Space-Padding, dann 4× u32 {NAND-Adr, Laenge,
+  CDD-Offset, Flag}); alle 32 Eintraege des Stock-Pakets dokumentiert
+  (Logo, UI-Bitmaps, Fonts UNICODE_ALL_12/16, LATIN_UNICODE).
+- **Pixelformat des Stock-Splashs geknackt**: RGB565 little-endian,
+  spalten-major, 160×128 — Rendertest reproduziert das AnyTone-Logo
+  sauber (`export/geraet-backups/logo_stock_colmaj.png`).
+- **Wichtiger Geraetebefund**: unser Geraet traegt ein **komplett eigenes
+  Icon-Paket des Verkäufers** (alle 32 Regionen auf Zufallsniveau
+  verschieden, 3–10 %) — eigene Geometrie/Codierung. Splash-Bytes sind
+  im Forensik-Dump byte-exakt gesichert; saubere Dekodierung ist offen
+  (nicht zlib, kein BMP — vermutlich RLE/proprietaer), aber fuer die
+  Erhaltung irrelevant. Konsequenz dokumentiert: Stock-Offsets niemals
+  als Schreibziele annehmen.
+
 ## 0.29.2 – 2026-12-11
 - **NEU: `tools/forensic_dump.py` — forensisches Gesamt-Image der NAND**
   (reine Read-Session, nicht-destruktiv). Komplette Kartierung des

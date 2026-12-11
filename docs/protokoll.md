@@ -202,6 +202,43 @@ Bad-Block-Liste; kann es sie nicht lesen, testet es alle Bloecke neu
 intern verschiedene Toshiba-Flash-Varianten zwangen den FW-Fix
 1.03→1.04; falsche Kombination zeigt „Flash Error!! Check&Change".
 
+### Icon-NAND-Karte (aus `D890UV_ICON_V101.CDI`, 32 Eintraege)
+
+`.CDI`-Eintraege: Name (NUL-terminiert, Space-Padding) + 4× u32
+{NAND-Adresse, Laenge, Offset in .CDD, Flag 0x10000}. Stock-Layout:
+
+| NAND | Datei | Laenge | Zweck |
+|---|---|---|---|
+| 0x040000 | anytone.bin | 0xA000 | **Startlogo Slot „Anytone Start up"** |
+| 0x04A000 | 序列号.bin (+ „选中"-Variante @0x56000) | 0xB400 | Menue/Seriennummer-Bitmaps |
+| 0x063000–0x0BE000 | p_g_call, digi_main_*, point_icon, all_call, BLACK_IMAG_GPS, IMAG_a020, black_point, APRS_REC_ALL_BLACK u. a. | — | UI-Bitmaps/Icons |
+| 0x0BF000 | UNICODE_ALL_12.bin | 0x180000 | Font 12px |
+| 0x23F000 | UNICODE_ALL_16.bin | 0x200000 | Font 16px |
+| 0x440000 | LATIN_UNICODE.bin | 0xE600 | Latin-Font |
+
+**Pixelformat (Stock-Logo verifiziert):** RGB565 little-endian,
+spalten-major, 160×128 px — Rendertest erzeugt das saubere AnyTone-Logo.
+Firmware verweist direkt auf `0x00040000` (Literal-Pool @0x08146224/…3c/…6c
+im Grafik-Subsystem 0x08146xxx–0x08149xxx) — der Bootloader/App laedt den
+Splash also genau von dort.
+
+**Verkäufer-Logo-Befund (2026-12-11):** Das Geraet traegt ein **komplett
+eigenes Icon-Paket** des Verkäufers — alle 32 Stock-Regionen unterscheiden
+sich auf Zufallsniveau (3–10 % Byte-Identitaet), d. h. nicht nur der Splash
+wurde ersetzt, sondern das Paket hat ein eigenes Layout/eigene Codierung.
+Konsequenzen:
+
+1. Die Stock-Offsets gelten fuer unser Geraet **nicht 1:1** — niemals
+   Stock-Offsets als Schreibziele annehmen (wir schreiben ohnehin nie dorthin).
+2. Die exakte Geometrie des Verkäufer-Splashs ist unbekannt — **aber
+   irrelevant fuer die Erhaltung**: der Forensik-Dump erfasst die Bytes
+   0x0–0x410000 vollstaendig, das Logo ist damit byte-exakt gesichert,
+   egal wie es codiert ist. (Renderversuche: `export/geraet-backups/
+   logo_stock_colmaj.png` = Stock ok; `dev0_*.png` = Geraet, bisher
+   nicht sauber dekodiert — vermutlich RLE/proprietaer.)
+3. CPS-Boot-Modi laut Programming Guide: Default / Custom Characters /
+   **Custom Picture** — der Splash des Verkäufers ist ein Custom Picture.
+
 ### Forensisches Gesamt-Image (`forensic_dump.py`, 2026-12-11)
 
 Komplette Kartierung 0x0–0x20000000 (1-MB-Grobscan + 64-KB-Verfeinerung
