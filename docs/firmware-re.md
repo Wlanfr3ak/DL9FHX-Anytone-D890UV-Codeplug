@@ -465,6 +465,70 @@ RadioIDs, `0x3780000` RX-Gruppen, `0x3a00000` Kontakt/DMR-Cache,
 4. **`mov.w rd, #modified-imm`** (ror-kodierte Byte-Muster — Regions!)
 5. **anchor+index** (Runtime-berechnet — Strings/Tabellen, nicht scanbar)
 
+## RE-10: Hotkey-/Settings-Dispatch komplett vermessen (2026-12-13)
+
+### Settings-Editor-Subsystem (Read↔Write-Spiegelung)
+
+| Funktion | Rolle |
+|---|---|
+| `FUN_08121614` | **Read-Dispatcher**: `DAT_2001ba4f` = Feld-ID → kopiert OptionalSettings-Feld (`0x20015xxx`) in Selektions-Slot `0x2001ba50` (103 Cases) |
+| `FUN_08122f40` | **Write-Back-Dispatcher** (Spiegelbild): Slot → Feld + Seiteneffekte — `FUN_0800da24(id)` Screen-Refresh, `FUN_080cb514(0x19)`, `FUN_080c9b1c`, `FUN_0810de78` (EEPROM-Commit-Gate `DAT_2000c221`) |
+| `FUN_08116f38` | **Text-Eingabe-Commit**: `&DAT_2001ba51` → Namens-Puffer (Längen 0x19/0x28/0x29/0x2d → Callsign ~45 B, Zonen-/Kontaktnamen 40 B, Custom-Text 41 B) |
+| `FUN_081175fc` | **Kanal-Feld-Write-Back**: Edit-Puffer `0x20013a24`, Commit `FUN_08019f20`, Event `0x207844` |
+
+### PF-/Hotkey-Dispatch — Mechanismus geknackt
+
+```
+DAT_200148f0..f4  = 5 PF-Key-Action-Slots (CPS-programmierte Action-Codes)
+DAT_200148e0      = Kontext-Struct (heisses Global, ~700 Referenzen;
+                    +0x10..0x14 = Action-Codes, +0x13 = 0x200148f3)
+```
+
+```c
+// Dispatcher in FUN_0800a960 (Zeilen ~833 ff.):
+iVar2 = FUN_081112c4(DAT_200148f3);   // Gate: Action ∈ {0x09,0x0c,0x12,0x2e}?
+if (iVar2 == 0)                        // Nicht-Nav-Klasse
+    (*(code**)(DAT_200148f3 * 4 + 0x20000c64))();   // Tabelle 1 (kurz)
+else                                   // Nav-Klasse
+    (*(code**)(DAT_200148f3 * 4 + 0x20000d68))();   // Tabelle 2 (lang)
+```
+
+- **`0x20000c64` / `0x20000d68`** = RAM-Funktionszeiger-Tabellen, je **65
+  Einträge** (Stride 4, 0x104 B), indiziert per **Action-Code** (0–0x41).
+- `FUN_081112c4` = Nav-Klassen-Gate `{0x09,0x0c,0x12,0x2e}` — wählt Tabelle.
+- `DAT_20014921–25` = gespiegelte Action-Slots (zweiter Press-Typ).
+- Direkte `blx 0x20000c64` / `blx 0x20000d68` Sites zeigen zusätzlich:
+  **die Firmware führt Code im RAM aus** (Thunks/IAP-Stubs — RAM-Ausführung
+  für Flash-Programmierpfade ist der wahrscheinliche Grund für das
+  RAM-residente Design).
+
+### Was für die Record-Jagd bedeutet
+
+- Action-Enum hat **65 Slots** (0x00–0x40); die Tabellen liegen in `.bss`
+  und werden zur Laufzeit befüllt.
+- **Befüllungs-Pfad offen**: keine Flash-Resident-Handler-Tabelle gefunden
+  (Odd-/Even-Scans, Pool-Scans, ADR-Scan alle negativ); Kandidat:
+  programmatischer Init aus einem `tbb/tbh`-Jump oder `.data`-Init mit
+  nicht-adressförmiger Kodierung — markiert als ungelöst.
+- CPS-HotKey-CSV speichert **Namen** („SMS“, „Zone“, „Radio Set“ …) —
+  die Name→Code-Abbildung steckt in der CPS-Dropdown-Reihenfolge = der
+  Reihenfolge der Action-Stringliste in der UI (String-Deskriptor-Tabelle
+  `0x815xxxx`, multilingual indiziert).
+
+### Weitere Knoten
+
+- `FUN_081127e8` = **Roaming-/Reset-Sequenz**: Timeout-Loop
+  (`DAT_2000f0d8`), dann Re-Init-Kette (`FUN_08029720` NAND,
+  `FUN_080294cc/29280/292c0`, `FUN_08113140`, `FUN_08014868`,
+  `FUN_08054740`, `FUN_08027208`) — läuft wenn `DAT_2000318b >
+  DAT_200149c9` (Roam-Kanalzähler > Max) → wahrscheinlich
+  „Next Roaming Zone"-Wrap oder Long-Press-Reset-Action.
+- `FUN_080c4cf8` = Zone-/Kanal-Busy-Prädikat (Record-Flags +0x08&3,
+  +0x3b<0 auf `0x2000bb58`/`0x2000bb5c` + Mode `0x2001257c`/`0x2000d9a3`).
+- `FUN_08058b84` = **Font-Glyph-Renderer**: `PTR_DAT_0814b510[state*0xb
+  + glyph]` + Parallel-Bytetabelle `0x814b630` — Stride 0xb pro
+  Font-Page (CJK-Rendering-Pfad).
+
 ## Offene Folgarbeit (priorisiert)
 
 1. ~~Testmodus-Entry~~ → gelöst in RE-3; offen nur physische Pin-Zuordnung

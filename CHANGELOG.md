@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.48.0 – 2026-12-13
+- **RE-10: Hotkey-/Settings-Dispatch komplett vermessen** (`docs/firmware-re.md`):
+  - Settings-Editor-Subsystem: `FUN_08121614` (Read-Dispatch, 103 Cases)
+    ↔ `FUN_08122f40` (Write-Back + Seiteneffekte: Screen-Refresh,
+    EEPROM-Commit); `FUN_08116f38` = Text-Input-Commit (Namenslängen
+    0x19/0x28/0x29/0x2d); `FUN_081175fc` = Kanal-Feld-Write-Back.
+  - **PF-/Hotkey-Dispatch geknackt**: `DAT_200148f0–f4` = 5 PF-Key-
+    Action-Slots → Action-Code (0–0x40) indexiert **RAM-Funktionszeiger-
+    Tabellen** `0x20000c64` (Tabelle 1) / `0x20000d68` (Tabelle 2),
+    je 65 Einträge; Gate `FUN_081112c4` {0x09,0x0c,0x12,0x2e} =
+    Nav-Klasse wählt Tabelle 2.
+  - **RAM-Code-Ausführung belegt**: direkte `blx 0x20000c64/0x20000d68`
+    — wahrscheinlich IAP-/Flash-Programmier-Thunks.
+  - `FUN_081127e8` = Roaming-Wrap/Reset-Sequenz; `FUN_080c4cf8` =
+    Busy-Prädikat; `FUN_08058b84` = Font-Glyph-Renderer (Stride 0xb).
+  - Offen dokumentiert: Befüllung der RAM-Tabellen (keine Flash-Const-
+    Tabelle auffindbar — vermutlich programmatischer Init-Pfad).
+
 ## 0.47.0 – 2026-12-13
 - **RE-9: Kanal-/Peripherie-Pfade + NAND-Region-Usage-Map**
   (`docs/firmware-re.md`, Artefakt `analysis/ghidra/nand-region-usage.txt`):
