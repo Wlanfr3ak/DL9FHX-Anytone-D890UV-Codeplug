@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.41.0 – 2026-12-13
+- **RE-3 abgeschlossen: Boot-Modus-Eintritt & Tastenmatrix decompiliert**
+  (`docs/firmware-re.md`, neuer Abschnitt):
+  - **Boot-Verteiler identifiziert**: `FUN_081326c8` läuft ~50 Init-Aufrufe;
+    eingebettete Mode-Prüfungen entern bei Kombi-Treffer modale Screen-
+    Schleifen und kehren nie zurück (die übrige Init entfällt dann).
+  - **Tasten-Hardware-Topologie vermessen**: Matrix = GPIOE-Pins 7–14 als
+    Zeilen-Treiber × GPIOC.4/GPIOB.1/GPIOB.2 als Spalten → 18 Positionen,
+    Tokens 1–10 (Ziffern) + 0xb–0x14 (Sonder); dedizierte Pins GPIOA.8/10/14
+    + GPIOE.2 (aktiv low; A.10 = PTT-Hauptverdacht). Hotkey-Callback-
+    Tabellen `0x20000c64` (kurz) / `0x20000d68` (lang) gefunden.
+  - **Sieben Power-on-Kombis firmware-verifiziert**: Matrix-Key + A.10 →
+    Screen-0x19/0x2f-Loops; A.10+E.2+A.14 → Screen-0x23-Loop; Chip-ID
+    `0x6060` → Screen-0x22; Flag-Gate → Screen-0x21; keyscan 0xc+A.8 →
+    Boot-Variante Screen 0x13.
+  - **Community-Kreuzcheck**: PTT+1→TEST MODE, PTT+PF1+PF2→Reset,
+    Orange+X→Update-Modi passen zu den gefundenen Kombos; USB-Kommando-Blob
+    `UU+ACTIVE/FACTORY/PROGRAM/UPDATE` bei `0x08144f06` (Parser iteriert
+    NUL-Token — zeigerlos, deshalb unsichtbar für Zeiger-Scans).
+  - Schlüsselfunktionen benannt: `FUN_080f4d08` Matrixscanner,
+    `FUN_0803a9c4` Key-Token-Produzent, `FUN_08115ab8` Haupt-Key-Task,
+    `FUN_0807a648` Screen-Setter, `FUN_0805dea8` Release-Warte,
+    `FUN_0805de40` Parameter-Flash-Write (Mode-0x19-Confirm).
+  - RAM-Karte um 8 Globals erweitert (Key-Queue, Hotkey-Tabellen,
+    Update-/Boot-Flags); Peripherie-Map um GPIO-Ports, ADC, SPI, USART,
+    GPDMA-Kanäle ergänzt.
+  - Nebenbefund: movw/movt-Decoder-Bug fix (Maske `0xFBFF`→`0xFBF0` ließ
+    nur imm4==0 durch) + BL-Layout-Korrektur (S:I1:I2 bei Bit 24/23/22) —
+    Python-Scans jetzt referenz-genau.
+
 ## 0.40.0 – 2026-12-12
 - **Firmware-RE-Vertiefung** (`docs/firmware-re.md`, neu) — Funktions-Level-
   Reverse-Engineering auf dem Ghidra-Projekt `D890UVFW`:

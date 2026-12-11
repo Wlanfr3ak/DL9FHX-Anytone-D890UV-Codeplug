@@ -57,7 +57,8 @@ wird vom Updater nie beschrieben (CDI: Update-Start `0x0800c000`).
   `FUN_0802a654`/`FUN_0802915c`/`FUN_0805b6f4`.
 
 Damit sind Testmodus-/Spezialscreen-Eintritte **prinzipiell** als Kombination
-von Screen-Mode + Tastensequenz auffindbar — interaktive Folgarbeit.
+von Screen-Mode + Tastensequenz auffindbar — aufgelöst in Abschnitt
+„RE-3: Boot-Modus-Eintritt & Tastenmatrix".
 
 ### 3. Peripherie-Registrierung vermessen
 
@@ -123,8 +124,23 @@ Display-Funktion nötig.
 | `0x20008780` | Zeiger auf Kanal-/Kontext-Struct (Felder +0x35/0x36/0x37, +8, +0x1a) |
 | `0x2001ae5c` | Timer/Timeout (10) |
 | `0x20025ed8` | Initial-SP (SRAM-Spitze) |
+| `0x20007cc0` | Key-Queue-Byte (Scanner → Dispatcher) |
+| `0x2001ae8f` | Key-Event-Flag (0 = Event pending, '\n' = idle) |
+| `0x20000c64` | Hotkey-Callback-Tabelle (kurz), indiziert via `DAT_200148f0–f4` |
+| `0x20000d68` | Hotkey-Callback-Tabelle (lang) |
+| `0x2000f075` | Boot-Varianten-Flag (Combo 0xc+PA8 → Screen 0x13 statt 0x12) |
+| `0x2001ad71` | Update-Mode-Selektor (1/2 via Combo 0xd/0xe+PA10) |
+| `0x2000d896` | Gate für Chip-Check-Modus 0x22 |
+| `0x20004ba0` | Screen-Event-Pending (-1/0/0x80000000) |
 
-Peripherie: TIM1/2/3/4/5/8/15/16/17 (+Secure-Aliase `0x5xxxxxxx`).
+Peripherie: TIM1/2/3/4/5/8/15/16/17 (+Secure-Aliase `0x5xxxxxxx`);
+GPIOA `0x42020000` (dediz. Keys 8/10/14), GPIOB `0x42020400` (Matrix-Spalten
+1/2), GPIOC `0x42020800` (Matrix-Spalte 4), GPIOE `0x42021000`
+(Matrix-Zeilen 7–14 + Pin 2 dediziert), ADC `0x42028000` (27 Refs),
+SPI1 `0x40013000` / SPI2 `0x40003800`, USART1 `0x40013800` / USART2
+`0x40004400` / UART4 `0x40004c00`, GPDMA-Kanalstrukturen
+`0x40020150`–`0x400207d0` (14×, Stride 0x80), Peripherieblöcke
+`0x46002000`/`0x46007800`/`0x46020c00` (Chip-Reg — 0x6060 = ID-Check).
 
 ## Referenzierte UI-Features (zusätzlich zu firmware-internals.md)
 
@@ -139,11 +155,98 @@ Anzeige), APRS-Statusfelder `SQTHV1A:` / `AHU:`, türkische Menüs
 Hauptmenü-Engine), `FUN_0809ada4` (138), `FUN_0808f550` (107),
 `FUN_080a1878` (94), `FUN_080a72fc` (52). Decompiles: `ghidra-out/fw/engine_*.txt`.
 
+## RE-3: Boot-Modus-Eintritt & Tastenmatrix (2026-12-13)
+
+Der Mechanismus, wie Power-on-Tastenkombis in Spezialmodi führen, ist jetzt
+**vollständig decompiliert**. Architektur:
+
+### Boot-Modus-Verteiler
+
+`FUN_081326c8` ist die zentrale App-Init-Sequenz (~50 sequentielle
+Init-/Task-Aufrufe). Eingebettet sind **Mode-Eintritts-Prüfungen**: Jede
+prüft ihre Bedingung; trifft sie zu, enterte sie eine **modale
+Screen-Schleife** (`while (DAT_20004b98 == X) { Tasten in Dispatcher
+einspeisen }`) und kehrt nie zurück — die nachfolgenden Inits laufen dann
+nicht. Trifft keine zu, läuft die Sequenz bis zum Normalbetrieb durch.
+
+### Tasten-Hardware-Topologie (vermessen)
+
+**`FUN_080f4d08`** = Boot-Zeit-Matrixscanner (entprellt, liest 2× mit 100-Tick-Pause):
+
+| Zeilen-Treiber (Output, aktiv low) | Spalten-Eingänge |
+|---|---|
+| **GPIOE** `0x42021000` Pins 7–14 (`0x80`…`0x4000`) | GPIOC.4 (`0x42020800+0x10`), GPIOB.1 (`0x42020400+0x2`), GPIOB.2 (`+0x4`) |
+
+18 Matrix-Positionen → Tokens: Ziffern **1–10**, Sonder **0xb, 0xc, 0xd,
+0xe, 0xf, 0x10, 0x13, 0x14**. Im Dispatcher: `0xf/0x10` = Up/Down
+(Kanalwechsel), `0x13/0x14` + `0x15/0x16/0x17` dispatchen über die
+**Hotkey-Callback-Tabelle `0x20000c64`** (kurz) / `0x20000d68` (lang) —
+das sind die programmierbaren PF-Tasten.
+
+**Dedizierte Pins** (aktiv low, nicht Matrix): GPIOA.8 (`0x100`),
+GPIOA.10 (`0x400`), GPIOA.14 (`0x4000`), GPIOE.2 (`0x4`) — Kandidaten für
+PTT / PF-Tasten / Orange-Key (physische Zuordnung empirisch zu
+verifizieren; GPIOA.10 ist der wahrscheinlichste PTT-Kandidat, da alle
+Community-dokumentierten PTT-Kombos darauf aufsetzen).
+
+### Gefundene Power-on-Kombis (Firmware-verifiziert)
+
+| Prüfung in | Bedingung | Ergebnis |
+|---|---|---|
+| `FUN_08013738` | keyscan == **0xb** && GPIOA.10 == 0 (2×, entprellt) | **Screen-0x19-Modalschleife** (`FUN_08026128`) — Testmodus-Verdacht (s. u.) |
+| `FUN_08013794` | keyscan == **0xc** && GPIOA.8 == 0 (2×) | Flag `DAT_2000f075` = 1 → Init wählt Screen **0x13** statt 0x12 (Boot-Variante) |
+| `FUN_08013cc4` | keyscan == **0xd** && GPIOA.10 == 0 | `DAT_2001ad71` = **1** + Screen **0x2f** + Warte-auf-Loslassen — Update-Mode 1 |
+| `FUN_08013cc4` | keyscan == **0xe** && GPIOA.10 == 0 | `DAT_2001ad71` = **2** + Screen **0x2f** — Update-Mode 2 |
+| `FUN_08015dd8` | GPIOA.10 && GPIOE.2 && GPIOA.14 alle 0 (kein Matrix-Key) | Zweig a: `DAT_200151b1` → `FUN_0805dea8` (Screen 0x1b, Release-Warte) / Zweig b: `DAT_200149ca` → **Screen-0x23-Modalschleife** — 3-Tasten-Kombo (Reset-Verdacht) |
+| `FUN_080137f4` | Register-Read via `0x46007800` == **`0x6060`** | **Screen-0x22-Modalschleife** — Chip-Present/Eigenmodus (kein Tastenpfad) |
+| `FUN_0801392c` | RAM-Flags `DAT_200148e7` && `DAT_20013262` | **Screen-0x21-Modalschleife** (vorzeitiges Flag, Quelle offen) |
+
+### Modal-Loop-Muster (alle gleich)
+
+```
+_DAT_20003088 = 0 / _DAT_2000c248 = 0xffff / _DAT_20004ba0 = -1
+FUN_0807a648(<screen>)                    // Screen-Mode setzen
+while (DAT_20004b98 == <screen>) {
+    FUN_080be174()                        // auf Tasten-Event warten
+    DAT_20002a88 = DAT_20007cc0           // Key-Token aus Queue
+    FUN_0800a960()                        // zentraler Dispatcher
+}
+```
+
+Schlüsselfunktionen: `FUN_0803a9c4` = Key-Token-Produzent (Queue
+`FUN_080b351c` → `DAT_20007cc0`), `FUN_080be174` = Key-Event-Warte,
+`FUN_0807a648` = Screen-Mode-Setter, `FUN_08115ab8` = **Haupt-Key-Task**
+(Endlosschleife: Token holen → Dispatcher; 0x18/0x19/0x1e/0x1f abgefangen),
+`FUN_0805dea8` = „Alle Tasten loslassen"-Warte (Screen 0x1b),
+`FUN_0805de40` = Parameter-Flash-Write (Mode-0x19-Confirm!).
+
+### Verifikation gegen Community-Wissen
+
+Extern dokumentierte D890UV/Familie-Kombis (edvoncken.net — **am D890UV
+durchgeführt**, pc5e.nl-Cheatsheet 868/878):
+
+- **PTT+1 → TEST MODE** (Band-Plan „00000" einstellen): passt auf
+  `FUN_08013738`, wenn Token `0xb` der Taste „1" entspricht — plausibel,
+  da `0xb` im Dispatcher auf Hauptscreens als Ziffern-/Eingabetaste
+  behandelt wird; Screen 0x19's Confirm-Pfad (`FUN_0805de40`) schreibt in
+  den Parameter-Flash-Block `0x0814a1c4` ≙ „Mode speichern".
+- **PTT+PF1+PF2 → Factory-Reset**: passt auf `FUN_08015dd8` (3 dedizierte
+  Pins low ohne Matrix-Key).
+- **Orange+X / PTT+PF2 → Update-/Icon-Modi**: passen auf `FUN_08013cc4`
+  (`DAT_2001ad71` 1 vs 2 — zwei Update-Varianten).
+- **Seriell `FACTORY`** (auf D878 falsch geschrieben `FALTORY`): Im D890UV-
+  Image liegt der Kommando-Blob `UU+ACTIVE\x00FACTORY\x00PROGRAM\x00UPDATE`
+  bei `0x08144f06` — Parser iteriert NUL-separierte Tokens vom
+  Blob-Anker `0x08144ea1` (keine Einzelzeiger — deshalb unsichtbar für
+  Zeiger-Scans).
+
+Offen daran: physische Zuordnung GPIOA.8/10/14 + GPIOE.2 → PTT/PF/Orange
+(endgültig nur am Gerät); Writer von `DAT_200148e7` (0x21-Gate).
+
 ## Offene Folgarbeit (priorisiert)
 
-1. **Testmodus-Entry**: Display-Funktionen der Test-Screens über
-   Screen-Mode-Verfolgung im Dispatcher; Tastensequenz rekonstruieren
-   (interaktives Ghidra empfohlen — Projekt steht).
+1. ~~Testmodus-Entry~~ → gelöst in RE-3 (s. oben); offen nur physische
+   Pin-Zuordnung + `DAT_200148e7`-Writer.
 2. **AT-Parser**: Zeigertabellen in `0x814xxxx` dekodieren (Stride/Einträge)
    → Kommando→Handler-Map; Sites der 306 Keys aus `report.txt`.
 3. **Recording-Pfad**: Speex-Encoder-Callchain (Codebook-Keys → rufende
