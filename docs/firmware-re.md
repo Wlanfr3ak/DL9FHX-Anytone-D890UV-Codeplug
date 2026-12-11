@@ -243,12 +243,58 @@ durchgeführt**, pc5e.nl-Cheatsheet 868/878):
 Offen daran: physische Zuordnung GPIOA.8/10/14 + GPIOE.2 → PTT/PF/Orange
 (endgültig nur am Gerät); Writer von `DAT_200148e7` (0x21-Gate).
 
+## RE-4: Kommando-/Tabellen-Architektur `0x814xxxx` (2026-12-13)
+
+### Regionsatlas `0x08140000`–`0x08150000`
+
+| Bereich | Inhalt |
+|---|---|
+| `0x1403d8`–`0x1416b0` | **Mega-Deskriptor: 1.206 LE32-Einträge** → UTF-16-Optionstexte in `0x817axxx` + Binärdaten in `0x814dxxx`. Nutzt **Suffix-Sharing**: Einträge zeigen mitten in Strings (`"ff"` liegt in `"Off"`, `"t Roaming"` in `"...t Roaming"`) — platzsparende String-Teilung |
+| `0x141800`–`0x145000` | Binärzone (u. a. `Contact1`-Templates, `$CFGSYS`-NMEA-Fragment) |
+| `0x144c00`–`0x144f40` | **Seriell/USB-Kommando-Blob**: GPRMC-Testframe (Xiamen-Koordinaten), `UU+ACTIVE`, `FACTORY`, `PROGRAM`, `UPDATE`, `CHECK 4G BLOCK FOR VALID` — Anker `0x08144ea1` über Record-Feld [5] der 56-B-Records |
+| `0x145000`–`0x146000` | UI-Deskriptor-Arrays (`Zone 1`-Strings) |
+| `0x146400`–`0x149800` | Binärzone |
+| `0x149800`–`0x14cc00` | Große Deskriptor-Arrays (Menü-System, ~200+ Einträge je Block) |
+| `0x14cc00`–`0x14d800` | Binärzone |
+| `0x14d800`–`0x14f000` | Weitere Deskriptor-Arrays |
+| `0x14f600`–`0x14f798` | **7 Records à 56 B** (14×u32): `{tpl_str, bin_tbl, font_a, font_b, descr_tbl, anchor, ?, title_str, scale_fp, param, -1/0, f1, flags, f2}` — Suffix-Sharing-Titel wie `"Edit State"`/`"Input St"`/`"Send St"` → **Input-Screen-Deskriptoren** (Felder [8]/[9] = Fixed-Point-Skalen 0x2000/0x1333/0x666 ≈ 0.25/0.15/0.05) |
+
+### BT-/AT-Kommando-Vokabular (komplett extrahiert)
+
+Blob `0x0813dd98`–`0x0813de9e` — Header-Records `80 08 <u16>` ×6 (Offsets
+0x0288/0x0290/0x0298/0x0500/0x0508/0x0510), dann 30 NUL-Token:
+
+**Queries:** `AGHF?` `CONN?` `LENAME?` `PIN?` `VER?`
+**Kommandos:** `AUDIO=0/1` `DISC=000000000000` `MICEN=0/1` `SPKEN=0/1`
+`LENAME=` `CONN=` `HFDISCOVER=1` `LESCAN=2` `MICGAIN=` `NSSUPPRESS=`
+`NSAGGRESS=` `PTTLPMT=` `SCAN=1` `ADATA=01,` `AGHF=0/1` `DNAME=` `PIN=`
+`SPKGAIN=` `ATEST=1` `LEDISC=000000000000`
+**Reply-Präfixe:** `+DATA:` `+ADATA:` · Konstante `0507091113` (PIN/Passkey?)
+
+Neue Klarstellung zu früheren Annahmen: das ist die **BT-Modul-DSP- und
+HFP-Ansteuerung** (Noise-Suppression `NSSUPPRESS`/`NSAGGRESS`, Mic/Speaker
+`MICGAIN`/`SPKGAIN`/`MICEN`/`SPKEN`, LE-Scan `LESCAN`/`LEDISC`, HF-Profil
+`AGHF`/`HFDISCOVER`, `PTTLPMT` = PTT-Limit/Loop-Test?). `ATEST`/`SCAN` sind
+Test-Einstiege.
+
+### Zugriffsmodell — warum der Parser so schwer zu fassen ist
+
+Die Kommando-Strings werden **in keiner Kodierung referenziert** (kein
+LE32-Zeiger, kein movw/movt-Immediate, keine u16/u32-Delta-Tabelle):
+entweder Iteration vom Blob-Anker oder initiales Kopieren nach RAM.
+Dasselbe Muster wie Totzone + Serial-Blob → **AnyTone referenziert
+Ressourcen-Blobs systematisch per Anker + Laufindex**, nicht per
+Einzeltabelle. Für die Handler-Map ist der nächste Schritt: UART-RX-Task
+finden (USART2 `0x40004400` ×12 / UART4 `0x40004c00` ×13 / USART1
+`0x40013800` ×8 — BT wahrscheinlich UART4) oder empirisch am Gerät ein
+AT-Kommando senden und Antwort beobachten.
+
 ## Offene Folgarbeit (priorisiert)
 
 1. ~~Testmodus-Entry~~ → gelöst in RE-3 (s. oben); offen nur physische
    Pin-Zuordnung + `DAT_200148e7`-Writer.
-2. **AT-Parser**: Zeigertabellen in `0x814xxxx` dekodieren (Stride/Einträge)
-   → Kommando→Handler-Map; Sites der 306 Keys aus `report.txt`.
+2. ~~AT-Parser~~ → Vokabular + Struktur dekodiert (RE-4); **Handler-
+   Dispatch** braucht UART-RX-Task-Verfolgung oder Gerät.
 3. **Recording-Pfad**: Speex-Encoder-Callchain (Codebook-Keys → rufende
    Funktionen) + NAND-Region-Verdacht (empirisch mit Gerät).
 4. **Satelliten-Propagator**: TLE-Zeilen haben fixe 69-Zeichen-Stride —

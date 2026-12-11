@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.42.0 – 2026-12-13
+- **RE-4: Kommando-/Tabellen-Architektur `0x814xxxx` dekodiert**
+  (`docs/firmware-re.md`, neuer Abschnitt):
+  - **Regionsatlas `0x08140000`–`0x08150000`**: Mega-Deskriptor mit 1.206
+    Einträgen (UTF-16-Optionstexte mit **Suffix-Sharing** — Einträge zeigen
+    mitten in Strings, `"ff"` teilt sich `"Off"`); UI-Deskriptor-Arrays;
+    7×56-B-Input-Screen-Records mit Fixed-Point-Skalen;
+    Serial-Kommando-Blob (GPRMC-Testframe, `UU+ACTIVE`/`FACTORY`/`PROGRAM`/
+    `UPDATE`).
+  - **BT-/AT-Vokabular komplett extrahiert** (Blob `0x0813dd98`, 30 Token):
+    Queries `AGHF?`/`CONN?`/`LENAME?`/`PIN?`/`VER?`; Kommandos
+    `MICGAIN`/`SPKGAIN`/`MICEN`/`SPKEN`/`NSSUPPRESS`/`NSAGGRESS`
+    (BT-Modul-DSP!), `AUDIO`, `CONN`, `LENAME`, `DNAME`, `PIN`, `DISC`,
+    `HFDISCOVER`, `LESCAN`, `LEDISC`, `SCAN`, `ATEST`, `PTTLPMT`, `ADATA`;
+    Reply-Präfixe `+DATA:`/`+ADATA:`.
+  - **Zugriffsmodell verallgemeinert**: Ressourcen-Blobs werden per
+    Anker + Laufindex iteriert — kein Zeiger, kein Immediate, keine
+    Delta-Tabelle (dasselbe Muster wie Totzone); Handler-Dispatch braucht
+    UART-RX-Task oder Gerät.
+  - Pseudo-Treffer ausgeschlossen: Literal-Pool-„Refs" bei `0x1987xx`
+    erwiesen sich als Double-Konstanten in Math-Funktionen.
+
 ## 0.41.0 – 2026-12-13
 - **RE-3 abgeschlossen: Boot-Modus-Eintritt & Tastenmatrix decompiliert**
   (`docs/firmware-re.md`, neuer Abschnitt):
