@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.29.5 – 2026-12-12
+- **WiMo-Boot-Logo identifiziert und pixel-perfekt dekodiert** — der
+  eigentliche Boot-Splash liegt bei **NAND 0x000000** (nicht 0x40000),
+  Nutzdaten 0x0–0x9000 (36864 B): RGB565 big-endian, row-major, 128×144 px
+  gespeichert, transponiert dargestellt als 144×128 px. Inhalt: IC/Chip-
+  Umriss mit Anschlusspins oben+unten, „WiMo" mittig, Pin-1-Marker — das
+  WiMo-Firmenlogo, exakt wie vom Nutzer beschrieben. Pixel: Schwarz/Weiss
+  mit AA-Grauwerten (32 Werte) — RGB565-Graustufen, nicht 1bpp.
+  Renders: wimo_logo_final.png / wimo_logo_1x.png. Fundmethode:
+  Kontaktbogen der ganzen Icon-Region im Seller-Format.
+- **Korrektur** (docs/protokoll.md): die 0x40000-Literals in der FW laden
+  NICHT das Boot-Logo. Die Galaxie @0x3B400–0x46400 (128×176) wird auf
+  dem Geraet nie angezeigt (User-bestaetigt) — Hypothese: Standby-BK-
+  Picture des Seller-Pakets, deaktiviert/ungenutzt.
+
 ## 0.29.4 – 2026-12-11
 - **Forensik-Image publiziert**: komplettes NAND-Image (42,7 MB) als
   Release-Asset `D890UV_forensic-nand-dump_2026-12-11_fw1.04.img` an

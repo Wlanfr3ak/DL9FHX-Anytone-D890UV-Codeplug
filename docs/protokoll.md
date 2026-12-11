@@ -149,18 +149,18 @@ Verwaltung) und gilt unabhaengig von der Firmware.
    LocalInfo erasen/rewriten) — Port ohne END schliessen, Power-Cycle.
 6. **Boot-Logo / UI-Grafik niemals anfassen** (Verkäufer-Logo muss
    erhalten bleiben): Startlogo + UI-Bitmaps + Fonts liegen in eigenen
-   NAND-Regionen im unteren logischen Raum (`anytone.bin` → `0x00040000`,
-   Fonts darumherum — `.CDI`-Zieladressen), beschreibbar nur im
-   dedizierten UPDATE-MODE (PTT+**PF2**, Display „UPDATE MODE") via CPS →
-   Tool → „Firmware and Icon Update". Korrektur zur Erstannahme: es ist
-   **derselbe NAND-Chip** wie der Codeplug (AesApp-Bootscreen-Doku: der
-   „Checking Flash"-Selbsttest erasesst im Fehlerfall Codeplug **und**
-   Icons/Fonts/Logo **und** Kalibrierung), aber in Regionen, die weder
-   die CPS im Normalmodus noch unsere Pipeline je adressieren. Solange
-   wir UPDATE-MODE nie betreten, ist das Logo strukturell sicher — und
-   seit dem Forensik-Dump (`forensic_dump.py`) sind seine Bytes
-   zusaetzlich **gesichert** (Geraet @0x40000 enthaelt echte Bitmap-
-   Daten, abweichend vom Stock-`anytone.bin` = Verkäufer-Logo).
+   NAND-Regionen im unteren logischen Raum (Boot-Logo @`0x0`, Stock-
+   Splash-Slot `0x00040000`, Fonts darumherum — `.CDI`-Zieladressen),
+   beschreibbar nur im dedizierten UPDATE-MODE (PTT+**PF2**, Display
+   „UPDATE MODE") via CPS → Tool → „Firmware and Icon Update".
+   Korrektur zur Erstannahme: es ist **derselbe NAND-Chip** wie der
+   Codeplug (AesApp-Bootscreen-Doku: der „Checking Flash"-Selbsttest
+   erasesst im Fehlerfall Codeplug **und** Icons/Fonts/Logo **und**
+   Kalibrierung), aber in Regionen, die weder die CPS im Normalmodus
+   noch unsere Pipeline je adressieren. Solange wir UPDATE-MODE nie
+   betreten, ist das Logo strukturell sicher — und seit dem Forensik-
+   Dump (`forensic_dump.py`) sind seine Bytes zusaetzlich **gesichert**
+   (WiMo-Logo @`0x0` pixel-perfekt dekodiert, s. unten).
 
 ### Icon-Paket-Format (aus `D890UV_ICON_V101.*` analysiert)
 
@@ -236,23 +236,39 @@ Konsequenzen:
    Tool → „Boot Image"; zusaetzlich „CH Background" (Standby-BK Picture)
    = eigenes Hintergrundbild im Normalbetrieb.
 
-**Verkäufer-Bild DEKODIERT (2026-12-11, Geraet von WiMo):**
+**WiMo-Boot-Logo IDENTIFIZIERT (2026-12-12, pixel-perfekt):**
 
-- Blob @`0x40000`, Laenge exakt **25600 B** (danach FF-Padding bis 0x48000)
-- Format: **RGB565 BIG-ENDIAN, row-major, 128×100 px** (im Gegensatz zum
-  Stock-Paket: RGB565 little-endian, spalten-major, 160×128 — WiMo nutzte
-  offenbar eine andere Konvertierungs-Pipeline; Autokorrelation delta=128
-  beweist die Zeilenbreite, BE liefert saubere Farben, LE noise)
-- Inhalt: fotografische Weltraum/Galaxie-Grafik (dunkles Sternenfeld
-  links, cyan/tefarbener Nebel + goldene Spiralstruktur rechts), kein
-  Text im Bitmap — ein etwaiger „WiMo"-Schriftzug ist nicht Teil des
-  Bildes; Boot-Text kann firmware-seitig eingeblendet werden
-- Render: `export/geraet-backups/wimo_be_sharp.png`
-- Rest der Seller-Region (0x48000+): eigene UI-Bitmaps (farbige
-  Pill-Buttons mit Glyphen, ~32px-Kacheln) + Font-Daten — Render:
-  `wimo_region_tiles.png`, `wimo_ui_zoom.png`
-- Visueller Endabgleich mit dem realen Boot-Screen: ausstehend (User
-  power-cyclet das Geraet und vergleicht)
+- **NAND-Adresse `0x000000`** (nicht `0x40000`!), Nutzdaten `0x0`–`0x9000`
+  (36864 B), danach Null-Padding bis `0xA000` (ab dort naechstes
+  Paket-Element)
+- Format: **RGB565 big-endian**, row-major, Zeilenbreite 128 px ×
+  144 Zeilen; die Anzeige-Orientierung ist **transponiert** (im Speicher
+  um 90° verdreht) → dargestellt **144×128 px** auf dem 240×320-LCD
+- Pixel: Schwarz/Weiss mit **Anti-Aliasing-Grauwerten** an den Kanten
+  (32 distinct Werte: 14964× schwarz, 2108× weiss, Rest AA-Graustufen)
+  — also kein 1bpp-Monochrom, sondern RGB565-Graustufen
+- Inhalt: IC/Chip-Umriss mit Anschlusspins oben+unten, **„WiMo" mittig**,
+  Pin-1-Marker-Dreieck links unten — exakt die Nutzer-Beschreibung,
+  das WiMo-Firmenlogo. Renders: `export/geraet-backups/wimo_logo_final.png`
+  (4×), `wimo_logo_1x.png` (1:1)
+- Boot-Ablauf (FW-Strings @`0x0816ef68/96` + User-Beobachtung):
+  „Booting…/Please Wait!"-Textscreen → **WiMo-Logo von NAND `0x0`** →
+  Normalbetrieb
+- Fundmethode: Kontaktbogen der kompletten Icon-Region (0x0–0x460000)
+  im Seller-Pipeline-Format (BE row-major, Breite 128) — das Logo steht
+  am ersten Byte des NAND und war in allen Einzelblob-Scans unsichtbar,
+  weil es ausserhalb der angenommenen Splash-Geometrie/Slots liegt
+
+**Korrektur zur Erstannahme:** die `0x40000`-Literals in der FW laden
+NICHT das Boot-Logo. Die dort liegende **Galaxie** @`0x3B400`–`0x46400`
+(128×176 px, RGB565 BE row-major; Sternenfeld + cyan/tefarbener Nebel +
+goldene Spirale — `wimo_be_sharp.png`) wird auf dem Geraet **nie
+angezeigt** (User-bestaetigt). Hypothese: „CH Background"/Standby-BK-
+Picture aus dem Seller-Paket, im Normalbetrieb deaktiviert/ungenutzt.
+Der Stock-`anytone.bin`-Splash @`0x40000` (RGB565 LE, spalten-major,
+160×128) stammt aus dem Stock-Paket — auf unserem Geraet liegt dort die
+Galaxie des Sellers. Rest der Seller-Region: eigene UI-Bitmaps (farbige
+Pill-Buttons) + Font-Daten (`wimo_region_tiles.png`, `wimo_ui_zoom.png`).
 
 ### Forensisches Gesamt-Image (`forensic_dump.py`, 2026-12-11)
 
