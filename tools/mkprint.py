@@ -58,7 +58,11 @@ def main():
     # Nur die wirklich im Codeplug gelandeten Kanaele (Display-Namen!) -
     # inkl. der build-Limits (naechste zuerst je Dienst, wie cpsgen.py)
     import yaml
-    cfg = yaml.safe_load(open(ROOT/"config/codeplug-nz.yaml", encoding="utf-8"))
+    sys.path.insert(0, str(Path(__file__).parent))
+    from cpsgen import _resolve_env_refs, _load_dotenv
+    cfg = _resolve_env_refs(
+        yaml.safe_load(open(ROOT/"config/codeplug-nz.yaml", encoding="utf-8")),
+        _load_dotenv())
     cand = [e for e in cand if e["id"] in sel]
     for svc, mx in (cfg.get("limits") or {}).items():
         es = sorted((e for e in cand if e["service"] == svc),

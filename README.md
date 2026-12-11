@@ -124,7 +124,14 @@ inkl. Pflicht-Backup vor jedem Schreibzugriff.
 ```bash
 pip install -r tools/requirements.txt   # Python >= 3.10
 # requests, pyyaml, pyserial (+ windows-only: pywinauto, pygetwindow für cps_auto)
+cp .env.example .env                    # eigene Werte eintragen!
 ```
+
+**`.env` (gitignored, niemals committen):** Die committeten Configs
+enthalten Platzhalter (`env:DMR_ID`, `env:CALLSIGN`, `env:APRS_COMMENT`)
+statt echter persönlicher Daten — der Generator löst sie aus `.env`
+oder Umgebungsvariablen auf und bricht mit klarer Fehlermeldung ab,
+wenn sie fehlen. Ohne eigene Einträge läuft kein Build.
 
 ## Workflow
 

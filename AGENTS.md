@@ -65,10 +65,14 @@ Erstellung eines Codeplugs für das Anytone **D890UV** Funkgerät.
   `export/` inkl. Geräte-Backups, `Factory Config/`, fremde Codeplugs).
 - **Datensparsamkeit:** Keine personenbezogenen Daten, Verlinkungen
   oder Erwähnungen im Repo, soweit vermeidbar. Auf mögliche
-  Informationen dieser Art immer **hinweisen**. Bekannter, bewusst
-  akzeptierter Bestand: Rufzeichen im Repo-Namen/Import-Pfaden und die
-  eigene DMR-ID in `config/*/radio_ids` (Stand 2026-12: dort committed —
-  vom User bestätigt/zu entscheiden, ob künftig per `env:`-Referenz).
+  Informationen dieser Art immer **hinweisen**.
+- **Konkret (User-Entscheidung 2026-12-11):** Rufzeichen und DMR-ID
+  dürfen in **Doku** stehen, aber in **committeten Configs** nur als
+  Platzhalter `env:DMR_ID` / `env:CALLSIGN` / `env:APRS_COMMENT`
+  (aufgelöst aus `.env`/Umgebung; `.env` ist gitignored, Vorlage:
+  `.env.example`). Andere Nutzer müssen ihre eigenen Werte eintragen.
+  Hinweis: In der Git-History stehen die echten Werte weiter (vor
+  v0.25.0) — eine History-Rewrite wurde nicht durchgeführt.
 
 ## Vorhandene Daten / Ausgangslage
 

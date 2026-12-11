@@ -17,3 +17,6 @@ AFUNDR-Codeplugs/
 Thumbs.db
 desktop.ini
 nul
+
+# Lokale Geheimnisse/Identitaeten (Vorlage: .env.example)
+.env

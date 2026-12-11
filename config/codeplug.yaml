@@ -61,8 +61,10 @@ limits:
 # DMR: Radio ID = CCS7/DMR-ID des Nutzers (aus der Amateurfunk-DMR-ID-Datenbank)
 # ----------------------------------------------------------------------------
 radio_ids:
-  - id: 2622581
-    name: "DL9FHX"
+  # Platzhalter: eigene Werte in .env eintragen (siehe .env.example),
+  # z. B. DMR_ID=2622xxx / CALLSIGN=DL9XXX — niemals echte IDs committen!
+  - id: "env:DMR_ID"
+    name: "env:CALLSIGN"
 
 # ----------------------------------------------------------------------------
 # DMR-Kontakte / Talkgroups -> DMRTalkGroups.CSV (+ DMRDigitalContactList.CSV)
@@ -342,14 +344,14 @@ radiosonde:
 # ----------------------------------------------------------------------------
 aprs:
   enabled: true
-  callsign: "DL9FHX"                 # "Your Call Sign"
+  callsign: "env:CALLSIGN"           # "Your Call Sign" (aus .env)
   ssid: 7                            # "Your SSID" (7 = portabel/handlich)
   freq_mhz: 144.800                  # Transmission Frequency (EU!)
   digi_path: "WIDE1-1"               # Digipeater Path
   symbol_table: "/"                  # APRS Symbol Table
   icon: ">"                          # Map Icon: ">" Auto, "<" mobil, "&" Gateway
   tocall: "APAT51"                   # Geraete-ID fuer aprs.fi (AnyTone)
-  comment: "DL9FHX D890UV"           # "Enter Your Sending Text" / Beacon-Text
+  comment: "env:APRS_COMMENT"        # Beacon-Text (aus .env)
   manual_tx_interval_s: 40           # Manual TX Interval[s]
   auto_tx_interval_s: 0              # 0 = kein Auto-Beacon (empfohlen)
   dmr_aprs_tg: 262994                # DMR-APRS-TG BrandMeister DL (falls genutzt)

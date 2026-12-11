@@ -1258,10 +1258,45 @@ def export_dir_for(args):
     return EXPORT_DIR / cp.stem
 
 
+def _load_dotenv():
+    """Liest ROOT/.env (KEY=VALUE je Zeile, gitignored) ohne externe
+    Dependency. Liefert dict; fehlende Datei -> {}."""
+    env = {}
+    p = ROOT / ".env"
+    if p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                env[k.strip()] = v.strip().strip('"').strip("'")
+    return env
+
+
+def _resolve_env_refs(node, env, path="config"):
+    """Ersetzt rekursiv Strings der Form 'env:KEY' durch den Wert aus
+    Umgebungsvariable oder .env. Fehlende Keys -> klarer Fehler.
+    Rein numerische Ergebnisse werden zu int (z. B. DMR-IDs)."""
+    if isinstance(node, dict):
+        return {k: _resolve_env_refs(v, env, f"{path}.{k}") for k, v in node.items()}
+    if isinstance(node, list):
+        return [_resolve_env_refs(v, env, f"{path}[]") for v in node]
+    if isinstance(node, str) and node.startswith("env:"):
+        key = node[4:]
+        val = os.environ.get(key) or env.get(key)
+        if val is None:
+            raise SystemExit(
+                f"Config-Platzhalter '{node}' ({path}) nicht aufgeloest: "
+                f"'{key}' weder als Umgebungsvariable noch in .env gesetzt. "
+                f"Vorlage: .env.example")
+        return int(val) if val.isdigit() else val
+    return node
+
+
 def load_config(args):
     cpath = config_path_for(args)
     if cpath.exists():
-        return yaml.safe_load(cpath.read_text(encoding="utf-8")) or {}
+        cfg = yaml.safe_load(cpath.read_text(encoding="utf-8")) or {}
+        return _resolve_env_refs(cfg, _load_dotenv())
     return {}
 
 

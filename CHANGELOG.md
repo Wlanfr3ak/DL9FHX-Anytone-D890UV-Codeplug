@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.25.0 – 2026-12-11
+- **Datensparsamkeit umgesetzt** (User-Entscheidung): persönliche Daten
+  (DMR-ID `radio_ids[].id`, Rufzeichen `radio_ids[].name` +
+  `aprs.callsign`, `aprs.comment`) sind in den committeten Configs
+  jetzt **Platzhalter** (`env:DMR_ID`, `env:CALLSIGN`, `env:APRS_COMMENT`).
+  Fremde Nutzer müssen eigene Werte eintragen — Copy-paste-Betrieb mit
+  fremder Identität ist ausgeschlossen.
+- **`env:`-Auflösung im Generator** (`cpsgen.py`): `load_config()`
+  ersetzt rekursiv `env:KEY`-Strings aus Umgebungsvariablen oder der
+  gitignorierten `.env` (einfacher KEY=VALUE-Parser, **keine** neue
+  Dependency — Regel 4). Numerische Werte werden zu `int` (DMR-IDs).
+  Fehlende Keys → Abbruch mit klarer Meldung inkl. Pfad im Config-Baum.
+  Verifiziert: Positivtest liefert echte Werte, Negativtest bricht
+  korrekt ab.
+- **`mkprint.py`** nutzt denselben Resolver (importiert aus cpsgen).
+- **`.env.example`** als committete Vorlage; `.env` in `.gitignore`.
+- README (Installation) + AGENTS.md Regel 5 dokumentieren den
+  Mechanismus; Hinweis, dass die echten Werte in der Git-History
+  verbleiben (keine Rewrite).
+- gh-CLI 2.106.1 installiert (Vorbereitung echte GitHub-Releases
+  gemäß Pflichtregel 3).
+
 ## 0.24.2 – 2026-12-11
 - **Pflichtregeln aus der User-Standard-AGENTS** (mixed-scripts) übernommen
   und auf das Projekt adaptiert:
