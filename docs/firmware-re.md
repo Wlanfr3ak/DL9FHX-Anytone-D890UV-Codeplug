@@ -418,6 +418,18 @@ geschriebenen Satelliten — die Werks-TLEs im Image sind nur Fallback.
 | `FUN_08017dec` | **Flash-Region-Validierer** (~110 Caller — generische CRC/Marker-Prüfung für alle Codeplug-Regionen). |
 | `FUN_0802bc58` | **Zentraler Flash-Reader** (~190 Caller — NAND-Read für alle Daten: Codeplug, Settings, TLEs). |
 
+## RE-8: Rätsel-Runde 2 — CJK-Fonts, UART-TX, Mode-Switch, Menü-Karte (2026-12-13)
+
+| Knoten | Lösung |
+|---|---|
+| `0x814a1c4`-„Vtable" | **Kein Code-Vtable** — Deskriptor mit Zeigern in `0x818xxxx`/`0x815xxxx` = **CJK-Zeichensatz-Daten** (Chinesisch 麜灊麝灋…, Koreanisch 쮼맠…). Volle CJK-Lokalisierung im Image; die 0x814xxxx-PTRARRAY-Zone referenziert teilweise Font-Tabellen. |
+| `FUN_0811ffa0` | **UART-TX-Service**: Semaphore-guarded (`FUN_080b3844`/`FUN_080b3964` auf Queue `0x20012660`), Byte-Loop via `FUN_081125ec`; Gate `DAT_2000a479==1 && DAT_2001c652==0`. `FUN_0805de40` sendet damit 7-B-Kommando-Bytes (Deskriptor-Ptrs = Font-Page-Kommandos an den Display-Controller). |
+| `FUN_0810b3b4` | **Mode-Switch-Handler**: SPI1-CS-Reset (`FUN_080cab48`) + Screen-0x1d-Render + DSP-Reconfig (`FUN_0800e760` unter `DAT_2001c652`-Flag) + `FUN_080e7b88`. SPI1 = Display-/RF-Chip-Pfad. |
+| `FUN_08121614` vollständig | **103 Cases = komplette Settings-Menü-Karte** (Index 0–0x91): jeder Case mappt Menü-Index → OptionalSettings-Feld `0x20015xxx` (+ `enum-map` via `FUN_08110160` vs. `val` direkt, 2×`txt`). Artefakt: `analysis/ghidra/menu-index-map.txt` — die Wert/Label-Enume für spätere Feld-Dekodierung. |
+
+**Korrektur zu RE-7**: `FUN_0805de40` schreibt keine Code-Vtable —
+`0x814a1c4`/`0x814a1cc` sind CJK-Font-Deskriptoren, versendet via UART-TX.
+
 ## Offene Folgarbeit (priorisiert)
 
 1. ~~Testmodus-Entry~~ → gelöst in RE-3; offen nur physische Pin-Zuordnung

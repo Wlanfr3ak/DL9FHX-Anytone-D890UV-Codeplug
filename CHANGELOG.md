@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.46.0 – 2026-12-13
+- **RE-8: Rätsel-Runde 2** (`docs/firmware-re.md`) + README-Doku-Liste ergänzt:
+  - `0x814a1c4` = **CJK-Font-Deskriptor** (KEIN Code-Vtable — Korrektur zu
+    RE-7): Ziele `0x818xxxx`/`0x815xxxx` = chinesische + koreanische
+    Zeichensatz-Daten → **volle CJK-Lokalisierung** im Image.
+  - `FUN_0811ffa0` = **UART-TX-Service** (semaphore-guarded Byte-Loop auf
+    Queue `0x20012660`); `FUN_0805de40` sendet damit 7-B-Font-Page-
+    Kommandos an den Display-Controller.
+  - `FUN_0810b3b4` = **Mode-Switch-Handler** (SPI1-CS-Reset + Screen-0x1d +
+    DSP-Reconfig) — SPI1 = Display-/RF-Pfad.
+  - `FUN_08121614` vollständig: **103 Cases = komplette Settings-Menü-
+    Karte** (Index 0–0x91 → Feld `0x20015xxx`, enum-map/val/txt typisiert);
+    Artefakt `analysis/ghidra/menu-index-map.txt`.
+
 ## 0.45.0 – 2026-12-13
 - **RE-7: Rätsel-Runde — 11 lose Knoten aufgelöst**
   (`docs/firmware-re.md`, neue Tabelle):

@@ -109,6 +109,8 @@ inkl. Pflicht-Backup vor jedem Schreibzugriff.
 │   ├── bandsperre.md         # Band/Mode-Codes, „Band Error"-Lösung
 │   ├── rdt-format.md         # .rdt-Reverse-Engineering (Felder, Offsets)
 │   ├── ghidra-re.md          # Ghidra-Befunde (Serializer, Versionslisten)
+│   ├── firmware-internals.md # FW-Image-Autopsie: Strings, Features, Architektur
+│   ├── firmware-re.md        # FW-Decompile-Serie RE-1..RE-7 (Boot, Menüs, AT, Speex, Orbit)
 │   ├── datenquellen.md       # Quellen & Datenqualität
 │   └── schema/               # CPS-CSV-Formatdoku je Dateigruppe
 ├── tools/
