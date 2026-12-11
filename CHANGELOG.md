@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.52.0 – 2026-12-14
+- **FW-1.03-Paket analysiert + Drei-Versionen-Diff**
+  (`docs/firmware-1.05-diff.md` erweitert, README-Tabelle 3-spaltig):
+  - Image 1.03 = 0x197da8 (kleinstes); Registry @0x0813efa8 —
+    **ID-Map 0x01–0x36 in allen drei Versionen identisch** (55 Records
+    inkl. Terminator): Action-Enum stabil seit 1.03; „Freq Step" war
+    schon in 1.03 als Code+String vorhanden, 1.04 schaltete nur das
+    CPS-Dropdown frei.
+  - Sprachen: tr schon in 1.03 (~410), ru erst in 1.05 — Sprach-Swap
+    eindeutig der 1.05 zugeordnet.
+  - 1.03→1.04 Feature-Strings: SubSpk In Tx, APRS/Nr Ver (Umbenennung
+    von „Aprs Board Ver"), Ack Delay, AM Step, Rep ID Limit,
+    Beacon 1–8, NOAA-Freqs ersetzen „Channel 1–10", Tippfix Moni CD→CC;
+    entfernt: „Last Pro Date", „TOT Tahmin", „Preciditing".
+  - Paket-Extras nur in 1.03: BT-FW `ET25_QXDZ_V1024.ufw` + OTA-APK,
+    User-Manual + Programming-Guide-PDF, WIN7/8-VCP-Treiber;
+    NR-Board V110 (1.04+: V112).
+  - Bootloader-Identität: 1.03↔1.04 nur ~37% (Umbau), 1.04↔1.05 ~70%;
+    Reset-Handler 0x0800c24d überall identisch; SCT3288-Hex und
+    Icon-V101 md5-identisch 1.03↔1.04.
+  - `docs/versionen.md`: 1.03-Zeile aktualisiert.
+
 ## 0.51.1 – 2026-12-14
 - **README**: prominente Firmware-Vergleichstabelle 1.04↔1.05
   (Image-Größen, Sprachen-Swap, Registry, Zeitzonen, +SPK,

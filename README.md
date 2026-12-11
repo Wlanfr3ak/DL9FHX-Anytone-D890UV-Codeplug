@@ -86,31 +86,31 @@ inkl. Pflicht-Backup vor jedem Schreibzugriff.
 - **Versionierung + Changelog-Pflicht** (`VERSION`, `CHANGELOG.md`),
   README/Tag-Pflege geregelt in `AGENTS.md`
 
-## Firmware-Vergleich: 1.04 ↔ 1.05
+## Firmware-Vergleich: 1.03 ↔ 1.04 ↔ 1.05
 
-Vollständiger Eigen-Diff der offiziellen Pakete in
+Vollständiger Eigen-Diff aller drei offiziellen Pakete in
 `docs/firmware-1.05-diff.md` (binär verifiziert, kein Vendor-Hörensagen).
 **Unser Gerät bleibt auf 1.04** – die Tabelle dient der Kenntnis:
 
-| Punkt | FW 1.04 (unser Stand) | FW 1.05 (2026-05-21) |
-|---|---|---|
-| MCU-Image (.CDD) | 1.674.504 B | 1.675.272 B (**+768 B**) |
-| Bootloader ≤ `0x0800c000` | – | ~70 % byte-identisch, Reset-Handler gleich (`0x0800c24d`) |
-| Action-Registry (Hotkeys) | `0x0813ffc4` | `0x081405a0` – **51 Records identisch**, keine neuen Aktionen (Record = `0x10` gilt weiter) |
-| **UI-Sprachen** | EN + Türkisch (+CJK) | EN + **Russisch** (+CJK) – Türkisch komplett entfernt (~758 Strings), Russisch neu (~700) |
-| Zeitzonen | UTC+ 18× / UTC− 13× | **+UTC+09:30, +10:30** (20/13) |
-| BT/AT-Kommandos | – | `+SPK:0`/`+SPK:1` neu (Speaker-Routing, BT03/KISS-Kontext) |
-| Undokumentierte Neuerungen | – | `Hytera SMS`/`Motorola SMS`, Freq-Steps 2.5K–4.095K, `Ch FontColor`, `TX Pow AGC`, `BOT/EOT 5Tone` |
-| Vendor-Fixes (Log) | – | 14 Punkte: XBand-Repeat-Audio, Online-Alert, DTMF auf VFO B, 2-Tone-Decoder (18,5 Hz), BT03-Mic, Airband-Scan-Speed, Digi-Monitor, KISS-TNC (APRSDroid), „Flash Error"-Fix; **Scan-Limit 50→100**; NR-Recovery PF1+PF3 |
-| Nicht lösbar laut Vendor | – | MMDVM-Duplex-Hold-Time-Race → Workaround `TXHang > 10` (Pi-Star/WPSD) |
-| Basisband / NR / BT-Modul | SCT `V3_01_01A6` · NR `V112` · BT `10024` | **identisch** (md5-verifiziert) |
-| Icon-Pack | V1.01 | V1.02 (+14 KiB) |
-| English-Label-Pflege | `Rx`/`Id`/`Cc` | normalisiert zu `RX`/`ID`/`CC` |
+| Punkt | FW 1.03 (2025-12-25) | **FW 1.04 (unser Stand)** | FW 1.05 (2026-05-21) |
+|---|---|---|---|
+| MCU-Image (.CDD) | 1.670.568 B | 1.674.504 B (+3.936) | 1.675.272 B (+768) |
+| Bootloader ≤ `0x0800c000` | ~37 % identisch zu 1.04 | – | ~70 % identisch zu 1.04; Reset-Handler **überall** `0x0800c24d` |
+| Action-Registry (Hotkeys) | `0x0813efa8` | `0x0813ffc4` | `0x081405a0` – **55 Records id-identisch in allen drei** (ids 0x01–0x36, Record = `0x10`) |
+| **UI-Sprachen** | EN + Türkisch | EN + Türkisch | EN + **Russisch** – Türkisch entfernt (~758), Russisch neu (~700) |
+| Zeitzonen | UTC+ 18 / UTC− 13 | = 1.03 | **+UTC+09:30, +10:30** (20/13) |
+| BT/AT-Kommandos | – | – | `+SPK:0`/`+SPK:1` neu (Speaker-Routing) |
+| Feature-Strings neu | – | `SubSpk In Tx`, `APRS/Nr Ver:`, `Ack Delay`, `AM Step`, `Rep ID Limit`, `Beacon 1–8`, NOAA-Freqs statt `Channel 1–10`, Tippfix `Moni CD`→`CC` | `Hytera/Motorola SMS`, Freq-Steps 2.5K–4.095K, `Ch FontColor`, `TX Pow AGC`, `BOT/EOT 5Tone` |
+| Vendor-Fixes (Log) | 8 Punkte (NOAA ins Hauptmenü, ARC4, MDC1200, TX-Preamble, Freq-Sync, Scanlist-CPS-Bug) | 12 Punkte (Freq-Step-Taste, APRS/Nr-Info, SubSpk-TX, „Last Call"-Callsign, UTC+0-Fix, NXDN-SMS-Delay, Repeater-Whitelist) | 14 Punkte (XBand-Audio, Online-Alert, DTMF-VFO-B, 2-Tone, BT03, Airband-Scan, Digi-Monitor, KISS-TNC, Flash-Error-Fix, **Scan 50→100**, NR-Recovery PF1+PF3; MMDVM-Hold-Time = nicht lösbar → `TXHang>10`) |
+| Basisband / NR / BT | SCT `V3_01_01A6` (md5-identisch) · NR **V110** · BT `10024` | NR **V112** | = 1.04 |
+| Icon-Pack | V1.01 | V1.01 (md5-identisch) | V1.02 (+14 KiB) |
+| Paket-Extras | **BT-UFW + OTA-APK, Manuals, VCP-Treiber** | – | – |
 
-Was **gleich** bleibt: Element-Interface/Protokoll, .CDI-Semantik
-(nur ≥ `0x0800c000` flashbar), Action-Enum, Record-Subsystem,
-Wire-Protokoll-Annahmen – unsere 1.04-RE-Artefakte
-(`analysis/ghidra/`) gelten strukturell auch für 1.05.
+Was **gleich** bleibt (alle drei): Element-Interface/Protokoll,
+.CDI-Semantik (nur ≥ `0x0800c000` flashbar), Action-Enum, Record-
+Subsystem, `.spi`-Modellstring „V100". Wichtig: „Freq Step" war als
+interner Code + String schon in 1.03 vorhanden — 1.04 hat ihn nur
+im CPS-Dropdown freigeschaltet.
 
 ## Verzeichnisstruktur
 
@@ -137,7 +137,7 @@ Wire-Protokoll-Annahmen – unsere 1.04-RE-Artefakte
 │   ├── ghidra-re.md          # Ghidra-Befunde (Serializer, Versionslisten)
 │   ├── firmware-internals.md # FW-Image-Autopsie: Strings, Features, Architektur
 │   ├── firmware-re.md        # FW-Decompile-Serie RE-1..RE-12 (Boot, Menüs, AT, Speex, Orbit, Protokoll)
-│   ├── firmware-1.05-diff.md # Paket-/Binär-Diff FW 1.04↔1.05 (Sprachen, Enum, Strings)
+│   ├── firmware-1.05-diff.md # Paket-/Binär-Diff FW 1.03↔1.04↔1.05 (Sprachen, Enum, Strings)
 │   ├── datenquellen.md       # Quellen & Datenqualität
 │   └── schema/               # CPS-CSV-Formatdoku je Dateigruppe
 ├── tools/
