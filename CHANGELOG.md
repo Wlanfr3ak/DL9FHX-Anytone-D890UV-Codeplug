@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.44.0 – 2026-12-13
+- **RE-6: Satelliten-Propagator komplett gelöst** (`docs/firmware-re.md`):
+  - **Callchain**: `FUN_0808f550` (Satelliten-Screen) → `FUN_08055b7c`
+    (Lazy-Once, `DAT_2001e58c`) → `FUN_08131344` (Treiber: **12 Slots ×
+    0x78-B-Records**) → `FUN_080d360c` (TLE-Loader: Region `0x4a80000`,
+    Fallback `0x4ac0000`, **Stride 0x200** — exakt die NAND-Regionen unseres
+    Keps-Codecs) → `FUN_08138890` (Solver, Newton tol 1e-6/1e-7).
+  - **Orbit-Mathe verifiziert via vldr.64-Scan**: `FUN_08138040` lädt
+    μ=398600 km³/s², ω⊕=6.300388 rad/Tag, ~1.5·J2=0.001623945;
+    `FUN_08138580` ω⊕=7.2921e-05 rad/s (ECEF, QTH aus `0x200097d8`/
+    `0x200098d0`); `FUN_08136970` GMST/Zeit (c=299792, 180/π);
+    `FUN_08132a48` LEO-Referenz 7539.82 km. libm: `FUN_0813a738`/`aa98`
+    (atan2), `FUN_0813ae70` (exp/log, log₂e=1.442695).
+  - **Werks-TLE-Format**: abgeflacht — 3 NUL-Strings `{tle1_tail, tle2,
+    name}` ohne `1 `/`2 `-Präfixe; zeigerlos (Anker+Iteration).
+  - **Ergebnis-RAM**: `0x2001f954` (12×0x1d0 Ergebnis-Structs + Pass-
+    Puffer 0x140); QTH-Flags `N`/`E`.
+  - **vldr.64-Scanner** neu in der RE-Toolbox (PC-relative Double-Läden).
+
 ## 0.43.0 – 2026-12-13
 - **RE-5: Recording-Pfad vermessen — Codec belegt, Engine-Entry offen**
   (`docs/firmware-re.md`, neuer Abschnitt):

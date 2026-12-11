@@ -352,6 +352,56 @@ korrekt `imm4<<12|i<<11|imm3<<8|imm8`) → korrigiert; `scan_refs.py` nutzte
 bereits das richtige Layout. Dadurch wurden Peripherie- + RAM-Konstanten
 erst sichtbar (`0x400xxxxx`, `0x20000c64`).
 
+## RE-6: Satelliten-Propagator — komplett gelöst (2026-12-13)
+
+### Callchain (callgraph-verifiziert)
+
+```
+FUN_0808f550 (Satelliten-Screen-Engine)
+  → FUN_08055b7c  (Lazy-Once: DAT_2001e58c&1 → einmalig)
+    → FUN_08131344 (Treiber: 12 Slots × 0x78-B-Records)
+      → FUN_080d360c (TLE-Loader)
+          FUN_08017dec(0x4a80000) || FUN_08017dec(0x4ac0000)  (Region-Check, Fallback)
+          FUN_0802bc58(region + slot*0x200, out, 0x78)        (Flash-Read)
+      → FUN_08138890(rec+0x00, rec+0x08, rec+0x21, out=slot*0x1d0+0x2001f954)  (Solver)
+        → FUN_08138040  (TLE→Bahnelemente)
+        → FUN_08136970  (Zeit/GMST; Caller: u. a. FUN_0807a120, FUN_0812fc4c, FUN_0812fef8)
+      → FUN_0800385a(out+0x90, 0x140)  (Pass/AOS-LOS-Puffer je Satellit)
+QTH: FUN_0803e150 liest _DAT_200097d8 (Lat,'N'-Flag) + _DAT_200098d0 (Lon,'E')
+  → FUN_08138580 (ECEF-Position des Standorts)
+```
+
+### Verifizierende Konstanten (vldr.64-Scan)
+
+| Funktion | Konstanten | Deutung |
+|---|---|---|
+| `FUN_08138040` | **398600.0** (μ km³/s²), **6.300388** (ω⊕ rad/Tag), 86400, deg→rad, **0.001623945 ≈ 1.5·J2** | Bahnelemente |
+| `FUN_08138580` | **7.292115854779528e-05** (ω⊕ rad/s), 40408302.6, 1000 | ECEF/Erdrotation |
+| `FUN_08136970` | 60/24/±7/±3, 2π, −π, **299792** (c km/s), 180/π | Zeit/Siderisch |
+| `FUN_08138890` | 1e-06, 1e-07 | Newton-Toleranzen (Kepler-Iter.) |
+| `FUN_08132a48` | **7539.8223684** (typ. LEO-Bahn km), π/2 | Sat-Helper |
+| libm | `FUN_0813a738` (π/2,π/4), `FUN_0813aa98` (±π/2,1.5), `FUN_0813ae70` (**log₂e**=1.442695, exp-Koeff.) | atan2/exp/log |
+
+### Werks-TLE-Format (Flash `0x813e07a`+)
+
+Abgeflachte TLEs — 3 NUL-Strings pro Satellit `{tle1_tail, tle2, name}`:
+`24205.09467381  .00012089  00000-0  73751-3 0  9990` +
+` 97.5730  79.3263 0208463 173.1784 187.2355 14.94070191361021` + `AO-91`.
+Zeilen-Präfixe `1 `/`2 ` entfallen (implizit). **Zeigerlos** — Verzehr per
+Anker + String-Iteration (AnyTone-Muster). NAND-Records (0x78 B, Stride
+0x200, Regionen `0x4a80000`/`0x4ac0000`) = die vom Codeplug-Codec
+geschriebenen Satelliten — die Werks-TLEs im Image sind nur Fallback.
+
+### Ergebnis-RAM
+
+| Adresse | Inhalt |
+|---|---|
+| `0x2001f954` | 12×0x1d0 Propagator-Ergebnis-Structs (Position/Pass) |
+| `0x2001f9b4`+ | kopierter Kopf: 2×u32 + 4×u8 + 2×u16 + u32 + 2×u8 + u16 |
+| `0x2001e58c` | Bit0: Propagator schon gelaufen (Lazy-Flag) |
+| `0x200097d8`/`0x200098d0` | QTH-Lat/Lon (doubles) + Hemisphären-Flags |
+| `0x2001f718` | `FUN_08132a48(0x12c0)`-Boot-Ergebnis |
+
 ## Offene Folgarbeit (priorisiert)
 
 1. ~~Testmodus-Entry~~ → gelöst in RE-3; offen nur physische Pin-Zuordnung
@@ -363,8 +413,9 @@ erst sichtbar (`0x400xxxxx`, `0x20000c64`).
    offen: Record-Aktionscode im Hotkey-Enum (am Gerät konfiguriert →
    `DAT_200148fX`-Wert) oder Menü-Item-Verfolgung; Recording-NAND-
    Region empirisch (Aufnahme anlegen → Flash-Diff).
-4. **Satelliten-Propagator**: TLE-Zeilen haben fixe 69-Zeichen-Stride —
-   Verzehr via `base + idx*stride` plausibel (erklärt Zeigerlosigkeit);
-   Propagator-Funktion über Doubles-Cluster `0x8136958` (π/2, π, 2π) +
-   `180/π/360`-Cluster anfassen.
+4. ~~Satelliten-Propagator~~ → **gelöst in RE-6** (s. oben): Loader
+   `FUN_080d360c` (Region `0x4a80000`/`0x4ac0000`, Stride 0x200, 12×0x78),
+   Solver `FUN_08138890` (Newton tol 1e-6), Elemente `FUN_08138040`
+   (μ=398600, ω⊕=6.300388 rad/Tag), GMST `FUN_08136970`, ECEF
+   `FUN_08138580`, Treiber `FUN_08131344` ← Engine `FUN_0808f550` lazy.
 5. **Totzone empirisch auflösen** (s. oben).
