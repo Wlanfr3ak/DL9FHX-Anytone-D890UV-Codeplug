@@ -40,10 +40,14 @@ Erstellung eines Codeplugs für das Anytone **D890UV** Funkgerät.
   git push origin main vX.Y.Z
   ```
 - Bei MINOR/MAJOR zusätzlich ein **GitHub-Release** `$projektname X.Y.Z`
-  anlegen (sofern `gh`-CLI/Token verfügbar). Release-Text in der Form
-  `## Aenderungen gegenueber <vorherige>` — **ASCII ohne Umlaute**,
-  mit Verweis auf den `CHANGELOG.md`-Eintrag. Ohne Release-Tooling
-  genügt der Tag (erscheint auf GitHub unter Releases).
+  anlegen. Das `gh`-CLI ist installiert und authentifiziert (Wlanfr3ak):
+  ```bash
+  gh release create vX.Y.Z --title "DL9FHX-Anytone-D890UV-Codeplug X.Y.Z" --notes-file <notes.md>
+  ```
+  Release-Text in der Form `## Aenderungen gegenueber <vorherige>` —
+  **ASCII ohne Umlaute**, mit Verweis auf den `CHANGELOG.md`-Eintrag.
+  Ohne Release-Tooling genügt der Tag (erscheint auf GitHub unter
+  Releases).
 - Bei MINOR/MAJOR trägt die Tag-Message die Kernpunkte des Changelog-Eintrags; bei PATCH genügt die Kurzzeile.
 
 ### 4. Externe Abhängigkeiten

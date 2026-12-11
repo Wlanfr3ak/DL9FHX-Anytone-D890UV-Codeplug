@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.25.1 – 2026-12-11
+- **Echte GitHub-Releases nachträglich angelegt** (gh-CLI 2.106.1,
+  authentifiziert als Wlanfr3ak): v0.18.1 bis v0.25.0 — jeweils Titel
+  `DL9FHX-Anytone-D890UV-Codeplug X.Y.Z` und Text `## Aenderungen
+  gegenueber <vorherige>` (ASCII ohne Umlaute, Changelog-Verweis) gemäß
+  Pflichtregel 3. v0.10.3 hatte bereits ein eigenes Release (unverändert).
+- AGENTS.md Regel 3: konkreter `gh release create`-Befehl dokumentiert.
+
 ## 0.25.0 – 2026-12-11
 - **Datensparsamkeit umgesetzt** (User-Entscheidung): persönliche Daten
   (DMR-ID `radio_ids[].id`, Rufzeichen `radio_ids[].name` +
