@@ -21,6 +21,7 @@ from flashimg import (CH_SIZE, SCAN_SIZE, GRP_SIZE, TG_SIZE, ZONE_MEM_SIZE,
                       decode_amzone, encode_amzone,
                       decode_roamch, encode_roamch,
                       decode_roamzone, encode_roamzone,
+                      decode_satellite, encode_satellite, SAT_TAIL_MARKER,
                       build_regions, decode_image, cmd_imagediff, BM_CONTACT,
                       BM_AMAIR, BM_AMZONE, AMZONE_ACH, AMZONE_SCAN,
                       BM_ROAMCH, BM_ROAMZONE)
@@ -267,6 +268,58 @@ class TestRoaming(unittest.TestCase):
              "roamzones": [dict(name="Z", members=[0])]}))
         self.assertEqual(regions[BM_ROAMCH][0] & 1, 1)
         self.assertEqual(regions[BM_ROAMZONE][0] & 1, 1)
+
+
+class TestSatellite(unittest.TestCase):
+    """Satelliten-Keps (Region-Onboarding 4) — 0x200-B-Records @0x4a80000.
+    Byte-Muster HW-verifiziert gegen Backup 2026-12-11 (AO-27-Record)."""
+
+    # echte Geraete-Bytes, Satellit 0 (AO-27)
+    HW_SAT0 = (
+        b'AO-27\x00ka24205.55911311  .00000386 98.7863 258.7100 0007917'
+        b' 339.8780  20.2089 14.3052826160781\x00\x00\x00'
+        b'\x0c\x7f\x9a\x02\xa8\x8c\xde\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+        b'\x91\xf8\x05\x08\x00\x00\x00\x00')
+
+    def test_decode_hw_bytes(self):
+        rec = self.HW_SAT0 + b"\xff" * (0x200 - len(self.HW_SAT0))
+        s = decode_satellite(rec)
+        self.assertEqual(s["name"], "AO-27")   # NUL-terminiert, Stale 'ka' ignoriert
+        self.assertEqual(s["epoch"], "24205.55911311")
+        self.assertEqual(s["mm_deriv"], ".00000386")
+        self.assertEqual(s["inclination"], "98.7863")
+        self.assertEqual(s["raan"], "258.7100")
+        self.assertEqual(s["eccentricity"], "0007917")
+        self.assertEqual(s["arg_perigee"], "339.8780")
+        self.assertEqual(s["mean_anomaly"], "20.2089")
+        self.assertEqual(s["mean_motion"], "14.30528261")
+        self.assertEqual(s["rev_number"], "60781")
+        # 436.795 MHz / 145.85 MHz — stimmt mit AO-27-Publikdaten ueberein
+        self.assertEqual(s["rx_hz"], 436795000)
+        self.assertEqual(s["tx_hz"], 145850000)
+        self.assertEqual(s["ctcss_enc"], 0)
+
+    def test_encode_golden_template(self):
+        # encode(decode(hw)) mit raw-Template == hw, inkl. Stale-Bytes
+        rec = self.HW_SAT0 + b"\xff" * (0x200 - len(self.HW_SAT0))
+        s = decode_satellite(rec)
+        self.assertEqual(encode_satellite(s, template=s["raw"]), rec)
+
+    def test_encode_fresh_ff_tail(self):
+        # frischer Write: Bytes ab 0x78 bleiben FF (werden nie programmiert)
+        s = dict(decode_satellite(self.HW_SAT0 + b"\xff" * (0x200 - 0x78)))
+        s.pop("raw")
+        rec = encode_satellite(s)
+        self.assertEqual(rec[0x78:], b"\xff" * (0x200 - 0x78))
+        self.assertEqual(rec[5:8], b"\x00\x00\x00")  # Name NUL-padded
+        self.assertEqual(rec[0x70:0x78], SAT_TAIL_MARKER)
+
+    def test_freq_deci_hz_le(self):
+        # Frequenzen sind u32 LE in 10-Hz-Einheiten, KEIN BCD
+        rec = self.HW_SAT0 + b"\xff" * (0x200 - 0x78)
+        rx, tx = struct.unpack_from("<II", rec, 0x60)
+        self.assertEqual(rx, 43679500)
+        self.assertEqual(tx, 14585000)
 
 
 class TestBitmaps(unittest.TestCase):

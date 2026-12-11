@@ -30,6 +30,7 @@ Feld-für-Feld-Dokumentation des CPS-Ersatz-Codecs (`tools/flashimg.py`).
 | AM-Zonen | `0x03888000` | 0x80 B | 16 | [GOLDEN][GOLDEN-CSV] |
 | Roaming-Kanäle | `0x02080000` | 0x40 B | 256 | [GOLDEN][GOLDEN-CSV] |
 | Roaming-Zonen | `0x02085000` | 0x80 B | 128 | [GOLDEN][GOLDEN-CSV] |
+| Satelliten-Keps | `0x04a80000` | 0x200 B | 25 | [GOLDEN][cs] |
 
 RX-Bank-Bitmaps (**positiv**: bit=1 heisst belegt — Gegenteil der
 Kontakt-Bitmap!): AM-Airband `0x03884200`, AM-Zonen `0x03884400`
@@ -302,3 +303,48 @@ Image-Level jetzt über **175.338 Bytes** (1120 Regionen).
 
 CSV-Pfad: `RoamingChannel.CSV` (RX/TX in MHz, CC, Slot, Name),
 `RoamingZone.CSV` (Member per Name, `|`-separiert).
+
+## Satelliten-Keps (Region-Onboarding 4, v0.37.0)
+
+Standalone-Tabelle für die AOS/LOS-Satellitenverfolgung des Geräts —
+**kein** Teil des CPS-CSV-Imports (die CPS schreibt sie aus einem eigenen
+TLE-Dialog), keine Occupancy-Bitmap, keine Referenz aus Kanälen. Layout-
+Quelle: cps-studio-ref `satellite-keps.md` (aus anytone-cps/qdmr-GPL-
+Quellen), **hardware-verifiziert** gegen Backup 2026-12-11 (12 Sats:
+AO-27, ISS, SO-50, LILACSAT, IO-86, AO-91, PO-101, Tevel-2/3/4/7/8).
+
+Erase-Sicherheit: Basis `0x4a80000` ist exakt erase-unit-aligned (Unit
+298); die Boot-/BK-Images (Units 254/256/258, je nur 0xa000 lang) reichen
+nicht hinein, und `D890_MAP` deklariert keine Nachbarn in Units 259–317 —
+RMW erhält den Rest der Unit trotzdem.
+
+### Satelliten-Record (`0x04a80000`, 0x200 B, max. 25)
+
+Orbital-Elemente als **rohe ASCII-TLE-Substrings** (space-padded, kein
+Binärpacking):
+
+| Offset | Länge | Feld | Encoding |
+|---|---|---|---|
+| `0x00` | 8 | Name | ASCII, auf dem Gerät **NUL-terminiert mit Stale-Bytes dahinter** (CPS-Artefakt — Template-Overlay erhält sie; frische Writes NUL-padden) |
+| `0x08` | 14 | Epoch | linksjustiert (`24205.55911311`); nominal 16 B, aber die letzten 2 werden vom nächsten Feld überschrieben (CPS-Overlap-Quirk) |
+| `0x16` | 11 | Mean-Motion-Derivative | rechtsjustiert |
+| `0x21` | 8 | Inklination | rechtsjustiert |
+| `0x29` | 9 | RAAN | rechtsjustiert |
+| `0x32` | 8 | Exzentrizität | rechtsjustiert |
+| `0x3a` | 9 | Argument der Perigäe | rechtsjustiert |
+| `0x43` | 9 | Mittlere Anomalie | rechtsjustiert |
+| `0x4c` | 12 | Mittlere Bewegung | rechtsjustiert |
+| `0x58` | 5 | Umlaufnummer | rechtsjustiert |
+| `0x60` | 4 | RX-Frequenz | u32 **LE Binär in 10-Hz-Einheiten** — kein BCD! (43679500 = 436,795 MHz; stimmt mit AO-27-Publikdaten überein) |
+| `0x64` | 4 | TX-Frequenz | ebenso |
+| `0x68`/`0x69` | 1+1 | CTCSS/DCS-Typ enc/dec | 0=kein, 1=CTCSS, 2=DCS |
+| `0x6a`/`0x6b` | 1+1 | CTCSS-Ton-Index enc/dec | wie Kanal-Tabelle |
+| `0x6c`/`0x6e` | 2+2 | DCS-Code enc/dec | u16 LE |
+| `0x70`–`0x77` | 8 | **Konstanter Marker** `91 f8 05 08 00 00 00 00` — auf allen Records identisch (CPS-Artefakt, Funktion unbekannt), wird repliziert |
+| `0x78`–`0x1ff` | — | **FF — nie programmiert** (CPS schreibt sie nicht; Encoder lässt sie FF, kein Zero-Fill!) |
+
+**Keine Trailing-Slot-Clearing-Garantie:** Die CPS schreibt Slots 0..n−1
+und räumt alte Slots ≥ n **nicht** ab (GPL-Quelle; nicht hardware-
+verifiziert, ob die Firmware eine Count-Grenze kennt). Beim Schreiben
+weniger Satelliten als zuvor müssen wir alte Slots selbst mit FF
+überschreiben.

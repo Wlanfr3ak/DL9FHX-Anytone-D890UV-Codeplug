@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.37.0 – 2026-12-12
+- **Region-Onboarding 4: Satelliten-Keps** — Codec in `flashimg.py`
+  (`decode/encode_satellite`) fuer die standalone AOS/LOS-Tabelle
+  `0x04a80000` (0x200-B-Records, max. 25):
+  - Orbital-Elemente als rohe ASCII-TLE-Substrings (space-padded,
+    rechtsjustiert), Frequenzen als **u32 LE in 10-Hz-Einheiten — kein
+    BCD** (43679500 = 436,795 MHz; unabhaengig gegen AO-27-Publikdaten
+    verifiziert).
+  - Kein CSV-Pfad: Satelliten sind nicht Teil des CPS-CSV-Imports
+    (eigener CPS-TLE-Dialog) — Codec + Image-Golden, Config-Anbindung
+    ist ein eigenes Folge-Arbeitspaket.
+  - **HW-verifiziert** gegen Backup 2026-12-11: 12 Sats (AO-27, ISS,
+    SO-50, LILACSAT, IO-86, AO-91, PO-101, Tevel-2/3/4/7/8). Layout-
+    Quelle cps-studio-ref satellite-keps.md, bestaetigt inkl. Epoch/
+    Derivative-Overlap-Quirk.
+  - **HW-Abweichungen von der GPL-Referenz dokumentiert**: Name ist
+    NUL-terminiert mit Stale-Bytes dahinter (Template-Overlay erhaelt
+    sie byte-exakt); Bytes 0x70-0x77 enthalten einen konstanten Marker
+    `91 f8 05 08 00 00 00 00` statt Nullen; Bytes ab 0x78 bleiben FF
+    (CPS programmiert sie nie — Encoder fuellt NICHT mit Nullen).
+  - Erase-Sicherheit: Unit 298 exakt aligned, Boot-/BK-Images reichen
+    nicht hinein, keine D890_MAP-Nachbarn in Units 259-317.
+  - **Golden-Test 0 Mismatches** — Image-Level jetzt ueber **181.482
+    Bytes** (1132 Regionen, vorher 175.338).
+  - Warnung dokumentiert: CPS raeumt trailing Slots beim Schreiben
+    weniger Sats nicht ab — beim Write muessen wir sie selbst FFen.
+- Doku: Record-Layout + Memory-Map in docs/flash-layout.md.
+- Tests: 90/90 gruen (32 flashimg inkl. TestSatellite + 13 csv2model +
+  25 minwrite + 20 settings).
+
 ## 0.36.0 – 2026-12-12
 - **Region-Onboarding 3: Roaming-Kanaele + -Zonen** — voll modelliert
   (Decode/Encode in `flashimg.py`, CSV-Pfad `RoamingChannel.CSV`/

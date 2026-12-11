@@ -71,6 +71,12 @@ ROAMCH_BASE, ROAMCH_SIZE, ROAMCH_MAX = 0x02080000, 0x40, 256
 ROAMZONE_BASE, ROAMZONE_SIZE, ROAMZONE_MAX = 0x02085000, 0x80, 128
 BM_ROAMCH = 0x02084000                # positive Bitmap (Bit gesetzt = belegt)
 BM_ROAMZONE = 0x02084080              # positive Bitmap
+# Satelliten-Keps (Onboarding 4): standalone AOS/LOS-Tabelle, KEINE
+# Occupancy-Bitmap, keine Referenz aus Kanälen. Eigenstaendiger CPS-
+# Schreibvorgang (nicht Teil des CSV-Imports). Erase-Unit 298 exakt
+# aligned, keine deklarierten Nachbarn (cps-studio-ref satellite-keps.md).
+SAT_BASE, SAT_SIZE, SAT_MAX = 0x04A80000, 0x200, 25
+SAT_TAIL_MARKER = bytes([0x91, 0xF8, 0x05, 0x08, 0, 0, 0, 0])  # HW-konstant @0x70
 # AMAIR_VFO @0x3884000 und FM-Tail ab +0x2000 sind Geraete-Zustand —
 # werden nie modelliert/geschrieben (RMW-Passthrough).
 
@@ -504,6 +510,73 @@ def encode_roamzone(z, template=None):
 
 
 # ---------------------------------------------------------------------------
+# Satelliten-Record (0x200 B): Orbital-Elemente als rohe ASCII-TLE-
+# Substrings (space-padded, teils rechts-justiert), Frequenzen als u32le
+# in 10-Hz-Einheiten (deci-Hz) — KEIN BCD. HW-verifiziert gegen Backup
+# 2026-12-11 (12 Sats). Layout-Quelle: cps-studio-ref satellite-keps.md.
+# Bytes nach 0x78 bleiben FF (CPS schreibt sie nie). Der Name ist auf dem
+# Geraet NUL-terminiert mit Stale-Bytes dahinter — Template-Overlay
+# erhaelt sie (Golden-exakt), frische Writes NUL-padden.
+# ---------------------------------------------------------------------------
+def _sat_ascii(rec, off, n):
+    return rec[off:off + n].decode("ascii", "replace").strip(" \x00")
+
+
+def decode_satellite(rec):
+    rx, tx = struct.unpack_from("<II", rec, 0x60)
+    dcs_enc, dcs_dec = struct.unpack_from("<HH", rec, 0x6C)
+    return {"raw": rec,
+            "name": rec[0:8].split(b"\x00")[0].decode("ascii", "replace"),
+            "epoch": _sat_ascii(rec, 0x08, 14),
+            "mm_deriv": _sat_ascii(rec, 0x16, 11),
+            "inclination": _sat_ascii(rec, 0x21, 8),
+            "raan": _sat_ascii(rec, 0x29, 9),
+            "eccentricity": _sat_ascii(rec, 0x32, 8),
+            "arg_perigee": _sat_ascii(rec, 0x3A, 9),
+            "mean_anomaly": _sat_ascii(rec, 0x43, 9),
+            "mean_motion": _sat_ascii(rec, 0x4C, 12),
+            "rev_number": _sat_ascii(rec, 0x58, 5),
+            "rx_hz": rx * 10, "tx_hz": tx * 10,
+            "ctcss_enc": rec[0x68], "ctcss_dec": rec[0x69],
+            "enc_tone": rec[0x6A], "dec_tone": rec[0x6B],
+            "dcs_enc": dcs_enc, "dcs_dec": dcs_dec}
+
+
+def _sat_field(rec, off, n, text, right=False):
+    b = text.encode("ascii", "replace")[:n]
+    b = b.rjust(n, b" ") if right else b.ljust(n, b" ")
+    rec[off:off + n] = b
+
+
+def encode_satellite(s, template=None):
+    # Default-Template FF: Bytes ab 0x78 bleiben unprogrammiert-gleich
+    rec = bytearray(template if template is not None else b"\xff" * SAT_SIZE)
+    name = s["name"].encode("ascii", "replace")[:8]
+    if template is not None:
+        rec[0:len(name)] = name   # Stale-Tail hinter NUL bleibt erhalten
+    else:
+        rec[0:8] = name + b"\x00" * (8 - len(name))
+    _sat_field(rec, 0x08, 14, s["epoch"])
+    _sat_field(rec, 0x16, 11, s["mm_deriv"], right=True)
+    _sat_field(rec, 0x21, 8, s["inclination"], right=True)
+    _sat_field(rec, 0x29, 9, s["raan"], right=True)
+    _sat_field(rec, 0x32, 8, s["eccentricity"], right=True)
+    _sat_field(rec, 0x3A, 9, s["arg_perigee"], right=True)
+    _sat_field(rec, 0x43, 9, s["mean_anomaly"], right=True)
+    _sat_field(rec, 0x4C, 12, s["mean_motion"], right=True)
+    _sat_field(rec, 0x58, 5, s["rev_number"], right=True)
+    struct.pack_into("<II", rec, 0x60, s["rx_hz"] // 10, s["tx_hz"] // 10)
+    rec[0x68] = s.get("ctcss_enc", 0)
+    rec[0x69] = s.get("ctcss_dec", 0)
+    rec[0x6A] = s.get("enc_tone", 0)
+    rec[0x6B] = s.get("dec_tone", 0)
+    struct.pack_into("<HH", rec, 0x6C,
+                     s.get("dcs_enc", 0), s.get("dcs_dec", 0))
+    rec[0x70:0x78] = SAT_TAIL_MARKER
+    return bytes(rec)
+
+
+# ---------------------------------------------------------------------------
 # Image-Ebene
 # ---------------------------------------------------------------------------
 class Image:
@@ -600,11 +673,16 @@ def decode_image(path):
                           ROAMZONE_MAX, ROAMZONE_SIZE)
                  if any(b != 0xFF for b in r) and any(r)]
 
+    sats = [decode_satellite(r) for r in
+            _records(img, lambda i: SAT_BASE + i * SAT_SIZE,
+                     SAT_MAX, SAT_SIZE)
+            if any(b != 0xFF for b in r) and any(r)]
+
     model = {
         "channels": channels, "vfos": vfos, "zones": zones,
         "scanlists": scans, "grouplists": groups, "contacts": tgs,
         "radioids": rids, "fm": fms, "amair": ams, "amzones": amzones,
-        "roamchs": roamchs, "roamzones": roamzones,
+        "roamchs": roamchs, "roamzones": roamzones, "satellites": sats,
         "_img": img,
     }
     if channels and not zones:
@@ -697,6 +775,11 @@ def build_regions(model):
     if model.get("roamzones"):
         out.append((BM_ROAMZONE, bitmap_bytes(len(model["roamzones"]),
                                               ROAMZONE_MAX)))
+    # Satelliten (Onboarding 4): Template-Overlay auf den dekodierten
+    # Records (Stale-Bytes im Namen-Feld bleiben byte-exakt erhalten)
+    for i, s in enumerate(model.get("satellites", [])):
+        out.append((SAT_BASE + i * SAT_SIZE,
+                    encode_satellite(s, template=s.get("raw"))))
     return out
 
 
