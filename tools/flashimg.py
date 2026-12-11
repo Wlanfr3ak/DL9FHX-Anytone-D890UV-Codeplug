@@ -45,7 +45,7 @@ GRP_BASE, GRP_SIZE = 0x03780000, 0x200
 GRP_MAX = 250
 TG_BASE, TG_SIZE, TG_PER_BANK, TG_BANK_STRIDE = 0x03A00000, 0xC8, 1000, 0x80000
 TG_MAX = 10000
-TG_IDTAB = 0x03F00000           # ContactMapElement[], 16 B stride, FF-Terminator
+TG_IDTAB = 0x03F00000           # ContactMapElement[], 8 B stride, FFx8-Terminator
 
 BM_CHANNEL = 0x03482A00
 BM_CONTACT = 0x03980000
@@ -353,15 +353,17 @@ def tg_addr(i):
 
 
 def encode_contact_id_table(contacts):
-    """ContactMapElement[]: (bcd_id << 1) | isGroup @0, index @4, 16 B stride,
-    sortiert nach ID, FF-Terminator (qdmr, gegen Funkgeraet bestaetigt)."""
+    """ContactMapElement[]: (bcd_id << 1) | isGroup @0, index @4, **8 B stride**
+    (Korrektur 2026-12-12: 16 B war falsch — Golden-Backup @0x3F00000 zeigt
+    contiguous 8B-Eintraege; der alte 16B-Pfad war im Golden-Test ein
+    unverglichener Hole-Fall), sortiert nach ID, FFx8-Terminator."""
     entries = sorted(enumerate(contacts), key=lambda kv: kv[1]["number"])
     out = bytearray()
     for idx, c in entries:
         bcd_int = int.from_bytes(bcd_id_encode(c["number"]), "big")
         is_group = 1 if c["type"] == 1 else 0
-        out += struct.pack("<II", (bcd_int << 1) | is_group, idx) + b"\xff" * 8
-    out += b"\xff" * 16
+        out += struct.pack("<II", (bcd_int << 1) | is_group, idx)
+    out += b"\xff" * 8
     return bytes(out)
 
 

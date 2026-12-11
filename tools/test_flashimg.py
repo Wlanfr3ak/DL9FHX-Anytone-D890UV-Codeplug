@@ -135,22 +135,23 @@ class TestContact(unittest.TestCase):
         self.assertEqual(wide_decode(rec, 6, 16), "DL/HH")
 
     def test_id_table_sorted(self):
-        # qdmr-verifiziert: (bcd_id << 1) | isGroup @0, Index @4, sortiert
+        # HW-verifiziert (Golden-Backup): (bcd_id << 1) | isGroup @0,
+        # Index @4, 8 B stride, sortiert nach ID, FFx8-Terminator
         contacts = [dict(type=1, alert=0, number=262, name="A"),
                     dict(type=0, alert=0, number=9, name="B"),
                     dict(type=1, alert=0, number=530, name="C")]
         tab = encode_contact_id_table(contacts)
-        e0, e1, e2 = tab[0:16], tab[16:32], tab[32:48]
+        e0, e2 = tab[0:8], tab[16:24]
         # sortiert nach ID: 9, 262, 530
-        v0, i0 = struct.unpack("<II", e0[:8])
-        v2, i2 = struct.unpack("<II", e2[:8])
+        v0, i0 = struct.unpack("<II", e0)
+        v2, i2 = struct.unpack("<II", e2)
         # bcd_id_encode(9) = 00 00 00 09 -> int 9; type 0 = private -> bit 0
         self.assertEqual(v0, (9 << 1) | 0)
         self.assertEqual(i0, 1)
         # bcd_id_encode(530) = 00 00 05 30 -> int 0x530 = 1328
         self.assertEqual(v2, (0x530 << 1) | 1)  # type 1 = group -> bit 1
         self.assertEqual(i2, 2)
-        self.assertEqual(tab[48:64], b"\xff" * 16)  # Terminator
+        self.assertEqual(tab[24:32], b"\xff" * 8)  # Terminator
 
 
 class TestBitmaps(unittest.TestCase):

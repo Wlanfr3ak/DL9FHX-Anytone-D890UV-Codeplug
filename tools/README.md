@@ -198,3 +198,32 @@ RadioIDList) — ohne CPS-Umweg. Feld-Mapping-Tabelle:
   vollstaendige Spezifikation des Geraete-Zustands — der CPS-Weg ist
   fuer die Core-Objekte ersetzbar.
 - Tests: `python tools/test_csv2model.py` (13 Tests inkl. Golden).
+
+## minwrite.py – Minimal-Write-Pfad (Phase 3)
+
+Schreibt ein flashimg-Modell auf das Geraet mit **Erase-Unit-RMW**
+(256-KB-Units: jeder Write erasest seine Unit beim END-Commit — host-
+seitiges Read-Modify-Write ist Pflicht, s. docs/protokoll.md
+WRITE-SAFETY 2/7). Ablauf erzwingt die Session-Semantik:
+
+1. `validate_model` — Brick-Guards G1–G5 (Zonen vorhanden+nicht leer,
+   Radio-IDs bei digitalen Kanaelen, keine Writes in Unit 0x0 / Vital /
+   Sektor-Marker / unter 0x01000000)
+2. **Alle** beruehrten Units frisch lesen — vor dem ersten Write-Frame
+   (ein Read nach dem ersten Write verhindert die Markierung; Read als
+   letzter Befehl vor END skippt den Commit-Walk)
+3. Sparse-Write: nur non-`0xFF` 16B-Bloecke, aufsteigend, Sektor-Marker
+   ausgenommen (RMW fuellt Block-Raender mit frisch gelesenem Inhalt —
+   Kontakt-Stride 0xC8 / Bitmap-Laengen sind kein Problem)
+4. END → Reboot → **Verify in neuer Session** (RAM-Shadow: In-Session-
+   Readback ungueltig)
+
+    python tools/minwrite.py plan  export/codeplug-nz/import-set
+    python tools/minwrite.py write export/codeplug-nz/import-set \
+        [--port COM3] [--dry-run] [--yes]
+
+`write` ohne `--yes` bricht vor END ab (kein Commit); `--dry-run`
+schreibt gar nichts. Pflicht-Backup vor jedem Write via
+`auto_backup()`. Tests: `python tools/test_csv2model.py` … `test_minwrite.py`
+(21 Tests inkl. Golden-No-op-Simulation: Plan gegen das echte Backup =
+byte-exakt der CPS-Zustand, 0 Mismatches).

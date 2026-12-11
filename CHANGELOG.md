@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.32.0 – 2026-12-12
+- **Phase 3 implementiert**: neues `tools/minwrite.py` — Minimal-Write-
+  Pfad mit Erase-Unit-RMW (alle beruehrten Units frisch lesen vor dem
+  ersten Write, sparse non-`0xFF`-Bloecke aufsteigend, Sektor-Marker
+  ausgenommen, END-Commit, Verify erst in neuer Session nach Reboot)
+  + Brick-Guards G1–G5 als Code (Zonen/Sichtbarkeit, Radio-IDs,
+  Verbotsliste Unit 0x0/Vital/Sektor-Marker/<0x01000000). CLI:
+  `plan` (offline) / `write [--dry-run] [--yes]` (Pflicht-Backup,
+  Abbruch ohne `--yes` vor END = kein Commit).
+- **Encoder-Bugfix (durch minwrite-Golden-No-op gefunden)**:
+  Contact-ID-Tabelle ist **8 B/Eintrag**, nicht 16 B — der alte Pfad
+  war im bisherigen Golden-Test ein unverglichener Hole-Fall (Backup-
+  Segment 352 B < enkodierte 704 B → read=None → skip). Jetzt
+  HW-verifiziert korrigiert; goldendiff vergleicht jetzt 165.688 Bytes
+  (vorher 165.336), weiterhin 0 Mismatches / 5 Bitverlust-Noise.
+- Tests: test_minwrite.py (21 Tests inkl. Golden-No-op-Simulation:
+  Write-Plan == CPS-Zustand byte-exakt); alle Suiten gruen
+  (21+19+13+proto).
+
 ## 0.31.0 – 2026-12-12
 - **Boot-Check-Mini-RE abgeschlossen** (Voraussetzung fuer Phase-3-HW):
   „Program Error" semantisch aufgeloest — Boot-Validation verweigert
