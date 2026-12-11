@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.23.1 – 2026-12-11
+- **Hardware-Verifikation PASS**: erstes Vollbackup gegen das echte Geraet
+  (`export/geraet-backups/2026-12-11_erstes-hw-backup.img`, 1.512.142 B,
+  918 Segmente in 20 s — 0xf0-Read-Negotiation funktioniert auf Hardware).
+  `info`: `D890UV vV100, bands=0x00` — Revision in der Write-Whitelist,
+  Band-Byte 0 = Mode 0 bestaetigt. Bitmap: 798 Kanaele, 43 Kontakte,
+  45 Zonen, 12 Scanlisten, 41 RX-Gruppen = geflashter v0.20.0-Stand.
+  Aus dem Image dekodiert verifiziert: alle 12 injizierten Scanlisten
+  (Namen+Memberzahlen), alle 12 `-DL`-Zonen, Kanaele, LocalInfo
+  (Stun/Kill gesund, Band-Code 0, Serial lesbar). Vital-Hashes stabil
+  ueber zwei Laeufe. FW-1.04-Spezifikum: vital-tune-b liefert eigene
+  Bytes statt der V1.05-LocalInfo-Umlenkung.
+- Fix: `backup()` legt das Ausgabeverzeichnis jetzt selbst an
+  (FileNotFoundError beim ersten Lauf).
+- Doku: Verifikationsstand in `docs/protokoll.md`, Offenes/abgeschlossen
+  in `docs/versionen.md` aktualisiert.
+
 ## 0.23.0 – 2026-12-11
 - **Internet-Recherche ausgewertet** (Nutzerauftrag „Backups/Codeplugs/
   Versionen ueberblicken"): neue Doku **`docs/versionen.md`** — drei

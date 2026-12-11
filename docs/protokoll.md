@@ -279,5 +279,18 @@ Images nicht oeffentlich teilen.
   Checksummen, invertierte Bitmaps, Segmentplan, Image-Roundtrip,
   Tail-Guard, Read-Size-Negotiation + Fallback, Vital-Skip im Restore,
   Vital-Doppelread-Mismatch, Stun/Kill-Guard, Diff/Verify).
-- Hardware: ausstehend — sobald das Geraet eingeschaltet ist:
-  `info` + `backup` + Bytevergleich gegen CPS-Export.
+- **Hardware 2026-12-11: PASS.** `info` meldet `D890UV vV100,
+  bands=0x00` (Revision in der Write-Whitelist; Band-Byte 0x00 = Mode 0
+  Commercial Europe — direkte Bestaetigung der Bandsperre-Umstellung;
+  matcht LocalInfo+0x03=0). Vollbackup `export/geraet-backups/
+  2026-12-11_erstes-hw-backup.img` (1.512.142 B, 918 Segmente) in
+  **20 s** — 0xf0-Read-Negotiation funktioniert auf echter Hardware.
+  Bitmap-Zaehlung: 798 Kanaele, 43 Kontakte, 45 Zonen, 12 Scanlisten,
+  41 RX-Gruppen = exakt der geflashte v0.20.0-Stand. Aus dem Image
+  dekodiert: alle 12 Scanlisten mit Namen/Memberzahlen (PRS-1 SC 80
+  Member …), alle 12 `-DL`-Zonen, Kanaele (PRS-01 @0x01000000 …),
+  LocalInfo (Stun/Kill=00/00 gesund, Serial lesbar). Vital-Units
+  stabil (zwei unabhaengige Laeufe → identische SHA-256).
+  Auffaelligkeit: auf FW 1.04 liefert `vital-tune-b` eigene Bytes
+  (nicht die LocalInfo-Umlenkung der V1.05-Literatur); `vital-local-info`
+  und `vital-local-info-b` sind identisch.

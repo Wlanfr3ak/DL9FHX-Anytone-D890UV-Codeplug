@@ -509,6 +509,8 @@ def backup(dev, path, with_vital=True):
             print("  vital %-19s sha256=%s"
                   % (name, vital_first.get(addr, "?")))
     js = json.dumps(manifest, indent=1).encode()
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
     with open(path, "wb") as f:
         f.write(MAGIC + struct.pack("<I", len(js)) + js + payload)
     dt = time.time() - t0

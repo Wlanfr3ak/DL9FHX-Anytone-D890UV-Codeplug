@@ -118,7 +118,13 @@ Verkäufer-Absprache (1.04 bleibt) kollidiert mit nichts in unserem Setup.
 - **HW-verifiziert (fremd)**: Protokoll & Map (qdmr usbmon), Session-
   Semantik (codeplug-studio Emulator + Hardware-Runs), Sektor-Marker-
   Konsequenz, oversized-write-Desync, 0xf0-Reads (~2,3 s/256 KiB).
-- **Noch offen bei uns**: erster eigener Backup-Lauf gegen unser Gerät
-  (sobald eingeschaltet); Byte-Diff gegen CPS-Export; Vital-Unit-Inhalte
-  auf FW 1.04 (Trace stammt aus V1.05 — Layout sollte gleich sein,
-  wird beim ersten Backup sichtbar).
+- **Erster eigener Backup-Lauf 2026-12-11: PASS** (918 Segmente,
+  1,5 MB in 20 s, Vital doppelt gelesen & stabil, geflashter v0.20.0-
+  Stand vollständig dekodierbar — Details in `protokoll.md`
+  „Verifikationsstand").
+- **FW-1.04-Spezifikum gefunden**: `vital-tune-b` (`0x04F40000`) liefert
+  auf unserem Gerät **eigene Bytes**, nicht die LocalInfo-Umlenkung, die
+  codeplug-studio auf V1.05 beobachtete; `vital-local-info` ==
+  `vital-local-info-b`. Belegt empirisch, was die Risikomatrix sagt:
+  Details unterscheiden sich je Firmware-Stand — deshalb Backup vor
+  allem und Write-Whitelist eng.
