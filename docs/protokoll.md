@@ -230,14 +230,29 @@ Konsequenzen:
 
 1. Die Stock-Offsets gelten fuer unser Geraet **nicht 1:1** — niemals
    Stock-Offsets als Schreibziele annehmen (wir schreiben ohnehin nie dorthin).
-2. Die exakte Geometrie des Verkäufer-Splashs ist unbekannt — **aber
-   irrelevant fuer die Erhaltung**: der Forensik-Dump erfasst die Bytes
-   0x0–0x410000 vollstaendig, das Logo ist damit byte-exakt gesichert,
-   egal wie es codiert ist. (Renderversuche: `export/geraet-backups/
-   logo_stock_colmaj.png` = Stock ok; `dev0_*.png` = Geraet, bisher
-   nicht sauber dekodiert — vermutlich RLE/proprietaer.)
-3. CPS-Boot-Modi laut Programming Guide: Default / Custom Characters /
-   **Custom Picture** — der Splash des Verkäufers ist ein Custom Picture.
+2. Die Bytes sind im Forensik-Dump byte-exakt gesichert.
+3. CPS-Boot-Modi laut Programming Guide/Manual: Picture (AnyTone) /
+   Character (CPS-Text) / **Customer's Pic** — eigenes BMP via CPS →
+   Tool → „Boot Image"; zusaetzlich „CH Background" (Standby-BK Picture)
+   = eigenes Hintergrundbild im Normalbetrieb.
+
+**Verkäufer-Bild DEKODIERT (2026-12-11, Geraet von WiMo):**
+
+- Blob @`0x40000`, Laenge exakt **25600 B** (danach FF-Padding bis 0x48000)
+- Format: **RGB565 BIG-ENDIAN, row-major, 128×100 px** (im Gegensatz zum
+  Stock-Paket: RGB565 little-endian, spalten-major, 160×128 — WiMo nutzte
+  offenbar eine andere Konvertierungs-Pipeline; Autokorrelation delta=128
+  beweist die Zeilenbreite, BE liefert saubere Farben, LE noise)
+- Inhalt: fotografische Weltraum/Galaxie-Grafik (dunkles Sternenfeld
+  links, cyan/tefarbener Nebel + goldene Spiralstruktur rechts), kein
+  Text im Bitmap — ein etwaiger „WiMo"-Schriftzug ist nicht Teil des
+  Bildes; Boot-Text kann firmware-seitig eingeblendet werden
+- Render: `export/geraet-backups/wimo_be_sharp.png`
+- Rest der Seller-Region (0x48000+): eigene UI-Bitmaps (farbige
+  Pill-Buttons mit Glyphen, ~32px-Kacheln) + Font-Daten — Render:
+  `wimo_region_tiles.png`, `wimo_ui_zoom.png`
+- Visueller Endabgleich mit dem realen Boot-Screen: ausstehend (User
+  power-cyclet das Geraet und vergleicht)
 
 ### Forensisches Gesamt-Image (`forensic_dump.py`, 2026-12-11)
 

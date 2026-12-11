@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.29.4 – 2026-12-11
+- **Forensik-Image publiziert**: komplettes NAND-Image (42,7 MB) als
+  Release-Asset `D890UV_forensic-nand-dump_2026-12-11_fw1.04.img` an
+  Release v0.29.3 — Backup fuer uns, Referenz fuer andere. Privacy-
+  Inventur vorher: keine Keys/GPS/SMS/Adressbuch-Daten; nur oeffentliche
+  Daten (Rufzeichen/DMR-ID, generierter Codeplug, radioid.net-Snapshot).
+- **WiMo-Boot-Bild dekodiert**: RGB565 big-endian, row-major, 128×100 px,
+  25600 B @0x40000 — Weltraum/Galaxie-Grafik (Sternenfeld + cyan/te-
+  Nebel + goldene Spirale), kein Text im Bitmap. Beweiskette:
+  Autokorrelation delta=128 (Zeilenbreite), BE-Farbkohaerenz, FF-Grenze.
+  Render export/geraet-backups/wimo_be_sharp.png. Kontrast: Stock-Paket
+  ist RGB565 LE spalten-major 160×128 — verschiedene Konverter-
+  Generationen.
+- Seller-Region inventarisiert: eigene UI-Bitmaps (Pill-Buttons,
+  ~32-px-Kacheln) + Fonts ab 0x48000 (wimo_region_tiles.png,
+  wimo_ui_zoom.png).
+- Manual-Erkenntnis (WiMo-gehostetes Manual): es gibt ZWEI Custom-Bilder
+  — „Boot Image" (Einschaltbild) und „Standby BK Picture" (Hintergrund
+  im Normalbetrieb), beide BMP via CPS hinterlegbar.
+
 ## 0.29.3 – 2026-12-11
 - **Boot-Logo-Ladepfad in der Firmware lokalisiert**: Literal-Pool-
   Referenzen auf NAND `0x00040000` im Grafik-Subsystem (um 0x08146224)
