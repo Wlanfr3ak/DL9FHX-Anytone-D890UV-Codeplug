@@ -1,0 +1,151 @@
+# D890UV FW 1.04 — Config-Write-Dispatcher FUN_08105494 (komplett)
+#
+# Signatur: FUN_08105494(char field_idx, byte value, char category)
+#   - field_idx  = param_1 = Feld-Index innerhalb der Kategorie
+#   - value      = param_2 = Byte-Wert
+#   - category   = param_3 = Gruppe 0..4
+#
+# Aufrufer (Menü-Kontext): FUN_080a1878 (6 Sites), FUN_080a72fc (2 Sites)
+#   uVar7 = FUN_080beef8(_DAT_20004250)   // Menüposition -> field_idx
+#   uVar3 = _DAT_20004240                 // Cursor/Selektion -> value
+#   uVar6 = FUN_0803dbc8(DAT_2000424c)    // Menü-Seite    -> category
+#
+# Dieselbe Primitive bildet das CPS/USB-Write-Protokoll ab:
+# (category, field_idx, value) -> Settings-Cache 0x200148xx..0x20014xxx
+# (Commit erfolgt separat via EEPROM/NAND-Save.)
+#
+# Tail: (cat==3 && DAT_20014a32==1) -> FUN_0812ccd4() sonst FUN_08129bbc()
+#       (Post-Write-Finalize: Dirty-Flag/UI-Notify)
+
+=== Kategorie 0 (18 Felder, sub 0x00-0x11) =================================
+sub  Ziel              Seiteneffekte
+00   DAT_200148e0      -
+01   DAT_20014916      -
+02   DAT_200149f1      -
+03   DAT_20014919      -
+04   DAT_20014911      -
+05   DAT_20014912      -
+06   DAT_2001491b      + DAT_2001d6ad = 0xff
+07   DAT_20014932      + DAT_2001d6ad = 0xff
+08   DAT_20014937      + DAT_20005ac9 = Wert; nur wenn geändert:
+                        FUN_08112980, FUN_0810b630, FUN_0810b558,
+                        FUN_08127ac4, FUN_080e7b58, FUN_080f1bb4,
+                        FUN_080e7f48, FUN_08107218, FUN_081007b0(0)
+09   DAT_20014909      -
+0a   DAT_2001490f      -
+0b   DAT_200148ef      (wenn DAT_20014a32==0) sonst DAT_20014a33;
+                        + FUN_080f9f28, FUN_0810b1d4(1), FUN_0810b314, FUN_0810b558
+0c   DAT_200149f3      + gleiche Refresh-Kette
+0d   DAT_2001320e      + _DAT_2001ae54 = DAT_200149c8*600+600
+0e   DAT_20014a29      + FUN_081202a0()
+0f   DAT_20014a28      + FUN_081202a0()
+10   DAT_20014a27      + DAT_2000f074 = (v!=0), DAT_2000f0da = 1;
+                        FUN_080e7f6c(1,0x23,0,&DAT_2000f099,1), FUN_0810b314
+11   DAT_20014a3b      -
+
+=== Kategorie 1 (14 Felder, sub 0x00-0x0e; sub 0x07 fehlt) ==================
+sub  Ziel              Seiteneffekte
+00   DAT_20014906      + FUN_08107168()
+01   DAT_20014a2d      + FUN_08051498()
+02   DAT_20014907      -
+03   DAT_200148e1      -
+04   DAT_200148e5      ** SPRACHE (lang-index) **
+                        wenn DAT_200151ac==2: local_a=1, _DAT_20004254=1,
+                        _DAT_20004240=1; bei Änderung:
+                        _DAT_20004ba4 = (&DAT_081734cc)[lang*8] +
+                                        FUN_080beef8(DAT_20004250)*4;
+                        + FUN_080cb410(0x60000), FUN_080b438c(0x14)
+05   DAT_20014917      + FUN_08051498()
+06   DAT_200148e6      -
+08   DAT_200149a0      -
+09   DAT_200149c3      -
+0a   DAT_200149e9      -
+0b   DAT_200149ed      -
+0c   DAT_200149ee      -
+0d   DAT_2001490c      ** VFO A/B Toggle ** (nur wenn DAT_2001ad73==0):
+                        toggles 1490c; swappt DAT_2000420d/e/f (VFO-PTRs),
+                        DAT_200158ad = !1490c; rendert beide Kanäle via
+                        FUN_080cfb08(*(u16*)(ptr*2+0x2001d760/d954),&buf,VFO);
+                        FUN_080d28e4(DAT_200148ff/900);
+                        + volle Refresh-Kette (10 Calls)
+                        wenn DAT_2001ad73!=0: _DAT_20004240=0,1490c=0,158ad=1
+0e   DAT_2001490d      + Refresh-Kette (FUN_08050eb0, FUN_0804f920, ...)
+
+=== Kategorie 2 = HOTKEY (11 Felder, sub 0x00-0x0a) ==========================
+Alle Werte laufen durch FUN_080af728(value, slot=sub_idx):
+  CPS-Dropdown-Idx -> interner Action-Code mit Lochmenge je Slot:
+    slot 0-3 : Identität (volle Liste)
+    slot 4-5 : +1 hinter intern {0x06,0x09}
+    slot 6-8 : +1 hinter intern {0x09,0x0c,0x12,0x2e}  (Nav-Klasse)
+    slot 9-10: +1 hinter intern {0x06,0x09,0x0c,0x12,0x2e}
+    + universell: +1 nach 0x36 wenn DAT_20014914, +1 nach 0x3d
+sub  Ziel              Bedeutung
+00   DAT_200148e2      Key-Slot 0 (P1?/Spezial)
+01   DAT_200148f0      Short-Press Slot 1
+02   DAT_200148f1      Short-Press Slot 2
+03   DAT_200148f2      Short-Press Slot 3
+04   DAT_200148f3      Short-Press Slot 4 (Dispatcher liest 0x200148f3!)
+05   DAT_200148f4      Short-Press Slot 5
+06   DAT_20014921      Long-Press Slot 1
+07   DAT_20014922      Long-Press Slot 2
+08   DAT_20014923      Long-Press Slot 3
+09   DAT_20014924      Long-Press Slot 4 (Dispatcher liest 0x20014924!)
+0a   DAT_20014925      Long-Press Slot 5
+
+=== Kategorie 3 = NAME/Zone-Edit (doppeldeutig, Gate DAT_20014a32) ==========
+DAT_20014a32 == 0:
+  00  DAT_200149a3     + FUN_08107218, FUN_081007b0(0)
+  01  DAT_200148fc     + FUN_0810c288()
+  02  DAT_200148fb     = value + 2;  + FUN_0810c348()
+DAT_20014a32 != 0:
+  00  -> FUN_08106ecc(&DAT_20006c45, &DAT_20014cf6) + FUN_080d943c,
+         FUN_0810b558          (Name-Commit aus Staging-Buffer)
+  01  -> FUN_0810489c(&DAT_20006982, 0x20004aa7, 0xe) +
+         memcpy 14 B -> DAT_20014d04;  FUN_0810bf48, FUN_0810b558
+  02  DAT_20014cfc     -
+  03  -> FUN_08106ecc(&DAT_20006c45, &DAT_20014cf9) (Name-Commit)
+  04  DAT_20014d25     -
+  05  DAT_20014d1b     -
+  06  DAT_20014d1c     -
+  (Tail hier: FUN_0812ccd4 statt FUN_08129bbc)
+
+=== Kategorie 4 (29 Felder, sub 0x00-0x20; 0x15-0x18,0x1f,0x21 fehlen) =======
+sub  Ziel              Seiteneffekte
+00   DAT_200148e3      + FUN_08056e8c()
+01   DAT_200148e4      -
+02   DAT_200149eb      -
+03   DAT_200149ec      -
+04   DAT_200148e8      -
+05   DAT_200148e9      (wenn DAT_2001490c==0) sonst DAT_200148ea;
+                      + bedingt FUN_080cb514(1)
+06   DAT_200148eb      -
+07   DAT_2001490e      -
+08   DAT_200148ec      + FUN_0805eb2c, FUN_08107b98, DAT_2001ae81=0xe
+09   DAT_200148ed      -
+0a   DAT_200148ee      -
+0b   DAT_20014903      -
+0c   DAT_20014901      ** VFO/Mode-Resync **: DAT_2001ae8a=99,
+                        FUN_0801938c, FUN_080c5208(0), DAT_20003122=0xff,
+                        DAT_2000c425=0, beide VFO-Render via FUN_080cfb08,
+                        DAT_2001aea4=0 + Refresh-Kette
+0d   DAT_2001490b      -
+0e   DAT_20014a21      + bedingt FUN_080cb514(0x100)
+0f   DAT_20014a22      -
+10   DAT_20014a39      -
+11   DAT_20014904      -
+12   DAT_200148e7      (= RE-3 Screen-0x21-Gate!)
+13   DAT_20014928      + Channel-Save: FUN_0800d958(_DAT_20008780,0) /
+                        FUN_0800d958(_DAT_200158a0,1) -> FUN_081045a0(...,1)
+                        je nach VFO; + Refresh-Kette
+14   DAT_200149b4      + gleiche Chain, umgekehrte VFO-Auswahl
+19   DAT_200148f7      + FUN_080cb514(0x101)
+1a   DAT_20014a2a      + FUN_080cb514(0x101)
+1b   DAT_200148f8      + FUN_080cb514(0x101)
+1c   DAT_20014910      -
+1d   DAT_20014931      -
+1e   -                 Funktionspfad: FUN_0801a074, FUN_0803f3f8(&DAT_20014fac),
+                        FUN_080af908, FUN_08034b8c(&DAT_20014c78,...),
+                        FUN_0810a3e0(&DAT_20014c78), _DAT_20004240=0;
+                        EARLY RETURN (kein Tail!)
+20   DAT_20014a32      ** Mode-Flag selbst ** + FUN_0810b3b4()
+                        (Das Gate von Kategorie 0b/3 und Cat-4-sub05!)

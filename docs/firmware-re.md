@@ -577,6 +577,46 @@ RAM-Modul befüllt sie; (3) CPS/USB-DMA schreibt RAM direkt.
   bestätigt, Liste gefunden: nicht im Firmware-Image, sondern in der
   installierten CPS).
 
+## RE-12: Write-Protokoll + Record-Handler-Verdikt (2026-12-14)
+
+### `FUN_08105494` vollständig — die Write-Protokoll-Primitive
+
+`FUN_08105494(field_idx, value, category)` ist der **zentrale
+Config-Schreibpunkt** — aufgerufen aus dem Radio-Menü
+(`FUN_080a1878` ×6, `FUN_080a72fc` ×2) mit
+`idx ← FUN_080beef8(DAT_20004250)`, `value ← DAT_20004240`,
+`category ← FUN_0803dbc8(DAT_2000424c)`. Dieselbe Primitive bedient
+den CPS/USB-Pfad: **(Kategorie, Feld-Index, Byte-Wert) →
+Settings-Cache `0x200148xx..0x20014xxx`**; Commit separat.
+
+Vollständige Tabelle: `analysis/ghidra/cps-write-protocol.txt`.
+Kurzfassung:
+
+| cat | Inhalt | Felder |
+|---|---|---|
+| 0 | OptionalSettings A (sub 0–0x11) | 18 Byte-Felder `0x200148e0…0x20014a3b` |
+| 1 | OptionalSettings B (sub 0–0x0e) | **sub4 = SPRACHE** (`DAT_200148e5`, Font-Tabellen-Umschaltung via `0x081734cc`); **sub0xd = VFO-A/B-Toggle** (`DAT_2001490c`, rendert beide Kanäle neu) |
+| 2 | **Hotkey-Zuweisung** (sub 0–0x0a) | 11 Slots: `0x200148e2` + Short `0x200148f0–f4` + Long `0x20014921–25`; alle durch `FUN_080af728` (CPS-Idx → intern, per-Slot-Lochmenge) |
+| 3 | Name-/Zone-Edit (dual via `DAT_20014a32`) | Gate==0: 3 Byte-Felder; Gate!=0: Name-Commits `FUN_08106ecc` aus Staging `0x20006c45` → `0x20014cf6/0x20014cf9` + `0x20014d04` (14 B) |
+| 4 | OptionalSettings C (sub 0–0x20) | ~29 Felder: sub0xc = VFO/Mode-Resync, sub0x12 = `DAT_200148e7` (Screen-0x21-Gate aus RE-3!), sub0x13/0x14 = Kanal-Save (VFO-abhängig), sub0x20 = `DAT_20014a32` **das Mode-Gate selbst** |
+
+Tail: `cat==3 && DAT_20014a32==1 → FUN_0812ccd4()` sonst
+`FUN_08129bbc()` (Finalize/Dirty-Notify).
+
+### Record-Handler-Verdikt
+
+Registry id **0x10** → zwei Kandidaten, Code-Shape entscheidet
+vorläufig für **`0x0809b3c5`** (Quad-Handler {0f,10,11,12} = Record
+Switch / Record / SMS / NAV): speichert Wert-Byte, postet Event-Maske
+`0x8008a000` → `0x20006668`, lädt Lang-indizierte String-Tabellen
+`0x0815bd7c/0x0815bddc` + Name-Buffer `0x20006982` — ein
+Screen-/Status-Eintritt. Alternativ-Label `0x0809f67d` (Leader-Record)
+inkrementiert nur `0x20001fc2` → `0x200042c2` = Next-Item-Navigation.
+Registry-Semantik: Leaders (`field1 = quad_prev_end+1`, `field3 =
+quad_prev[1]`) markieren Gruppengrenzen/Re-Assignments — Auflösung
+braucht den Tabellen-Reader (noch nicht lokalisiert; derselbe
+Population-Blocker wie bei `0x20000c64`).
+
 ### Weitere Knoten
 
 - `FUN_081127e8` = **Roaming-/Reset-Sequenz**: Timeout-Loop

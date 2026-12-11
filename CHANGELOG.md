@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.50.0 – 2026-12-14
+- **RE-12: Write-Protokoll + Record-Handler-Verdikt** (`docs/firmware-re.md`):
+  - `FUN_08105494(field_idx, value, category)` komplett dekodiert:
+    5 Kategorien × Sub-Indizes → Settings-Cache `0x200148xx..0x20014xxx`.
+    Artefakt: `analysis/ghidra/cps-write-protocol.txt`.
+    Highlights: cat1-sub4 = Sprache, cat1-sub0xd = VFO-A/B-Toggle,
+    cat2 = Hotkey-Slots (0x200148f0-f4 short / 0x20014921-25 long),
+    cat3 = Name-/Zone-Edit (Gate DAT_20014a32), cat4-sub0x20 = das
+    Mode-Gate selbst.
+  - Record-Handler: Code-Shape-Favorit `0x0809b3c5` (Quad-Handler
+    {0f,10,11,12}: Event-Mask + String-Tabellen + Name-Buffer);
+    Alt `0x0809f67d` = Next-Item-Navigation. Auflösung braucht
+    Tabellen-Reader.
+
 ## 0.49.0 – 2026-12-14
 - **RE-11: Action-Enum entschlüsselt** (`docs/firmware-re.md`):
   - Rosetta-Stein gefunden: `english.ini` der installierten CPS 1.04 —

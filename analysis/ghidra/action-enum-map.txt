@@ -58,7 +58,13 @@
 # Flash-Registry 0x0813ffc4..0x08140254 (stride 0x0c, ~49 Records):
 #   {u32 flags/next, u32 case_label_in_FUN_0809ada4, u32 id | 4x u8 ids}
 #   Deckt Action-IDs 1..0x36 ab; Gruppen à 5 Records (Leader + 3 Single + 1 Quad).
-#   Record (0x10) -> case-Label 0x0809f67c  (Kandidat; Alt: 0x0809b3c4 via Quad {0f-12})
+#   Record (0x10) -> Label 0x0809b3c5 (Quad-Handler {0f,10,11,12}) — Code-
+#   Shape-Favorit (Event-Mask 0x8008a000 -> 0x20006668, String-Tabellen
+#   0x0815bd7c/0x0815bddc, Name-Buffer 0x20006982 = Screen-Jump-Pfad).
+#   Alt-Kandidat: Leader-Record {0x13, 0x809f67d, 0x10} -> 0x0809f67c
+#   (Counter++ 0x20001fc2 -> 0x200042c2 = Next-Item-Navigation, eher nicht).
+#   Leader-Semantik: field3 = quad_prev[1] (Re-Assignment/Boundary-Marker);
+#   Aufloesung braucht den (noch nicht lokalisierten) Tabellen-Reader.
 #
 # OFFEN: Wer befuellt 0x20000c64/0x20000d68? Kein Writer im Image
 #        (kein movwt/ldr-pool/dword-Literal der Adressen ausser den 20
