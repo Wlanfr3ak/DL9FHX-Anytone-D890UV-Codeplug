@@ -17,7 +17,7 @@ from flashimg import (CH_SIZE, SCAN_SIZE, GRP_SIZE, TG_SIZE, ZONE_MEM_SIZE,
                       decode_channel, encode_channel,
                       decode_scanlist, encode_scanlist,
                       decode_contact, encode_contact, encode_contact_id_table,
-                      build_regions, decode_image, cmd_imagediff)
+                      build_regions, decode_image, cmd_imagediff, BM_CONTACT)
 
 GOLDEN = os.path.join(os.path.dirname(__file__), "..", "export",
                       "geraet-backups", "2026-12-11_nach-v0270-flash.img")
@@ -133,6 +133,16 @@ class TestContact(unittest.TestCase):
         self.assertEqual(rec[0], 1)
         self.assertEqual(rec[2:6], bcd_id_encode(262))
         self.assertEqual(wide_decode(rec, 6, 16), "DL/HH")
+
+    def test_contact_bitmap_inverted(self):
+        # HW-belegegt 2026-12-11: Kontakt-Bitmap bit=1 heisst Slot FREI
+        regions = dict((a, d) for a, d in build_regions(
+            {"channels": [], "vfos": [], "zones": [], "scanlists": [],
+             "grouplists": [], "radioids": [],
+             "contacts": [dict(type=1, alert=0, number=262, name="A")]}))
+        bm = regions[BM_CONTACT]
+        self.assertEqual(bm[0] & 1, 0)            # Slot 0 belegt -> bit 0
+        self.assertEqual(bm[0] & 2, 2)            # Slot 1 frei   -> bit 1
 
     def test_id_table_sorted(self):
         # HW-verifiziert (Golden-Backup): (bcd_id << 1) | isGroup @0,

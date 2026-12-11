@@ -497,7 +497,11 @@ def build_regions(model):
     out.append((BM_SCAN, bitmap_bytes(len(model["scanlists"]), SCAN_MAX)))
     out.append((BM_RADIOID, bitmap_bytes(len(model["radioids"]), RID_MAX)))
     out.append((BM_GROUP, bitmap_bytes(len(model["grouplists"]), GRP_MAX)))
-    out.append((BM_CONTACT, bitmap_bytes(len(model["contacts"]), TG_MAX)))
+    # Kontakt-Bitmap ist INVERTIERT (Bit gesetzt = Slot frei) — qdmr/
+    # anytone_proto.BITMAP_ADDR; HW-belegegt 2026-12-11: falsche Polaritaet
+    # liess das Geraet 9957 statt 43 Kontakte melden.
+    out.append((BM_CONTACT, bitmap_bytes(len(model["contacts"]), TG_MAX,
+                                         inverted=True)))
     return out
 
 

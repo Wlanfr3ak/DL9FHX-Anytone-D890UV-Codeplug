@@ -115,6 +115,7 @@ FIXED_SEGMENTS = [
     (0x03700000, 0x1540, "AnalogQuickCalls, StatusMessages, HotKeys, GroupList-Bitmap (@0x3701510)"),
     (0x03703900, 0x0020, "OneKey-Trailer (preserved, qdmr allocateUpdated)"),
     (0x03880000, 0xA000, "Airband-Kanaele (256) + Airband-Zonen (16)"),
+    (0x03980000, 0x0500, "Kontakt-Bitmap (INVERTIERT: Bit=frei) — ohne sie ist die Bitmap ein Golden-Blindspot"),
     (0x02080000, 0x9000, "Roaming-Kanaele + Roaming-Bitmaps + Roaming-Zonen"),
     (0x01F81000, 0x0200, "VFO A/B Kanal-Records"),
     (0x04A80000, 0x2000, "Satelliten-Config (25 Sats, Kepler-Elemente)"),

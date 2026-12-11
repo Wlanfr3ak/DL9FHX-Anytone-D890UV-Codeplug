@@ -125,6 +125,20 @@ def plan_unit_writes(unit_base, current, overlay):
     return out
 
 
+def diff_filter(writes, read_span):
+    """Nur Regionen behalten, deren Ziel-Bytes vom Geraete-Ist abweichen.
+
+    read_span(addr, n) -> aktuelle Bytes. Reduziert den Write auf die
+    echte Aenderung: unveraenderte Regionen (und damit ganze Units)
+    werden nie beruehrt — keine Erase-Zyklen ohne Nutzen."""
+    out = []
+    for addr, data in writes:
+        cur = read_span(addr, len(data))
+        if cur != data:
+            out.append((addr, data))
+    return out
+
+
 def build_write_plan(writes, read_unit):
     """read_unit(unit_base) -> 0x40000 aktuelle Bytes (frisch gelesen!).
 
@@ -148,11 +162,23 @@ def write_model(dev, model, status=lambda m: None, dry_run=False):
     ersten Write."""
     validate_model(model)
     writes = build_regions(model)
-    units = touched_units(writes)
-    status("%d Ziel-Regionen, %d beruehrte Erase-Units"
-           % (len(writes), len(units)))
 
-    # Phase 1: ALLE Units frisch lesen (vor jedem Write!)
+    def read_span(addr, n):
+        a0 = addr & ~(FRAME - 1)
+        a1 = (addr + n + FRAME - 1) & ~(FRAME - 1)
+        return dev.read(a0, a1 - a0)[addr - a0: addr - a0 + n]
+
+    # Phase 0: Diff — nur geaenderte Regionen schreiben (alle Reads
+    # strikt vor dem ersten Write, Session-Semantik)
+    writes = diff_filter(writes, read_span)
+    units = touched_units(writes)
+    status("%d geaenderte Regionen, %d beruehrte Erase-Units"
+           % (len(writes), len(units)))
+    if not writes:
+        status("Geraet bereits auf Zielstand — nichts zu schreiben")
+        return []
+
+    # Phase 1: ALLE beruehrte Units frisch lesen (vor jedem Write!)
     current = {}
     for ub in sorted(units):
         current[ub] = dev.read(ub, UNIT)
@@ -174,13 +200,23 @@ def write_model(dev, model, status=lambda m: None, dry_run=False):
 
 def verify_units(dev, blocks):
     """Post-Reboot-Verify in einer NEUEN Session (nach END+Power-Cycle):
-    jede geschriebene Adresse frisch lesen und vergleichen."""
+    jede geschriebene Adresse frisch lesen und vergleichen.
+
+    Toleranz wie goldendiff: monotoner Flash-Bitverlust (Bits fallen
+    nur 1->0; got ⊆ blk bitweise) gilt als Hardware-Noise, nicht als
+    Fehler — HW-belegegt: Zelle @0x360020e haelt bit 2 nicht mehr
+    (0x44 programmiert -> 0x40 gelesen, stuck-at-0)."""
     bad = []
+    noise = 0
     for addr, blk in blocks:
         got = dev.read(addr, FRAME)
-        if got != blk:
+        if got == blk:
+            continue
+        if all((g & ~b) == 0 for g, b in zip(got, blk)):
+            noise += 1
+        else:
             bad.append((addr, blk, got))
-    return bad
+    return bad, noise
 
 
 # ------------------------------------------------------------------- CLI
@@ -230,14 +266,17 @@ def cmd_write(import_set, port=None, dry_run=False, yes=False):
         print("END gesendet; warte auf Reboot…")
         dev2 = proto.reconnect(port)
         try:
-            bad = verify_units(dev2, blocks)
+            bad, noise = verify_units(dev2, blocks)
         finally:
-            dev2.close()
+            dev2.abandon()               # Read-only-Session: kein END
         if bad:
             print("VERIFY FAILED: %d Positionen, erste @%08x"
                   % (len(bad), bad[0][0]))
             return 1
-        print("VERIFY PASS: %d Bloecke byte-exakt" % len(blocks))
+        print("VERIFY PASS: %d Bloecke byte-exakt"
+              "%s" % (len(blocks),
+                      "" if not noise else
+                      " (+ %d monotoner Bitverlust, toleriert)" % noise))
         return 0
     finally:
         try:

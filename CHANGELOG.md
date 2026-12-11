@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.33.0 – 2026-12-12
+- **Phase 3-HW auf Hardware bestanden** (Geraet DL9FHX, FW V100):
+  (1) **No-op-Write** — 8122/8123 16B-Bloecke byte-exakt verifiziert
+  nach END-Commit + Reboot + frischer Session; RMW-Erhaltung aller 18
+  beruehrten Units bewiesen. Die 1 Abweichung ist die bekannte
+  Verschleisszelle @0x360020E (0x44 programmiert → 0x40 gelesen,
+  stuck-at-0 — bitweise monoton, jetzt als Noise toleriert).
+  (2) **Einzeländerung** — Zone 0 „PRS"→„PRS-TEST" geschrieben,
+  VERIFY PASS 94/94, am Geraet sichtbar bestaetigt.
+- **Diff-Filter im Write-Pfad**: nur geaenderte Regionen werden
+  geschrieben — unveraenderte Units werden nie beruehrt (Einzel-
+  aenderung beruehrte 2 statt 18 Units, 94 statt 8123 Bloecke).
+  No-op-Write auf einem bereits aktuellen Geraet schreibt jetzt null.
+- **Encoder-Bugfix auf Hardware gefunden + korrigiert**: Kontakt-Bitmap
+  ist INVERTIERT (Bit gesetzt = Slot frei); falsch kodiert meldete das
+  Geraet 9957 statt 43 Kontakte. Golden-Blindspot geschlossen:
+  BM_CONTACT @0x3980000 ist jetzt eigenes Backup-Segment (war zuvor in
+  keinem Backup enthalten — „nicht im Backup: 1250"). Verify toleriert
+  monotonen Bitverlust; Verify-Session endet ohne END (kein Extra-
+  Reboot). Tests: 20+24+13+proto gruen.
+
 ## 0.32.0 – 2026-12-12
 - **Phase 3 implementiert**: neues `tools/minwrite.py` — Minimal-Write-
   Pfad mit Erase-Unit-RMW (alle beruehrten Units frisch lesen vor dem

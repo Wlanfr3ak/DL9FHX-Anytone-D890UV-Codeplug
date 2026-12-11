@@ -158,18 +158,51 @@ class TestSession(unittest.TestCase):
         self.assertFalse(any(op[0] == "R" for op in dev.ops[first_w:]))
         self.assertTrue(blocks)
         # Verify gegen dasselbe Fake-Geraet (Flash = geschriebene Bloecke)
-        bad = verify_units(dev, blocks)
+        bad, noise = verify_units(dev, blocks)
         self.assertEqual(bad, [])
+        self.assertEqual(noise, 0)
 
     def test_verify_detects_mismatch(self):
         dev = FakeDev()
-        bad = verify_units(dev, [(0x02000000, b"\xaa" * 16)])
+        bad, _ = verify_units(dev, [(0x02000000, b"\xaa" * 16)])
+        self.assertEqual(len(bad), 1)
+
+    def test_verify_tolerates_monotonic_bitloss(self):
+        dev = FakeDev()
+        # geschrieben 0x44, gelesen 0x40 (stuck-at-0, HW-belegegt)
+        dev.flash[0x02000000] = bytes([0x40] + [0xFF] * 15)
+        bad, noise = verify_units(dev, [(0x02000000, bytes([0x44] + [0xFF] * 15))])
+        self.assertEqual(bad, [])
+        self.assertEqual(noise, 1)
+        # umgekehrte Richtung (0->1) ist ein echter Fehler
+        dev.flash[0x02000010] = bytes([0x44] + [0xFF] * 15)
+        bad, _ = verify_units(dev, [(0x02000010, bytes([0x40] + [0xFF] * 15))])
         self.assertEqual(len(bad), 1)
 
     def test_dry_run_writes_nothing(self):
         dev = FakeDev()
         write_model(dev, model_ok(), dry_run=True)
         self.assertFalse(any(op[0] == "W" for op in dev.ops))
+
+    def test_diff_filter(self):
+        ff = b"\xff" * 16
+        reads = {(0x02000000, 16): ff, (0x02000010, 16): b"\xaa" * 16}
+        writes = [(0x02000000, ff), (0x02000010, b"\xaa" * 16),
+                  (0x02000020, b"\xbb" * 16)]
+        out = mw.diff_filter(writes, lambda a, n: reads.get((a, n), ff))
+        self.assertEqual(out, [(0x02000020, b"\xbb" * 16)])
+
+    def test_noop_writes_nothing(self):
+        # Geraet bereits auf Zielstand: null Writes, null Unit-Reads
+        m = model_ok()
+        dev = FakeDev()
+        blocks1 = write_model(dev, m)          # erster Write (FF-Flash)
+        self.assertTrue(blocks1)
+        dev2 = FakeDev()
+        dev2.flash = dict(dev.flash)           # Zustand nach dem Write
+        blocks2 = write_model(dev2, m)         # zweiter Write = No-op
+        self.assertEqual(blocks2, [])
+        self.assertFalse(any(op[0] == "W" for op in dev2.ops))
 
 
 GOLDEN = "../export/geraet-backups/2026-12-11_nach-v0270-flash.img"
@@ -217,7 +250,8 @@ class TestGoldenNoop(unittest.TestCase):
         print("  golden-noop: %d Bloecke, mismatch=%d, noise=%d"
               % (len(blocks), mismatch, noise))
         self.assertEqual(mismatch, 0)
-        self.assertEqual(verify_units(dev, blocks), [])
+        bad, _ = verify_units(dev, blocks)
+        self.assertEqual(bad, [])
 
 
 if __name__ == "__main__":
