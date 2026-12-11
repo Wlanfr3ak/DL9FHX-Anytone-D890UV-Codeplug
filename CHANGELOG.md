@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.6 – 2026-12-12
+- WiMo-Boot-Logo durch Nutzer am Geraet bestaetigt — Kette „Bytes im
+  Forensik-Dump = Boot-Screen" geschlossen; Logo pixel-perfekt
+  reproduzierbar gesichert (docs/protokoll.md).
+
 ## 0.29.5 – 2026-12-12
 - **WiMo-Boot-Logo identifiziert und pixel-perfekt dekodiert** — der
   eigentliche Boot-Splash liegt bei **NAND 0x000000** (nicht 0x40000),

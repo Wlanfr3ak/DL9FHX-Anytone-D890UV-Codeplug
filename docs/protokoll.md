@@ -250,7 +250,9 @@ Konsequenzen:
 - Inhalt: IC/Chip-Umriss mit Anschlusspins oben+unten, **„WiMo" mittig**,
   Pin-1-Marker-Dreieck links unten — exakt die Nutzer-Beschreibung,
   das WiMo-Firmenlogo. Renders: `export/geraet-backups/wimo_logo_final.png`
-  (4×), `wimo_logo_1x.png` (1:1)
+  (4×), `wimo_logo_1x.png` (1:1). **Vom Nutzer am Geraet bestaetigt**
+  (2026-12-12) — Kette „Bytes im Dump = Boot-Screen" geschlossen; das
+  Logo ist damit pixel-perfekt reproduzierbar gesichert.
 - Boot-Ablauf (FW-Strings @`0x0816ef68/96` + User-Beobachtung):
   „Booting…/Please Wait!"-Textscreen → **WiMo-Logo von NAND `0x0`** →
   Normalbetrieb
