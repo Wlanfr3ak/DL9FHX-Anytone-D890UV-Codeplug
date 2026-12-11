@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.40.0 – 2026-12-12
+- **Firmware-RE-Vertiefung** (`docs/firmware-re.md`, neu) — Funktions-Level-
+  Reverse-Engineering auf dem Ghidra-Projekt `D890UVFW`:
+  - **Bootloader-Region komplett decompiliert**: alle 161 Funktionen unter
+    `0x0800c000` (51 KiB), 0 Fehler. Autarkes Subsystem: Vektortabelle,
+    frühe Init mit Callback-Vtable, Update-/Flash-Logik.
+  - **Zentraler UI-Dispatcher identifiziert** (`FUN_0800a960`): Tasten-Token
+    `DAT_20002a88` × Screen-Mode `DAT_20004b98`, Tasten teils als ASCII
+    (`'X'`); Ziffern-/Menü-/Confirm-Handler benannt.
+  - **Peripherie-Registrierung**: Timer-Input-Capture-Kanäle TIM1–TIM17
+    inkl. STM32U5-Secure-Aliase `0x5xxxxxxx`, drei IC-Callbacks je Kanal.
+  - **32 versteckte indirekte Einstiege** gefunden (vom Auto-Analyzer nie
+    disassemblierter Code), 20 decompiliert — uC/OS-II-Task-Tick-Loops.
+  - **Zugriffsmodell vermessen**: UI-Strings via multilingualen Deskriptor-
+    Tabellen; AT/TLE-Strings indirekt über Zeigertabellen in `0x814xxxx`;
+    Speex-Codebooks direkt referenziert (426 Keys — Encoder aktiv).
+  - **Totzonen-Rätsel dokumentiert**: 24 KiB Boot-/Test-Strings in
+    `0x816c000`–`0x8171c00` unreferenziert — drei Hypothesen + empirischer
+    Auflösungspfad.
+  - RAM-Karte (10 verifizierte Symbole) + Engine-Rangliste +
+    priorisierte Folgarbeit (Testmodus-Entry, AT-Parser, Recording-Pfad,
+    Propagator).
+  - Warum: strukturierte Vertiefung „Licht ins Dunkle" — alle Artefakte
+    reproduzierbar abgelegt (`analysis/ghidra/`), Scripts dokumentiert.
+  - Quelle: Ghidra 12.2 headless; kein Hardware-Zugriff nötig.
+
 ## 0.39.0 – 2026-12-12
 - **Ghidra-Tiefgang der MCU-Firmware** (`docs/firmware-internals.md`,
   neues Kapitel + Arbeitsdaten unter `analysis/ghidra/`) — vollständige
