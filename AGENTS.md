@@ -31,6 +31,17 @@ Erstellung eines Codeplugs für das Anytone **D890UV** Funkgerät.
   - Quelle der Daten (z. B. Relais-Liste, CPS-Export, manuelle Eingabe)
 - Format: jeweils neuester Eintrag oben.
 
+### 3. README & Releases mitpflegen
+
+- **`README.md`** wird bei jeder Feature-, Workflow- oder Struktur-Änderung **im selben Commit** aktualisiert (Features, Verzeichnisstruktur, Workflow, Fallen). README ist kein Nachzügler.
+- **Bei jedem Version-Bump** wird ein annotierter Git-Tag `vX.Y.Z` auf den Version-Commit gesetzt und mitgepusht:
+  ```bash
+  git tag -a vX.Y.Z -m "vX.Y.Z: <Kernpunkte aus dem Changelog>"
+  git push origin main vX.Y.Z
+  ```
+  Die Tags erscheinen auf GitHub unter **Releases** — so bleibt die Release-Liste ohne Zusatztooling aktuell.
+- Bei MINOR/MAJOR trägt die Tag-Message die Kernpunkte des Changelog-Eintrags; bei PATCH genügt die Kurzzeile.
+
 ## Vorhandene Daten / Ausgangslage
 
 Verzeichnis `Factory Config/`:

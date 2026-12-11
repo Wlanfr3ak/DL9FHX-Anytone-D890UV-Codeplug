@@ -1,14 +1,18 @@
 # Codeplug-Generator – AnyTone AT-D890UV
 
-Generator und Werkzeugsammlung zum Erstellen eines konfigurierbaren,
-dokumentierten Codeplugs für das **AnyTone AT-D890UV** Handfunkgerät
-(**Firmware 1.04**, CPS `D890UV_1.04`).
+Generator und Werkzeugsammlung zum Erstellen, Verifizieren und **direkten
+Schreiben** eines konfigurierbaren, dokumentierten Codeplugs für das
+**AnyTone AT-D890UV** Handfunkgerät (**Firmware 1.04**, CPS `D890UV_1.04`
+— Firmware-Pin aus Verkäufer-Abmachung, keine FW-Updates).
 
 Das Projekt entstand aus dem Wunsch nach einem **pflegbaren** Codeplug:
 Statt Kanäle mühsam in der CPS zu tippen, werden alle Frequenzen aus
 Datenquellen und statischen Tabellen erzeugt – über eine Review-Maske
 auswählbar – und als CPS-kompatible CSV-Importe sowie direkt als
-`.rdt`-Patch ausgegeben.
+`.rdt`-Patch ausgegeben. Seit v0.21 kann das Gerät zusätzlich
+**vollständig ohne CPS** gelesen und beschrieben werden
+(`tools/anytone_proto.py`, Linux-tauglich, reines Python + pyserial) –
+inkl. Pflicht-Backup vor jedem Schreibzugriff.
 
 > **Hinweis:** Für den Sendebetrieb im Amateurfunkdienst ist eine
 > Amateurfunkzulassung erforderlich. Die mitgelieferten
@@ -39,97 +43,122 @@ auswählbar – und als CPS-kompatible CSV-Importe sowie direkt als
   `dmr_channels_by_network`): deutsche BM-TGs für DL-Relais, ZL-TGs
   (530 National, 5301–5304, XLX-Bridges) für Neuseeland, eigenes MARC-Profil
   für ZL-TRBO (statisch provisionierte TGs: TS2 TG530/TG9, TS1 TG1/TG13/TG8)
+- **„Nachhause-Zonen"** (`dmr_channels_home`): jedes BrandMeister-Relais
+  bekommt eine Extra-Zone `<CALL>-DL` mit den DL/SH-Talkgroups auf TS1
+  (TG262 DL, HH-SH, OH-Nord/Süd …) – dynamisches Aufmachen beliebiger
+  TGs funktioniert nur auf BM, nicht auf ZL-TRBO
+- **Pi-Star-Hotspot** als eigene Zonen (`PISTAR` ZL-Profil / `PISTAR-DL`
+  Heimat-Profil) auf 438.800 MHz
 - **DMR-Quellen kombiniert:** DARC-Relaisliste + radioid.net (Letztere
   deckt Netze ab, die der DARC-Liste fehlen – z. B. das komplette
   ZL-TRBO-Netz inkl. ZL2JA Whanganui 439.2375 MHz); Scanlisten je
   Region+Netz getrennt (`NZ-NORD TRBO SC` vs. `NZ-NORD BM SC`)
+- **Bandsperre gelöst & dokumentiert:** „Band Error" auf dem Gerät war
+  der Werks-Bandmode; Umstellung auf **Mode 0** (TX 136–174 / 400–480)
+  über CPS – Verifikation jetzt auch über das Identify-Byte 8
+  (`docs/bandsperre.md`)
+- **CPS-Automatisierung** (`cps_auto.py`): komplette Windows-Pipeline
+  (Import → Save → Scanlisten-Injektion → Write To Radio) ohne
+  Handklicks
+- **Druck-PDF** (`mkprint.py`): Laminiertaugliche Codeplug-Übersicht –
+  Karte (nummerierte Relais-Marker), Tabellen je Dienst, eigene Seite
+  mit den **DMR-Talkgroups getrennt nach Netz** (BM-NZ / BM-DE
+  „Nachhause" inkl. `-DL`-Zonenliste / ZL-TRBO statisch)
+- **Direkter Gerätezugriff ohne CPS** (`anytone_proto.py`, Linux-tauglich):
+  bitmap-getriebenes Vollbackup inkl. Vital-Regionen (Kalibrierung,
+  LocalInfo), Restore mit Pflicht-Backup + Referenz-Diff +
+  Cross-Session-Verify, Firmware-Write-Whitelist, Sektor-Marker-/Vital-
+  Schutz – auf FW 1.04 hardware-verifiziert (0/22892 Mismatches).
+  Details: `docs/protokoll.md`
 - **`.rdt`-Reverse-Engineering**: Scanlisten-Sektion vollständig
   dekodiert und gegen die CPS verifiziert (byte-identischer
-  Re-Save). Details: `docs/rdt-format.md`
-- **Versionierung + Changelog-Pflicht** (`VERSION`, `CHANGELOG.md`)
+  Re-Save); Versionslisten aus Ghidra. Details: `docs/rdt-format.md`,
+  `docs/ghidra-re.md`
+- **Versionierung + Changelog-Pflicht** (`VERSION`, `CHANGELOG.md`),
+  README/Tag-Pflege geregelt in `AGENTS.md`
 
 ## Verzeichnisstruktur
 
 ```
-├── AGENTS.md                 # Projektregeln / Roadmap (AP 1-6)
+├── AGENTS.md                 # Projektregeln / Roadmap (AP 1-6) + Pflichtregeln
 ├── CHANGELOG.md              # ausführlicher Änderungsverlauf
 ├── VERSION                   # aktuelle Version (MAJOR.MINOR.PATCH)
 ├── config/
 │   ├── codeplug.yaml         # Master-Config (Regionen, TGs, Dienste, Limits)
+│   ├── codeplug-nz.yaml      # NZ-Preset (Whanganui, ZL-TRBO, DL-Heimatzonen)
 │   └── schema/               # JSON-Schema zur Validierung
 ├── data/                     # statische Kanaltabellen (CSV-Seeds)
 │   ├── license_free.csv      # Freenet, PMR446, LPD433
 │   ├── marine.csv            # Seefunkkanäle
-│   ├── airband_de.csv        # Flugfunk DE (teils unverifiziert)
-│   ├── fm_broadcast_de.csv   # UKW-Sender DE
+│   ├── airband_de.csv / airband_nz.csv
+│   ├── fm_broadcast_de.csv / fm_broadcast_nz.csv
 │   ├── satellites.csv        # FM-Sats + NOAA-APT
 │   └── radiosonde.csv        # Wettersonden-Startorte + Frequenzen
 ├── docs/
+│   ├── protokoll.md          # Geräte-Wire-Protokoll, Memory-Map, Write-Safety
+│   ├── versionen.md          # Firmware-/CPS-/Dateiformat-Versionen + Risiken
+│   ├── bandsperre.md         # Band/Mode-Codes, „Band Error"-Lösung
 │   ├── rdt-format.md         # .rdt-Reverse-Engineering (Felder, Offsets)
+│   ├── ghidra-re.md          # Ghidra-Befunde (Serializer, Versionslisten)
 │   ├── datenquellen.md       # Quellen & Datenqualität
 │   └── schema/               # CPS-CSV-Formatdoku je Dateigruppe
 ├── tools/
 │   ├── cpsgen.py             # fetch -> review -> build
 │   ├── rdt_scanlist.py       # Scanlisten direkt ins .rdt schreiben
-│   ├── requirements.txt
-│   └── README.md
+│   ├── cps_auto.py           # CPS-Pipeline-Automatisierung (Windows/pywinauto)
+│   ├── mkprint.py            # Druck-PDF (Karte + Tabellen + TG-Übersicht)
+│   ├── anytone_proto.py      # direkter Gerätezugriff ohne CPS (Linux/Win)
+│   ├── test_anytone_proto.py # Offline-Selbsttest (Mock-Serial, 40 Tests)
+│   ├── ghidra/               # Ghidra-Analyse-Skripte + Logs
+│   └── README.md             # Tool-Details
 └── export/                   # generiert (nicht im Repo):
     ├── candidates.json, review.html, selection.json
     ├── YYYY-MM-DD-codeplug/  # kompletter CSV-Satz
-    └── import-set/           # Import-Set + 00-ANLEITUNG.txt
+    ├── import-set/           # Import-Set + 00-ANLEITUNG.txt
+    ├── codeplug-nz/print/    # codeplug-uebersicht.pdf + Karte
+    └── geraet-backups/       # automatische Geräte-Dumps (anytone_proto)
 ```
 
 ## Installation
 
 ```bash
-pip install -r tools/requirements.txt   # Python >= 3.10, requests, pyyaml
+pip install -r tools/requirements.txt   # Python >= 3.10
+# requests, pyyaml, pyserial (+ windows-only: pywinauto, pygetwindow für cps_auto)
 ```
 
 ## Workflow
 
-### 1. Regionen in `config/codeplug.yaml` definieren
-
-```yaml
-regions:
-  - name: "Kiel"
-    bundesland: "Schleswig-Holstein"
-    radius_km: 200
-    services: [dmr, analog_repeater, fm_broadcast, airband,
-               marine, license_free]
-  - name: "NZ-NORD"            # Auslandsregion: locator + lat/lon + dxcc
-    locator: "RF75"
-    lat: -39.5
-    lon: 175.6
-    dxcc: "zl"
-    radius_km: 500
-    services: [dmr, analog_repeater]
-```
-
-Weitere Schalter: `limits` (pro Region, nächste Entfernung zuerst),
-`radio_ids` (eigene DMR-ID!), `contacts`, `dmr_channels` /
-`dmr_channels_by_region`, `license_free`, `satellites`, `radiosonde`,
-`aprs`, `gps_roaming`.
-
-### 2. Frequenzen recherchieren
+### A) Automatisierte CPS-Pipeline (Windows, mit Hersteller-CPS)
 
 ```bash
-python tools/cpsgen.py fetch
-# -> export/candidates.json + export/review.html
+python tools/cpsgen.py fetch                                   # Kandidaten
+# export/review.html im Browser: auswählen, speichern
+python tools/cpsgen.py build --selection export/selection.json # CSVs
+python tools/cps_auto.py ...                                   # Import->Save->Inject->Write
+python tools/mkprint.py                                        # Druck-PDF
 ```
 
-### 3. In der Maske auswählen
+Details und Parameter: `tools/README.md`. Die Pipeline sichert vor dem
+Schreiben den Gerätezustand (CPS-Read + binäres `.rdt`-Backup in
+`export/geraet-backup/`) und portiert manuelle Geräte-Fixes (z. B. APRS)
+in die Config, statt sie zu überschreiben.
 
-`export/review.html` im Browser öffnen, Einträge anhaken/abwählen,
-Namen anpassen, Auswahl speichern → `export/selection.json`.
-
-### 4. CSVs erzeugen
+### B) Direkt ohne CPS (Linux/Windows, reines Python)
 
 ```bash
-python tools/cpsgen.py build --selection export/selection.json
-# -> export/YYYY-MM-DD-codeplug/ (38 Dateien) + export/import-set/
+python tools/anytone_proto.py info        # Modell/FW-Revision/Band-Code
+python tools/anytone_proto.py backup export/geraet-backups/backup.img
+python tools/anytone_proto.py restore backup.img --dry-run   # Plan ohne Writes
+python tools/anytone_proto.py restore backup.img             # Pflicht-Backup -> Write -> Verify
 ```
 
-### 5. In die CPS importieren
+Sicherheitsregeln sind hart codiert: **Pflicht-Vollbackup vor jedem
+Write** (Datum/Uhrzeit im Namen), Referenz-Diff vor dem Schreiben,
+Cross-Session-Verify nach END/Reboot, keine Writes auf Vital-Regionen/
+Flash-Sektor-Marker, Firmware-Whitelist (`V100`) mit `--force`-Notausgang,
+Stun/Kill-Guard. Siehe `docs/protokoll.md`.
+
+### C) Manuell in der CPS (Fallback)
 
 Reihenfolge steht in `export/import-set/00-ANLEITUNG.txt`:
 
@@ -138,15 +167,10 @@ Reihenfolge steht in `export/import-set/00-ANLEITUNG.txt`:
    (**nicht** „Import From File List" – der ist in dieser CPS-Version
    defekt, ebenso der `ScanList.CSV`-Einzelexport-Import)
 3. Codeplug als `.rdt` speichern
-
-### 6. Scanlisten injizieren (der defekte CPS-Import wird umgangen)
-
-```bash
-python tools/rdt_scanlist.py CODEPLUG.rdt export/import-set/ScanList.CSV fertig.rdt
-```
-
-`fertig.rdt` in der CPS öffnen (Scanlisten prüfen), dann aufs Gerät
-schreiben.
+4. Scanlisten injizieren:
+   `python tools/rdt_scanlist.py CODEPLUG.rdt export/import-set/ScanList.CSV fertig.rdt`
+5. `fertig.rdt` in der CPS öffnen (Scanlisten prüfen), dann aufs Gerät
+   schreiben.
 
 ## Bekannte CPS-Fallen (FW 1.04)
 
@@ -157,14 +181,20 @@ schreiben.
   „Get File Data Error" beim Öffnen.
 - `OptionalSetting.CSV` darf laut AnyTone nicht re-importiert werden
   (Geräteeinstellungen wie Rauschsperre direkt am Gerät/in der CPS
-  setzen).
+  setzen). Der CPS-CSV-Export bildet Timezone/SQL-Level ohnehin nicht
+  ab (lossy) → vollständige Gerätesicherung nur binär.
+- **„Band Error"** beim Senden = falscher Werks-Bandmode →
+  `docs/bandsperre.md`.
 
 ## .rdt-Format (Stand der Analyse)
 
-Dokumentiert in `docs/rdt-format.md`:
+Dokumentiert in `docs/rdt-format.md` / `docs/ghidra-re.md`:
 
 - Header `V1320` (FW 1.04) / `V1318` (FW 1.03), Größenfeld @5 =
   Dateigröße −14, **keine Prüfsumme**
+- CPS akzeptiert .rdt-Dateiformate: **V1220, V1230, V1231–V1260(61),
+  V1320** (Versionslisten aus Ghidra; das sind **Dateiformat**-Versionen,
+  keine Firmware-Versionen!)
 - Kanal-Records variabel: Name ASCII (≤16, bei 16 ohne NUL),
   RX/TX-Freq als u32LE/10 Hz bei Name−46/−41, Kanal-Index −48,
   Typ −42, CTCSS-Indizes −30/−29/−26/−25, DMR Call-Type −13,
@@ -186,15 +216,22 @@ Siehe `docs/datenquellen.md`. Kurz:
   weltweit per `dxcc` filterbar), ergänzt durch radioid.net
   (`rptrs.json` – DMR-only, Netz + TS-Belegung; Geocoding der Standorte
   via Nominatim mit Cache, siehe `docs/datenquellen.md`)
-- **DMR-Talkgroups:** BrandMeister-TG-Liste
+- **DMR-Talkgroups:** BrandMeister-TG-Liste, AREC/ZL-TRBO-Belegung
 - **Wettersonden:** radiosondes.la-radio.eu + radiosondy.info
 - **Airband/UKW/Sats:** `data/*.csv` Seeds, teils `verified=false`
   → in der Maske ⚠-gekennzeichnet
 
 ## Mitmachen / Regeln
 
-Siehe `AGENTS.md`: Jede Änderung bekommt eine neue `VERSION`
-(`MAJOR.MINOR.PATCH`) und einen ausführlichen `CHANGELOG.md`-Eintrag.
+Siehe `AGENTS.md`:
+
+1. Jede Änderung bekommt eine neue `VERSION` (`MAJOR.MINOR.PATCH`)
+   und einen ausführlichen `CHANGELOG.md`-Eintrag.
+2. **`README.md` wird im selben Commit mitgepflegt** (Features,
+   Struktur, Workflow).
+3. Bei jedem Version-Bump wird ein annotierter Git-Tag `vX.Y.Z`
+   gesetzt und gepusht (erscheint als GitHub-Release).
+
 Doku und Changelog auf Deutsch.
 
 ## Lizenz

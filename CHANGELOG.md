@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.24.1 – 2026-12-11
+- **README + Releases nachgezogen** (Nutzerhinweis: beide waren seit v0.10.x
+  verwaist):
+  - `README.md` komplett überarbeitet auf den aktuellen Projektstand:
+    Bandsperre/Mode-0, CPS-Automatisierung (`cps_auto.py`), Druck-PDF
+    (`mkprint.py`), direkter Gerätezugriff ohne CPS (`anytone_proto.py`
+    inkl. Sicherheitsregeln), `dmr_channels_home`/Hotspot, Verzeichnis-
+    und Workflow-Abschnitte aktualisiert (drei Pfade: automatisierte
+    CPS-Pipeline / direkt ohne CPS / manuell).
+  - **Neue Pflichtregel 3 in `AGENTS.md`**: README wird bei Feature-/
+    Workflow-Änderungen im selben Commit mitgepflegt; bei jedem
+    Version-Bump wird ein annotierter Git-Tag `vX.Y.Z` gesetzt und
+    gepusht (erscheint auf GitHub unter Releases).
+  - **Nachträgliche annotierte Tags** für alle Versionen seit v0.18.1
+    auf die jeweiligen Versions-Commits gesetzt und gepusht —
+    die GitHub-Release-Liste ist jetzt vollständig.
+
 ## 0.24.0 – 2026-12-11
 - **PDF: neue Sektion „DMR-Talkgroups im Codeplug"** (Nutzerwunsch,
   eigene Seite am Ende) — drei getrennte Tabellen mit TG-Nr/Name/Slot:
