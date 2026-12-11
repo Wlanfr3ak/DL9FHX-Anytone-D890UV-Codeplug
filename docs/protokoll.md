@@ -130,16 +130,42 @@ Verwaltung) und gilt unabhaengig von der Firmware.
    please initialise the radio!"* **werkzuruecksetzen** (Operator-Config
    zerstoert). Die CPS schreibt sie nie (9976 Write-Frames, 0 Treffer).
    `anytone_proto.py` verweigert solche Writes hart (`ProtoError`).
-2. **Sparse Writes sind sicher**: die Firmware macht Read-Modify-Write
-   intern — die CPS selbst fuellt Erase-Units im schlimmsten Fall nur zu
-   0,02 %. Es ist also NICHT noetig, ganze Units zu restaurieren.
-3. **Kanaele ohne Zonen = Brick**: ein Codeplug mit Kanaelen, aber null
-   Zonen, ist ein invalider Zustand — gleiche Brick-Meldung. Bei raw
-   Restore unmoeglich (Zustand stammt vom Geraet), bei kuenftiger
-   Codeplug-Generierung zwingend pruefen. Weitere Hardware-belegeegte
-   Ursachen derselben Meldung: Kanal-Kontakt-Index `0xFFFFFFFF` an
-   Record+0x14 (boot-check) und die Sektor-Marker aus (1). Recovery immer:
-   On-Radio-Init + voller Codeplug aus der **offiziellen CPS**.
+2. **Erase-Unit-Gesetz (KORREKTUR 2026-12-12, hardware-gemessen)**:
+   Erase-Unit = **`0x40000` (256 KB), aligned** (adressmaessig: alles im
+   selben `0x80000`-aligned Block). **Jeder Write in eine Unit erasest
+   die gesamte Unit beim END-Commit; nur Bytes ueberleben, die in
+   derselben Session erneut uebertragen wurden.** Die Firmware macht
+   KEIN internes Read-Modify-Write — die CPS ueberlebt nur, weil sie
+   alle nicht-`0xFF`-Bytes aller beruehrten Units vollstaendig sendet
+   (ihr normales Write-Set enthaelt z. B. `0x3500000`/`0x3500900`/
+   `0x3501280`/`0x3482e00`/`0x3483000` immer mit). Konsequenz fuer
+   unseren Minimal-Write-Pfad: **Host-seitiges RMW pro beruehrter Unit**
+   — Unit frisch lesen (vor jedem Write-Frame der Session!), Aenderungen
+   ueberlagern, alle nicht-`0xFF`-Bytes der Unit aufsteigend zurueck-
+   schreiben (sparse reicht: erase setzt `0xFF`, `0xFF`-Bytes muessen
+   nicht gesendet werden). Fremd-Brick-Beleg (codeplug-studio #768):
+   Writes nur in ChannelSet/ZoneAChannel eraseten OptionalSettings
+   **inkl. Power-on-Passwort-Flag + Sprache** → „Chinese-UI/Passwort-
+   Brick" — auf dem D890UV ohne PC-MODE-Ausweg (andernfalls Dealer).
+   Messung: 96/96 Sentinels — Writes in dieselbe Unit innerhalb einer
+   Session koexistieren (RAM-Staging, Union).
+3. **Boot-Validation / „Program Error"** (AesApp-Bootscreen-Doku +
+   codeplug-studio #880/#1125, operator-bestatigt): das Geraet prueft
+   den Codeplug beim Start — Fehler zeigt „Program Error / Please
+   Initialize / The Radio! / Confirm". Belegte Ursachen:
+   (a) **keine Zone** bzw. **null sichtbare Zonen** (ZoneHide-Bitmap:
+   Bit gesetzt = versteckt; all-`0xFF`-Fuellung = null sichtbare Zonen
+   → Error!),
+   (b) **keine Radio ID** (beim D890UV nur in DMR relevant),
+   (c) **Zone A oder B ohne Kanaele**,
+   (d) **gewaehlter Kanal oder dessen Kontakt ausserhalb der gueltigen
+   Bereiche** (u. a. Kontakt-Index `0xFFFFFFFF` an Record+0x14),
+   (e) die Sektor-Marker aus (1).
+   **Kein Brick im harten Sinn**: auf diesem Screen akzeptiert das
+   Geraet weiterhin den Computer — Rewrite eines validen Codeplugs
+   moeglich. MENU/Confirm = Werksreset (erasest Codeplug — Logo bleibt
+   im UPDATE-Pfad unberuehrt). Guards als Code in `flashimg.py` (B1/B2)
+   + Write-Pfad muss zusaetzlich „>=1 sichtbare Zone" erzwingen.
 4. **Vital-Regionen niemals schreiben** (`0x04F00000`–`0x04FFFFFF`):
    Kalibrierung (werksindividuell, unwiederbringlich) + LocalInfo
    (Identitaet/Serial/Stun-Kill/Band-Code). `restore()` ueberspringt
@@ -147,6 +173,15 @@ Verwaltung) und gilt unabhaengig von der Firmware.
 5. **Stun/Kill-Guard**: ist LocalInfo `+0x00` oder `+0x01` non-zero, darf
    **kein END** gesendet werden (END wuerde das Flag loeschen und
    LocalInfo erasen/rewriten) — Port ohne END schliessen, Power-Cycle.
+7. **RAM-Shadow / Verify erst nach Power-Cycle** (codeplug-studio #769):
+   Writes werden im RAM gestaged und erst beim END-Commit ins NAND
+   programmiert. **Read-back innerhalb derselben Session liefert den
+   RAM-Schatten, nicht den Flash-Inhalt** — In-Session-Verify ist
+   wertlos. Korrekte Pruefkette: END → Power-Cycle → neu verbinden →
+   frisch lesen → byte-vergleichen. Weitere Protokoll-Fakten aus der
+   Fremdmessung: Reads bis **240 B/Frame** akzeptiert (CPS nutzt nur 16),
+   Writes >16 B ungetestet; kontiguoere sequenzielle Reads ~116 kB/s,
+   Random-Access deutlich langsamer.
 6. **Boot-Logo / UI-Grafik niemals anfassen** (Verkäufer-Logo muss
    erhalten bleiben): Startlogo + UI-Bitmaps + Fonts liegen in eigenen
    NAND-Regionen im unteren logischen Raum (Boot-Logo @`0x0`, Stock-
@@ -201,6 +236,55 @@ Bad-Block-Liste; kann es sie nicht lesen, testet es alle Bloecke neu
 (Codeplug, Icons, Fonts, Logo, Kalibrierung!). Vendor-Hintergrund: zwei
 intern verschiedene Toshiba-Flash-Varianten zwangen den FW-Fix
 1.03→1.04; falsche Kombination zeigt „Flash Error!! Check&Change".
+
+### Boot-/Power-on-Messages (Semantik, AesApp-WebCPS-Manual verifiziert)
+
+Die FW-Strings liegen als gepackter UTF-16LE-Pool @CDD `0x16eebc`+,
+index-referenziert (keine direkten Zeiger — statisches Xref endet dort;
+Pool u. a. mit `uC/OS-II`-Tasknamen = Micrium-RTOS, Speex-Codec-Pfad,
+USB-CDC-Deskriptoren). Bedeutung der D890UV-relevanten Screens:
+
+| Screen | Bedeutung / Trigger | Konsequenz |
+|---|---|---|
+| `Booting... / Please Wait!` | normaler Start, jedes Power-on | — |
+| `RADIO IS / NOT ACTIVE` | Aktivierung fehlt | Dealer |
+| `Flash Error!! / Check&Change` (rot) | NAND-Chip nicht identifizierbar/antwortet nicht (vgl. Toshiba-Varianten) | Hardware-Fault, stoppt |
+| `Checking Flash / Please Wait` | Bad-Block-Liste unlesbar → kompletter Selbsttest **mit Total-Erase** (Codeplug+Icons+Fonts+Logo+Kalibrierung) | danach UPDATE MODE; Kalibrierung nur Dealer |
+| `Too Many / Bad Block` (rot) | zu viele defekte NAND-Bloecke | stoppt bei jedem Power-on, Dealer |
+| `Program Error / Please Initialize / The Radio! / Confirm` | Codeplug faellt die Boot-Validation (Details: WRITE-SAFETY 3) | **Computer wird akzeptiert → Rewrite moeglich**; MENU = Werksreset |
+| `PLEASE INPUT / THE PASSWORD!` | Power-on-Passwort aktiv; **Writes schlagen fehl bis zur Eingabe** (CPS meldet dann „Band Error!"); vergessen = Dealer (kein PC-MODE-Ausweg wie beim 878!) | Regel 2 verhindert genau diese Erasure- Falle: Passwort-Enable @OptSettings `0x3500000+0x07`, Zeichen @`0x3500920`, Sprache @`+0x05` — Erase auf `0xFF` = Passwort aktiv mit unbekanntem Wert |
+| `Initialize / Radio....` | Werksreset laeuft (nach Checking Flash, Sprachwechsel, PTT+PF1+PF2 beim Einschalten oder Reset-Frage) | Codeplug wird durch Factory ersetzt |
+| `Are you sure / you want to / Initialize radio? / Confirm / Exit` | Reset-Frage bei gehaltenen Tasten (PTT+PF1; nur solange „Startup Reset" aktiv) | Confirm = Werksreset, Exit = normaler Start |
+| `RTC ERROR! / RTC Trying...` | RTC-Pufferbatterie leer; 3 Versuche, dann Start ohne Uhrzeit | Batterie tauschen (Dealer) |
+| `Calibrate Date` | RTC wurde resetted → Datum/Zeit/Zone abfragen | setzen + MENU |
+| `Rf Error!! / Check&Change` (rot) | RF-Chip antwortet nicht | Hardware-Fault, stoppt |
+| `Stun` / Kill-Boot (Screen dunkel) | Remote-Stun/Kill-Kommando | Wake bzw. Dealer; s. WRITE-SAFETY 5 |
+
+### Erase-Unit-Inventur unserer Write-Regionen (Unit = 256 KB)
+
+Aus `flashimg.py`-Adressen × Unit-Grenzen. **Fett** markierte Units
+enthalten Fremdregionen, die beim Schreiben zwingend per RMW
+mitgeschickt werden muessen (sonst Erasure — s. WRITE-SAFETY 2):
+
+| Unit | Unsere Regionen | Kritische Co-Residenten |
+|---|---|---|
+| `0x01000000`–`0x01F80000` (je Bank 2 Units) | Kanaele inkl. VFO-Records #4000/#4001 (@`0x1F86000`) | keine bekannt |
+| `0x02000000`+ | Zonen-Memberlisten | keine bekannt |
+| `0x02100000` | Scanlisten | keine bekannt |
+| **`0x03480000`** | Bitmaps CH/ZONE/ZONE_HIDDEN/RADIOID/SCAN | **AlarmBitmap `0x3482e00`, AlarmData `0x3483000`, AutoRepeater `0x3483200`** (Fremd-Brick #768!) |
+| **`0x03500000`** | (ZoneAChannel `0x3500400` / ZoneBChannel `0x3500600` — derzeit nicht geschrieben) | **OptionalSettings Main/Ext/APRS inkl. Sprache + Power-on-Passwort** (Passwort-Brick ohne Ausweg!) + GPSRoaming |
+| `0x03600000` | Zonen-Namen | unbekannt → RMW pflicht |
+| `0x03680000` | RadioIDs | unbekannt → RMW pflicht |
+| `0x03700000` | BM_GROUP | unbekannt → RMW pflicht |
+| `0x03780000` | RX-Gruppen | unbekannt → RMW pflicht |
+| `0x03980000` | BM_CONTACT | unbekannt → RMW pflicht |
+| `0x03A00000` | Kontakte (TG) | unbekannt → RMW pflicht |
+| `0x03F40000` | TG_IDTAB | unbekannt → RMW pflicht |
+| `0x00000000` | **niemals** (SECTOR_META-Marker + WiMo-Logo @`0x0`) | Boot-Logo! |
+
+Sektor-Marker liegen an `+0x3FBF0`/`+0x3FFF0` **jeder** Unit — der RMW-
+Pfad muss sie beim Zurueckschreiben auslassen (Regel 1 greift bereits
+hart in `anytone_proto.py`).
 
 ### Icon-NAND-Karte (aus `D890UV_ICON_V101.CDI`, 32 Eintraege)
 

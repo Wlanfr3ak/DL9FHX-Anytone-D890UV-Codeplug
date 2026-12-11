@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.31.0 – 2026-12-12
+- **Boot-Check-Mini-RE abgeschlossen** (Voraussetzung fuer Phase-3-HW):
+  „Program Error" semantisch aufgeloest — Boot-Validation verweigert
+  Codeplugs ohne (sichtbare) Zone, ohne Radio-ID (DMR), mit leerer
+  Zone A/B oder out-of-range Kanal/Kontakt; **kein Hard-Brick**: das
+  Geraet akzeptiert auf diesem Screen den Computer → Rewrite moeglich
+  (AesApp-Bootscreen-Doku + codeplug-studio #768/#769/#880/#1125,
+  teils operator-bestatigt).
+- **KORREKTUR WRITE-SAFETY 2 (sicherheitskritisch)**: die Firmware
+  macht KEIN internes RMW — jeder Write erasest seine komplette
+  **256-KB-Erase-Unit** beim END-Commit, nur in derselben Session
+  erneut uebertragene Bytes ueberleben (hardware-gemessen, erklaert
+  den Fremd-„Passwort/Chinese-UI-Brick"). Neuer Minimal-Write-Grundsatz:
+  host-seitiges RMW pro beruehrter Unit (frisch lesen VOR dem ersten
+  Write-Frame, non-`0xFF`-Bytes vollstaendig aufsteigend zurueck,
+  Sektor-Marker auslassen).
+- Neue Regel 7 (RAM-Shadow): In-Session-Read-back ist wertlos —
+  Verify erst nach Power-Cycle. Protokoll-Fakten: 240-B-Reads ok,
+  Writes >16 B ungetestet, sequenzielle Reads ~116 kB/s.
+- Boot-Messages-Tabelle (alle D890UV-Screens mit Trigger/Konsequenz)
+  + Erase-Unit-Inventur unserer Write-Regionen inkl. der zwei fatalen
+  Adjazenzen (Bitmaps↔Alarm @`0x3480000`, ZoneA/B↔OptionalSettings/
+  Passwort @`0x3500000`) dokumentiert. FW-Stringpool @CDD `0x16eebc`
+  (index-referenziert, uC/OS-II+Speex+USB-CDC artefakte).
+
 ## 0.30.0 – 2026-12-12
 - **Phase 2b abgeschlossen — Golden-Test encode(config-CSVs)==CPS-Backup
   BESTANDEN**: neues `tools/csv2model.py` rekonstruiert das flashimg-
