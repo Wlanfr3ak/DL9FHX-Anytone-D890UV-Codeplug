@@ -39,14 +39,17 @@ Der `export/YYYY-MM-DD-codeplug/`-Ordner enthält dann alle 38 CPS-Dateien +
 `1.LST` (Vollständigkeit/Archiv).
 
 **Import in die CPS 1.04:** Der `.LST`-Listenimport („Import From File List")
-schlägt in dieser CPS-Version fehl – selbst mit unveränderten Werksdateien.
-Stattdessen den **Einzeldatei-Import** verwenden: `Datei → Neu` (leerer
-Codeplug), dann `Werkzeuge → Import →` Button **„Import"** und die Dateien
-aus **`export/import-set/`** einzeln in der Reihenfolge aus
-`00-ANLEITUNG.txt` importieren (der Generator legt das Set bei jedem
-`build` automatisch an: nur gegenüber Werk geänderte Dateien,
-abhängigkeits-sortiert). `OptionalSetting.CSV` fehlt absichtlich –
-laut AnyTone nicht re-importierbar.
+**funktioniert** (HW-verifiziert v0.26.0/v0.27.0) — Voraussetzung: sauberes
+CRLF in der `1.LST`. Der Generator schreibt sie deshalb als Bytes
+(Textmodus unter Windows verdoppelt CR → `ImportFromFileListError`).
+Ablauf: `Datei → Neu` (oder „Read From Radio"), dann `Werkzeuge → Import →`
+**„Import From File List"** mit der generierten `1.LST` aus
+`export/<config>/import-set/`. Ausnahmen: `ScanList.CSV` crasht die CPS
+(wird binär injiziert, `rdt_scanlist.py`); `OptionalSetting.CSV` ist laut
+AnyTone nicht re-importierbar; `DMRDigitalContactList.CSV` importiert zwar,
+aber die CPS lädt sie nicht aus der `.rdt` zurück und schreibt eine leere
+Kontaktbank → die ID-Datenbank flasht `anytone_proto.py contacts-write`
+direkt aufs Gerät (siehe dort).
 
 ## Datenfluss
 

@@ -370,6 +370,69 @@ def main():
                                           "--force"])
     check("cli force erkannt", "force" in opts and port is None)
 
+    # 18. ID-Datenbank: BCD-Encoding (auf Geraet verifiziertes Format)
+    check("bcd32 2622581", ap.bcd32(2622581) == bytes.fromhex("02622581"))
+    check("bcd32 1", ap.bcd32(1) == bytes.fromhex("00000001"))
+
+    # 19. IDC-Record: 6B-Header + sechs 00 00-terminierte Wide-Strings
+    rec = ap.encode_idc_record((2622581, "DL9FHX", "Fabian", "Kiel",
+                                "Schleswig-Holstein", "Germany", ""))
+    check("idc header", rec[:6] == bytes((0, 0)) + bytes.fromhex("02622581"))
+    # Komposition: name, city, callsign, state, country, remark — je
+    # wide-string mit 00 00-terminator (aligned parse, nicht byte-split)
+    exp = (ap._wide("Fabian", 16) + ap._wide("Kiel", 15)
+           + ap._wide("DL9FHX", 8) + ap._wide("Schleswig-Holste", 16)
+           + ap._wide("Germany", 16) + ap._wide("", 16))
+    check("idc komposition", rec[6:] == exp)
+    check("idc wide terminiert", ap._wide("Fabian", 16)
+          == "Fabian".encode("utf-16-le") + b"\x00\x00")
+    check("idc wide cap", ap._wide("DL9FHXEXTRA", 8).decode("utf-16-le")
+          .rstrip("\x00") == "DL9FHXEX")
+    check("idc wide leer", ap._wide("", 16) == b"\x00\x00")
+    check("idc wide kein astral/control",
+          ap._wide("AB\x01\U0001F600CD", 16).decode("utf-16-le")
+          .rstrip("\x00") == "ABCD")
+
+    # 20. Hop-Mapping
+    check("hop block0", ap.hop_addr(0x07900000, 5, 0x30D40, 0x80000)
+          == 0x07900005)
+    check("hop block1", ap.hop_addr(0x07900000, 0x30D40, 0x30D40, 0x80000)
+          == 0x07980000)
+    check("hop block1+x", ap.hop_addr(0x07900000, 0x30D41, 0x30D40, 0x80000)
+          == 0x07980001)
+
+    # 21. pack_idc: Sortierung, Dedup, Padding, Meta-Endadresse
+    rows = [(3000003, "C", "n3", "", "", "", ""),
+            (1000001, "A", "n1", "", "", "", ""),
+            (1000001, "A", "dup", "", "", "", ""),   # Duplikat -> raus
+            (2000002, "B", "n2", "", "", "", "")]
+    meta, order_lin, data_lin, chunks = ap.pack_idc(rows)
+    cnt, end = struct.unpack("<II", meta[:8])
+    check("idc pack count dedup", cnt == 3)
+    keys = [struct.unpack("<I", order_lin[i * 8:i * 8 + 4])[0]
+            for i in range(3)]
+    check("idc order sortiert", keys == sorted(keys))
+    check("idc order key=x2",
+          keys[0] == struct.unpack(">I", ap.bcd32(1000001))[0] * 2)
+    check("idc order 16-aligned", len(order_lin) % 16 == 0)
+    # end = gehoppte physische Adresse hinter dem letzten Datenbyte
+    check("idc meta end", end == ap.hop_addr(0x07900000, len(data_lin),
+                                             0x30D40, 0x80000))
+    # chunks: aufsteigend, 16-aligned, meta zuerst
+    addrs = [a for a, _ in chunks]
+    check("idc chunks sortiert", addrs == sorted(addrs))
+    check("idc chunks aligned", all(a % 16 == 0 and len(f) == 16
+                                    for a, f in chunks))
+    check("idc chunk0 meta", chunks[0][0] == 0x07000000)
+    check("idc keine sektor-marker",
+          all(a % 0x40000 not in ap.UNIT_TAIL_BLOCKS for a, _ in chunks))
+    # Rekonstruktion: gehoppte Chunks zurueck in linear
+    re_order = bytearray()
+    for a, f in chunks:
+        if 0x07080000 <= a < 0x07900000:
+            re_order += f
+    check("idc order roundtrip", bytes(re_order[:len(order_lin)]) == order_lin)
+
     print()
     print("ERGEBNIS:", "ALLE PASS" if fails == 0 else "%d FAILS" % fails)
     return 1 if fails else 0

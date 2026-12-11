@@ -1302,22 +1302,35 @@ def gen_csvs(selected, cfg, outdir):
             if m:
                 idx_map[m.group(2)] = int(m.group(1))
     lst_entries = [n for n in lst_order if n in imp_files]
-    (imp_dir / "1.LST").write_text(
-        "\r\n".join([str(len(lst_entries))]
-                    + [f'{idx_map.get(n, 0)},"{n}"' for n in lst_entries])
-        + "\r\n", encoding="utf-8")
+    # WICHTIG: als Bytes schreiben — write_text() im Textmodus verdoppelt
+    # unter Windows CR (\r\n -> \r\r\n) und die CPS lehnt die Liste mit
+    # "ImportFromFileListError" ab.
+    (imp_dir / "1.LST").write_bytes(
+        ("\r\n".join([str(len(lst_entries))]
+                     + [f'{idx_map.get(n, 0)},"{n}"' for n in lst_entries])
+         + "\r\n").encode("utf-8"))
     anleitung = ["IMPORT-ANLEITUNG – AnyTone CPS 1.04 (D890UV)", "",
-                 "Der '.LST'-Listenimport schlaegt in dieser CPS-Version",
-                 "fehl (auch mit Werksdateien). Einzeldatei-Import geht.", "",
-                 "1. CPS -> Datei -> Neu (leerer Codeplug)",
-                 "2. Werkzeuge -> Import -> Button 'Import'",
-                 "   (NICHT 'Import From File List')",
-                 "3. Diese Dateien nacheinander in dieser Reihenfolge:", ""]
-    anleitung += [f"   {i+1:2}. {n}" for i, n in enumerate(imp_files)]
-    anleitung += ["", "OptionalSetting.CSV fehlt absichtlich (darf laut",
+                 "Der '.LST'-Listenimport FUNKTIONIERT mit dieser 1.LST",
+                 "(sauberes CRLF; Texteditor-Speichern kann CR verdoppeln",
+                 "und erzeugt dann 'ImportFromFileListError').", "",
+                 "1. CPS -> Datei -> Neu (leerer Codeplug) oder",
+                 "   'Read From Radio' (frische Basis)",
+                 "2. Werkzeuge -> Import -> Button 'Import From File List'",
+                 "3. Diese 1.LST auswaehlen - sie importiert:", ""]
+    anleitung += [f"   {i+1:2}. {n}" for i, n in enumerate(lst_entries)]
+    anleitung += ["", "ScanList.CSV fehlt absichtlich: Import crasht die CPS",
+                  "(runtime error 9/13) - Scanlisten werden binaer per",
+                  "rdt_scanlist.py ins .rdt injiziert.",
+                  "DMRDigitalContactList.CSV importiert zwar, aber die CPS",
+                  "laedt die Kontakte nicht aus dem .rdt zurueck und schreibt",
+                  "eine LEERE Kontaktbank (count=0). Die ID-Datenbank wird",
+                  "deshalb direkt geflasht:",
+                  "  python tools/anytone_proto.py contacts-write \\",
+                  "      export/<config>/import-set/DMRDigitalContactList.CSV",
+                  "OptionalSetting.CSV fehlt absichtlich (darf laut",
                   "AnyTone-Anleitung nicht re-importiert werden).",
-                  "Roaming-Dateien (letzte drei) sind optional/vermutlich",
-                  "am fehleranfaelligsten - ggf. weglassen."]
+                  "Roaming-Dateien sind optional/vermutlich am",
+                  "fehleranfaelligsten - ggf. weglassen."]
     (imp_dir / "00-ANLEITUNG.txt").write_text(
         "\r\n".join(anleitung) + "\r\n", encoding="utf-8")
 

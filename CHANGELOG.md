@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.28.0 – 2026-12-11
+- **NEU: `anytone_proto.py contacts-write` — Anrufer-ID-Datenbank wird
+  komplett CPS-frei direkt aufs Geraet geschrieben** (Python, Linux-tauglich).
+  Hintergrund (HW-Experiment): Die CPS 1.04 importiert
+  `DMRDigitalContactList.CSV` zwar („Import Complete!", `.rdt` waechst um
+  die obfuskierte Sektion), laedt die Kontakte aber beim Oeffnen nicht
+  zurueck und schreibt eine **leere** Bank (Meta count=0, auf dem Geraet
+  verifiziert). Das Write-Objects-Formular bietet nur NXDN-Kontakte an.
+  - Format aus codeplug-studio (`memory-layout.md`/`digital-contacts.md`,
+    gegen echte V1.05-Firmware im Emulator verifiziert): Meta @0x07000000,
+    Order @0x07080000 (Block-Hop 0x3e800/0x80000), Data @0x07900000
+    (Block-Hop 0x30d40/0x80000); Records = 6-B-Header (type/alert/BCD-ID)
+    + sechs 00 00-terminierte UTF-16LE-Strings (name/city/callsign/state/
+    country/remark mit Caps 16/15/8/16/16/16); BCD-as-hex (2622581 →
+    `02 62 25 81`, auf unserem Geraet bestaetigt); Order-Key = BCD-BE×2.
+  - Ablauf: packen → 16-B-Frames aufsteigend (nie Sektor-Marker) →
+    END/Reboot → **20-s-Zwangspause** (Geraet kopiert intern, Display zeigt
+    Fortschritt — darf nicht gestoert werden) → Re-Connect → vollstaendige
+    Cross-Session-Verifikation (Meta+Order+Data byte-exakt).
+  - `contacts-info` zeigt count/end + ersten Eintrag des Geraets.
+  - Offline-Tests: BCD, Record-Komposition, Hop-Mapping, Pack-Sortierung/
+    Dedup/Padding/Meta-Endadresse, Sektor-Marker-Freiheit, Order-Roundtrip.
+- **Bugfix: `1.LST` wurde mit verdoppeltem CR geschrieben** (`\r\r\n`) —
+  `write_text()` im Windows-Textmodus übersetzte das explizite `\r\n`.
+  CPS lehnte die Liste mit `ImportFromFileListError` ab. Jetzt als Bytes
+  geschrieben. Damit **funktioniert der „Import From File List" in CPS
+  1.04** — die bisherige Doku-Behauptung „defekt" war falsch und wurde in
+  README/tools-README/00-ANLEITUNG (Generator-Text) korrigiert.
+- Doku: `docs/protokoll.md` hat jetzt das komplette ID-Bank-Layout;
+  CPS-Fallen-Liste aktualisiert (ScanList-Crash bleibt; Kontaktbank
+  via CPS unmöglich; LST-CRLF-Anforderung).
+
 ## 0.27.0 – 2026-12-11
 - **NEU: DMR-ID-Datenbank für die Anruferanzeige** (`dmr_id_db` in beiden
   Configs). `build` lädt radioid.net `users.json` (Cache in

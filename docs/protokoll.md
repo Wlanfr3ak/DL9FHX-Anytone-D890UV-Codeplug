@@ -209,8 +209,44 @@ Bit-Kodierung: Eintrag `i` → Byte `i/8`, Bit `i%8` (LSB-first).
 | `0x04f40000` | Vital: Tune obere Unit — das Geraet **lenkt Reads auf LocalInfo um** (as-returned, keine B-Kopie) | READ-ONLY |
 | **`0x04f80000`** | **Vital: LocalInfo (live)** — Serial @+0x30, Band/Range-Code @+0x03, Stun/Kill @+0x00/+0x01, Band-Passwort @+0x0B | READ-ONLY |
 | `0x04fc0000` | Vital: LocalInfo obere Unit | READ-ONLY |
-| `0x07000000`+ | Callsign-DB (Limits @+0x0, ContactMap @+0x80000, Daten @+0x900000) — **wird von anytone_proto v1 nicht gelesen** (riesig) | |
+| `0x07000000`+ | **Anrufer-ID-Datenbank** (DMRDigitalContactList) — eigene riesige Bank, block-gehoppt, NICHT bitmap-markiert (daher nicht im Normal-Backup). Details unten | `contacts-write`/`contacts-info` |
 | `0x18000000`+ | NXDN-TG/Kontaktliste (Index/Set/Records/Order, 4 Units) — Kopf wird gelesen | |
+
+### Anrufer-ID-Datenbank (`0x07000000`+, „DigitalContact huge bank")
+
+Layout (codeplug-studio `memory-layout.md`/`digital-contacts.md` — aus
+Emulator-Laeufen der echten V1.05-Firmware; Record-Format zusaetzlich auf
+unserem Geraet verifiziert: BCD `02 62 25 81` + UTF-16LE „DL9FHX"):
+
+- **Meta** @`0x07000000` (0x10 B): u32LE `count` @+0, u32LE `end` @+4
+  (physische, gehoppte Adresse **hinter** dem letzten Datenbyte), 8 B pad.
+- **Order** @`0x07080000`: 8 B/Eintrag — u32LE key = BCD-Bytes als
+  big-endian-int **× 2** (+0, private), u32LE linearer Datenoffset.
+  Sortiert nach key, dedupliziert; ungerade Anzahl → ein `FF×8`-Pad.
+  Block-Hopping: Block `0x3e800`, Stride `0x80000`.
+- **Data** @`0x07900000`: variable Records back-to-back. Block-Hopping:
+  Block `0x30d40`, Stride `0x80000`.
+- **Record**: `[callType(0=private), callAlert(0=none), BCD-ID 4 B]` +
+  sechs UTF-16LE-Strings, je `00 00`-terminiert (kein Laengenfeld):
+  **name(16), city(15), callsign(8), state(16), country(16), remark(16)**.
+- **Hop-Mapping**: logisch `i` → phys `base + floor(i/blocklen)*stride
+  + i%blocklen`. Bloecke sitzen am Anfang der A-Haelfte je Erase-Unit;
+  Sektor-Marker (`+0x3fbf0`/`+0x3fff0`) liegen dahinter und werden nie
+  beruehrt. Letzter Record mit `FF` auf 16 B gepaddet.
+- BCD-Encoding: Dezimalziffern 0-padding auf 8, je Ziffernpaar ein Byte
+  („BCD-as-hex"): 2622581 → `02 62 25 81`.
+
+**Warum nicht via CPS?** (HW-experiment 2026-12-11): Der CPS-Import von
+`DMRDigitalContactList.CSV` laeuft („Import Complete!") und die `.rdt`
+waechst um die obfuskierte Kontaktsektion (~1 MB fuer 24,8k Eintraege).
+Aber: Beim **Oeffnen** laedt die CPS die Kontakte nicht zurueck, und
+„Write To Radio" schreibt eine **leere** Bank (Meta `count=0`). Das
+Write-Objects-Formular hat zudem nur eine „NX Digital Contact List"-
+Checkbox (NXDN). → Die Bank flasht `anytone_proto.py contacts-write`
+direkt: packen → 16-B-Frames aufsteigend → END/Reboot (**danach kopiert
+das Geraet intern — Display zeigt Fortschritt, nicht stoeren**,
+Zwangspause eingebaut) → Cross-Session-Verify (Meta+Order+Data linear
+byte-exakt). Kapazitaet: 500.000 Eintraege (Vendor).
 
 Limits: 4000 Kanaele (128/Bank), 250 Zonen, 250 Radio-IDs, 250
 RX-Gruppen, 100 valide Scanlisten à 100 Member, 250 Roaming-Kanaele,
@@ -239,6 +275,9 @@ python tools/anytone_proto.py restore backup.img --dry-run
 python tools/anytone_proto.py restore backup.img    # zurueckschreiben
 python tools/anytone_proto.py read 0x3500000 0x200 settings.bin
 python tools/anytone_proto.py segments              # Segmenttabelle
+python tools/anytone_proto.py contacts-info         # ID-DB: count/end
+python tools/anytone_proto.py contacts-write DMRDigitalContactList.CSV --dry-run
+python tools/anytone_proto.py contacts-write DMRDigitalContactList.CSV
 ```
 
 Port wird per VID:PID auto-detektiert; `--port COM3` bzw.

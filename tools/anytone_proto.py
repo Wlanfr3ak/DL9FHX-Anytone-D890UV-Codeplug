@@ -61,6 +61,9 @@ CLI:
   python tools/anytone_proto.py read     0x3500000 0x200 out.bin
   python tools/anytone_proto.py write    0x3500000 in.bin [--force]
   python tools/anytone_proto.py segments          (Segmenttabelle anzeigen)
+  python tools/anytone_proto.py contacts-info     (ID-Datenbank: count/end)
+  python tools/anytone_proto.py contacts-write DMRDigitalContactList.CSV
+                                       [--dry-run]  (ID-Bank CPS-frei flashen)
 
 Image-Format (.img): 8B Magic "D890IMG1" + u32LE json_len + JSON-Manifest
 {created, model, version, bands, segments:[{addr,size,sha256}]} + Payload
@@ -148,6 +151,32 @@ ZONE_LIST_BASE, ZONE_LIST_SIZE, ZONE_LIST_STRIDE = 0x02000000, 0x200, 0x200
 CONTACT_BASE, CONTACT_BANK_STRIDE, CONTACT_REC = 0x03A00000, 0x80000, 0xC8
 CONTACTS_PER_BANK = 1000
 CONTACT_MAP_BASE = 0x03F00000      # ContactMap: 8B je Eintrag + Terminator
+
+# ------------------------------------------------- Digitale ID-Datenbank
+# Die Anrufer-ID-Datenbank (DMRDigitalContactList) liegt in einer eigenen,
+# riesigen Bank ab 0x07000000 — NICHT Teil der Bitmap-Segmente und daher
+# nicht im normalen Backup. Layout (codeplug-studio memory-layout.md +
+# digital-contacts.md, gegen echte V1.05-Firmware im Emulator verifiziert;
+# Record-Format auf unserem Geraet bestaetigt: BCD 02622581 + UTF-16LE):
+#   Meta  @0x07000000 (0x10 B): u32LE count @+0, u32LE end-adresse @+4
+#         (end = physische, gehoppte Adresse HINTER dem letzten Datenbyte)
+#   Order @0x07080000: 8 B/Eintrag (u32LE key = BCD-BE-int x 2, u32LE
+#         linearer Datenoffset), sortiert, dedupliziert; ungerade Anzahl
+#         -> ein FFx8-Pad. Block-Hopping: block 0x3e800, stride 0x80000.
+#   Data  @0x07900000: variable Records back-to-back. Block-Hopping:
+#         block 0x30d40, stride 0x80000.
+#   Record: [callType(0=private), callAlert(0=none), BCD-ID 4B] + sechs
+#         UTF-16LE-Strings, je mit 00 00 terminiert:
+#         name(16), city(15), callsign(8), state(16), country(16), remark(16)
+# Hop-Mapping: logisch i -> phys base + floor(i/blocklen)*stride + i%blocklen
+# Die Bloecke sitzen am Anfang der A-Haelfte je Erase-Unit; Sektor-Marker
+# (+0x3fbf0/+0x3fff0) liegen dahinter und werden nie beruehrt. Die CPS
+# schreibt die Bank aus einem Zero-Buffer und liest sie nie — ungeschriebene
+# Bytes in beruehrten Units lesen FF. Verhalten identisch hier.
+IDC_META = 0x07000000
+IDC_ORDER_BASE, IDC_ORDER_BLOCK, IDC_ORDER_STRIDE = 0x07080000, 0x3E800, 0x80000
+IDC_DATA_BASE, IDC_DATA_BLOCK, IDC_DATA_STRIDE = 0x07900000, 0x30D40, 0x80000
+IDC_FIELD_CAPS = (16, 15, 8, 16, 16, 16)   # name, city, callsign, state, country, remark
 
 
 # ---------------------------------------------------------------- Transport
@@ -577,6 +606,170 @@ def restore(dev, path, dry_run=False):
     return written_ranges
 
 
+# ------------------------------------------------- Digitale ID-Datenbank
+def bcd32(value):
+    """AnyTone-BCD-as-hex: Dezimalziffern 0-padding auf 8, je Paar ein
+    Byte. 2622581 -> 02 62 25 81 (auf Geraet verifiziert)."""
+    digits = "%08d" % max(0, int(value))
+    return bytes(int(digits[i * 2:i * 2 + 2], 16) for i in range(4))
+
+
+def _wide(text, cap):
+    """UTF-16LE (UCS-2: nur BMP, Rest gestrichen) + 00 00-Terminator,
+    auf cap Zeichen gekuerzt."""
+    text = "".join(ch for ch in str(text or "") if ord(ch) <= 0xFFFF
+                   and ord(ch) >= 0x20)[:cap]
+    return text.encode("utf-16-le", "replace") + b"\x00\x00"
+
+
+def encode_idc_record(row):
+    """row = (dmr_id, callsign, name, city, state, country, remark)."""
+    dmr_id = row[0]
+    hdr = bytes((0, 0)) + bcd32(dmr_id)      # private call, no alert
+    # Reihenfolge im Record: name, city, callsign, state, country, remark
+    fields = (row[2], row[3], row[1], row[4], row[5], row[6])
+    return hdr + b"".join(_wide(t, c) for t, c in zip(fields, IDC_FIELD_CAPS))
+
+
+def hop_addr(base, linear_off, block_len, stride):
+    return (base + (linear_off // block_len) * stride
+            + (linear_off % block_len))
+
+
+def pack_idc(rows):
+    """rows: Liste (dmr_id, callsign, name, city, state, country, remark).
+    Liefert (meta[16], order_linear, data_linear, write_chunks) —
+    write_chunks: Liste (phys_addr, bytes) 16-aligned, aufsteigend."""
+    order = []
+    parts = []
+    off = 0
+    for row in rows:
+        if not (0 < int(row[0]) <= 99999999):
+            continue
+        rec = encode_idc_record(row)
+        key = struct.unpack(">I", bcd32(row[0]))[0] * 2   # private -> +0
+        order.append((key, off))
+        parts.append(rec)
+        off += len(rec)
+    order.sort(key=lambda e: e[0])
+    uniq = []
+    for e in order:
+        if not uniq or uniq[-1][0] != e[0]:
+            uniq.append(e)
+    order_lin = b"".join(struct.pack("<II", k, o) for k, o in uniq)
+    if len(order_lin) % 16:
+        order_lin += b"\xff" * 8            # ungerade Anzahl -> FFx8-Pad
+    data_lin = b"".join(parts)
+
+    end = (hop_addr(IDC_DATA_BASE, len(data_lin), IDC_DATA_BLOCK,
+                    IDC_DATA_STRIDE) if data_lin else IDC_DATA_BASE)
+    meta = struct.pack("<II", len(uniq), end) + b"\x00" * 8
+
+    chunks = [(IDC_META, meta)]
+    for base, lin, blen, stride in (
+            (IDC_ORDER_BASE, order_lin, IDC_ORDER_BLOCK, IDC_ORDER_STRIDE),
+            (IDC_DATA_BASE, data_lin, IDC_DATA_BLOCK, IDC_DATA_STRIDE)):
+        aligned = (len(lin) + FRAME - 1) // FRAME * FRAME
+        for o in range(0, aligned, FRAME):
+            frag = lin[o:o + FRAME]
+            if len(frag) < FRAME:
+                frag = frag + b"\xff" * (FRAME - len(frag))  # letzter Block FF
+            chunks.append((hop_addr(base, o, blen, stride), frag))
+    chunks.sort(key=lambda c: c[0])
+    return meta, order_lin, data_lin, chunks
+
+
+def read_idc_bank(dev):
+    """Meta + Order + Data linear zuruecklesen (Verify/Inspektion).
+    Rueckgabe: (count, end, order_linear, data_linear)."""
+    meta = dev.read(IDC_META, 0x10)
+    count, end = struct.unpack("<II", meta[:8])
+    if count == 0:
+        return 0, end, b"", b""
+    order_len = (count * 8 + 15) // 16 * 16
+    order_lin = bytearray()
+    for o in range(0, order_len, IDC_ORDER_BLOCK):
+        n = min(IDC_ORDER_BLOCK, order_len - o)
+        n = (n + 15) // 16 * 16
+        order_lin += dev.read(hop_addr(IDC_ORDER_BASE, o, IDC_ORDER_BLOCK,
+                                       IDC_ORDER_STRIDE), n)
+    # data: end ist die physische Endadresse -> linear length rueckrechnen
+    rel = end - IDC_DATA_BASE
+    blocks, rem = divmod(rel, IDC_DATA_STRIDE)
+    data_len = blocks * IDC_DATA_BLOCK + rem
+    data_lin = bytearray()
+    for o in range(0, data_len, IDC_DATA_BLOCK):
+        n = min(IDC_DATA_BLOCK, data_len - o)
+        n = (n + 15) // 16 * 16
+        data_lin += dev.read(hop_addr(IDC_DATA_BASE, o, IDC_DATA_BLOCK,
+                                      IDC_DATA_STRIDE), n)
+    return count, end, bytes(order_lin[:count * 8]), bytes(data_lin[:data_len])
+
+
+def parse_idc_csv(path):
+    """DMRDigitalContactList.CSV (CPS-Format) -> rows."""
+    import csv
+    rows = []
+    with open(path, encoding="utf-8", newline="") as f:
+        rd = csv.DictReader(f)
+        for r in rd:
+            try:
+                dmr_id = int((r.get("Radio ID") or "0").strip())
+            except ValueError:
+                continue
+            rows.append((dmr_id,
+                         (r.get("Callsign") or "").strip(),
+                         (r.get("Name") or "").strip(),
+                         (r.get("City") or "").strip(),
+                         (r.get("State") or "").strip(),
+                         (r.get("Country") or "").strip(),
+                         (r.get("Remarks") or "").strip()))
+    return rows
+
+
+def contacts_write(dev, csv_path, port, dry_run=False):
+    """Kompletter Bank-Write: packen -> schreiben -> END/Reboot ->
+    Re-Connect -> vollstaendige Verifikation (Meta+Order+Data)."""
+    fw_guard(dev)
+    stun_kill_guard(dev)
+    rows = parse_idc_csv(csv_path)
+    meta, order_lin, data_lin, chunks = pack_idc(rows)
+    count = struct.unpack("<I", meta[:4])[0]
+    print("  %d IDs aus CSV, %d eindeutig sortiert" % (len(rows), count))
+    print("  order %d B, data %d B (~%.1f MB), %d Write-Frames"
+          % (len(order_lin), len(data_lin), len(data_lin) / 1048576,
+             len(chunks)))
+    if dry_run:
+        print("  DRY RUN — nichts geschrieben")
+        return True
+    t0 = time.time()
+    for n, (addr, frag) in enumerate(chunks):
+        dev.write_block(addr, frag)
+        if n % 4000 == 0:
+            dt = time.time() - t0
+            print("  [%6d/%d] 0x%08x (%.0f fps)"
+                  % (n, len(chunks), addr, (n + 1) / max(dt, 0.001)))
+    print("  fertig: %d Frames in %.0f s" % (len(chunks), time.time() - t0))
+    print("  END+Reboot — Geraet kopiert intern (Display), darf nicht "
+          "gestoert werden: Zwangspause vor Re-Connect")
+    dev.close(reboot=True)
+    time.sleep(20)          # interner Commit/Copy + Boot — nicht zugreifen!
+    dev2 = reconnect(port, timeout=120)
+    try:
+        count2, end2, order2, data2 = read_idc_bank(dev2)
+        ok = (count2 == count
+              and end2 == struct.unpack("<I", meta[4:8])[0]
+              and order2 == order_lin[:count * 8]
+              and data2 == data_lin)
+        print("  Verify: count %d==%d %s, order %s, data %s"
+              % (count2, count, "OK" if count2 == count else "FAIL",
+                 "OK" if order2 == order_lin[:count * 8] else "FAIL",
+                 "OK" if data2 == data_lin else "FAIL"))
+        return ok
+    finally:
+        dev2.close(reboot=True)
+
+
 # ----------------------------------------------------------------------- CLI
 def _progress(addr, total):
     print("    … 0x%08x" % addr)
@@ -663,6 +856,25 @@ def main(argv):
                 return 1
         elif cmd == "backup":
             backup(dev, args[0])
+        elif cmd == "contacts-info":
+            count, end, order2, data2 = read_idc_bank(dev)
+            print("  ID-Datenbank: count=%d, end=0x%08x, order %d B, data %d B"
+                  % (count, end, len(order2), len(data2)))
+            if count:
+                # ersten Record dekodieren als Plausibilitaet
+                rec = data2
+                call_type, call_alert = rec[0], rec[1]
+                bcd = rec[2:6].hex()
+                name = rec[6:].split(b"\x00\x00")[0].decode(
+                    "utf-16-le", "replace")
+                print("  erster Eintrag: id-bcd=%s type=%d alert=%d name=%r"
+                      % (bcd, call_type, call_alert, name))
+        elif cmd == "contacts-write":
+            ok = contacts_write(dev, args[0], port,
+                                dry_run="dry-run" in opts)
+            if not ok:
+                print("!!! KONTAKT-VERIFIKATION FEHLGESCHLAGEN")
+                return 1
         elif cmd == "restore":
             if "dry-run" in opts:   # opts enthaelt die Namen OHNE '--'
                 restore(dev, args[0], dry_run=True)

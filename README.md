@@ -179,9 +179,12 @@ Stun/Kill-Guard. Siehe `docs/protokoll.md`.
 Reihenfolge steht in `export/import-set/00-ANLEITUNG.txt`:
 
 1. CPS → `Datei → Neu` (leerer Codeplug)
-2. `Werkzeuge → Import →` Button **„Import"** einzeln für jede Datei
-   (**nicht** „Import From File List" – der ist in dieser CPS-Version
-   defekt, ebenso der `ScanList.CSV`-Einzelexport-Import)
+2. `Werkzeuge → Import →` Button **„Import From File List"** mit der
+   mitgenerierten `1.LST` (funktioniert in CPS 1.04 — die Liste muss
+   sauberes CRLF haben; der Generator schreibt sie als Bytes, da
+   Textmodus unter Windows CR verdoppeln würde). Ausnahme:
+   `ScanList.CSV` wird **nicht** importiert (crasht die CPS), sondern
+   binär injiziert (Schritt 4).
 3. Codeplug als `.rdt` speichern
 4. Scanlisten injizieren:
    `python tools/rdt_scanlist.py CODEPLUG.rdt export/import-set/ScanList.CSV fertig.rdt`
@@ -190,7 +193,15 @@ Reihenfolge steht in `export/import-set/00-ANLEITUNG.txt`:
 
 ## Bekannte CPS-Fallen (FW 1.04)
 
-- **„Import From File List"** schlägt fehl – auch mit Werksdateien.
+- **„Import From File List" funktioniert** — aber die `.LST` darf keine
+  verdoppelten CR haben (`\r\r\n` → `ImportFromFileListError`; passiert
+  beim Schreiben im Windows-Textmodus).
+- **`DMRDigitalContactList.CSV` (ID-Datenbank) ist via CPS nicht
+  flashbar**: Import läuft, die `.rdt` wächst (obfuskierte Sektion), aber
+  beim Öffnen lädt die CPS die Kontakte nicht zurück und „Write To Radio"
+  schreibt eine **leere** Bank (Meta count=0) — daher schreibt
+  `anytone_proto.py contacts-write` die Bank direkt (Format aus
+  codeplug-studio, verifiziert).
 - **`ScanList.CSV`-Import crasht** die CPS (runtime error 9/13), egal
   welcher Inhalt → `rdt_scanlist.py` schreibt Listen binär ins `.rdt`.
 - **Scanlisten-Namen max. 15 Zeichen** (Kanalnamen 16), sonst
