@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.51.0 – 2026-12-14
+- **FW-1.05-Vollvergleich** (`docs/firmware-1.05-diff.md`): kompletter
+  Eigen-Diff der offiziellen Pakete 1.04↔1.05 (CDD/CDI/spi, SCT3288,
+  NR-Board, Icon, CPS, Vendor-Changelog-PDF):
+  - **Sprach-Swap binär belegt**: Türkisch komplett entfernt
+    (~758 Strings, Latin-Ext 416→1), Russisch komplett neu (~700+,
+    `Русский`@0x176172). Englische Labels case-normalisiert
+    (Rx→RX, Id→ID, Cc→CC).
+  - UTC+09:30/+10:30 im Image belegt (UTC+-Liste 18→20).
+  - **Action-Enum strukturell identisch**: Registry 51 Records
+    bytegleich (nur Adressen +0x5dc → 0x081405a0), kein neuer
+    Action-Code; Record=0x10 gilt für 1.05.
+  - Neue BT/AT-Kommandos `+SPK:0/1` (Speaker-Routing, BT-Kommando-
+    Tabelle; BT03/KISS-Kontext).
+  - Undokumentierte Neuerungen: `Hytera SMS`/`Motorola SMS`,
+    14 Freq-Steps 2.5K–4.095K, `Ch FontColor`, `TX Pow AGC`,
+    `BOT/EOT 5Tone`, APRS-Template "My current GPS position is".
+  - Bootloader: Reset-Handler identisch (0x0800c24d), ~70% byte-gleich,
+    SP +0xc8; Image +768 B; SCT3288/NR-ufw md5-identisch;
+    Icon V102 +14 KiB; NR-Tool neu paketiert.
+  - `docs/versionen.md`: 1.05-Zeile mit verifizierten Befunden
+    aktualisiert (Write-Whitelist bleibt V100-only).
+
 ## 0.50.0 – 2026-12-14
 - **RE-12: Write-Protokoll + Record-Handler-Verdikt** (`docs/firmware-re.md`):
   - `FUN_08105494(field_idx, value, category)` komplett dekodiert:
