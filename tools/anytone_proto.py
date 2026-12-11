@@ -64,6 +64,14 @@ UNIT_TAIL_BLOCKS = (0x3FBF0, 0x3FFF0)   # Sektor-Management — NIEMALS schreibe
 
 MAGIC = b"D890IMG1"
 
+# Firmware-Whitelist fuer WRITE-Operationen (read-only-Pfade sind firmware-
+# unschaedlich). Hintergrund: die Memory-Map wurde gegen Revision V100
+# vermessen (qdmr-Fork, verifiziert auf Hardware); die CPS-Gate
+# Mod_DV13_Load_File.bas:845 akzeptiert zwar V100/V101/V102, aber V101/V102
+# sind unverifiziert. Ein Write mit umgebauter Memory-Map (kuenftige FW)
+# kann die Config zerstoeren — daher harte Weigerung statt Warnung.
+KNOWN_WRITE_FW = {"V100"}
+
 # ---------------------------------------------------------------- Memory-Map
 # Feste Segment-Spannen (16-aligned, grosszuegig gerundet; Over-Read ist
 # read-only harmlos). Bitmap-getriebene Segmente kommen in backup() dazu.
@@ -367,6 +375,25 @@ def _progress(addr, total):
     print("    … 0x%08x" % addr)
 
 
+def fw_guard(dev, force=False):
+    """Verweigert Writes auf unverifizierten Firmware-Revisionen.
+
+    Read-only-Pfade (info/read/backup) sind firmware-unschaedlich und
+    laufen ohne Guard. --force ist der dokumentierte Notausgang."""
+    ver = (dev.info or {}).get("version", "?")
+    if ver in KNOWN_WRITE_FW:
+        return
+    msg = ("Firmware-Revision %r ist nicht in der Write-Whitelist %s — die "
+           "Memory-Map ist nur gegen diese verifiziert. Write VERWEIGERT. "
+           "(--force auf eigene Gefahr; vorher Map gegen CPS-Captures "
+           "verifizieren!)" % (ver, sorted(KNOWN_WRITE_FW)))
+    if force:
+        print("WARNUNG: Firmware-Guard per --force uebersteuert:", msg,
+              file=sys.stderr)
+        return
+    raise ProtoError(msg)
+
+
 def main(argv):
     if len(argv) < 2 or argv[1] in ("-h", "--help"):
         print(__doc__)
@@ -409,11 +436,14 @@ def main(argv):
             if "--force" not in opts:
                 print("Raw-Write ohne Image-Kontext — nur mit --force.")
                 return 1
+            fw_guard(dev, force=True)
             dev.write(addr, data, _progress)
             print("  geschrieben.")
         elif cmd == "backup":
             backup(dev, args[0])
         elif cmd == "restore":
+            if "--dry-run" not in opts:
+                fw_guard(dev, force="--force" in opts)
             restore(dev, args[0], dry_run="--dry-run" in opts)
         else:
             print("Unbekanntes Kommando: %s" % cmd)

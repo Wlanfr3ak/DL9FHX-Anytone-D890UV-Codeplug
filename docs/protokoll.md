@@ -55,6 +55,28 @@ Timeout je Frame 1 s (qdmr) — das Tool toleriert 5 s gesamt.
 Durchsatz: 29 Bytes Wire-Overhead+Richtungswechsel je 16 B Payload —
 Vollbackup (~700–900 KB) dauert grob 2–3 Minuten.
 
+## Firmware-Kompatibilitaet (wichtig!)
+
+Zwei Versions-Namespaces, oft verwechselt:
+
+- **Firmware-/Hardware-Revision** (meldet das Geraet im Identify):
+  `V100`/`V101`/`V102`. Die CPS-Gate (`Mod_DV13_Load_File.bas:845`)
+  akzeptiert exakt diese drei. Die Memory-Map unten ist **nur gegen
+  V100 vermessen** (qdmr-Fork, usbmon-Captures der CPS auf FW 1.04 +
+  Firmware-1.05-Pattern).
+- **Codeplug-Dateiformat-Versionen** (V1220, V1230–V1306, V1320) —
+  betreffen .rdt/.dat-Dateien, nicht das Geraet (s. `ghidra-re.md`).
+
+Konsequenz fuer dieses Tool:
+
+| Operation | FW-abhaengig? | Risiko bei neuer/unbekannter FW |
+|---|---|---|
+| `info` / `read` / `backup` | nein | keines — read-only; schlimmstenfalls liest der Dump bei umgebauter Map falsche/leere Regionen, **das Geraet bleibt unberuehrt** |
+| `write` / `restore` | **ja** | Writes an veraltete Adressen koennen die Config zerstoeren. Daher **harte Whitelist** `KNOWN_WRITE_FW = {"V100"}` in `anytone_proto.py`; `--force` ist der dokumentierte Notausgang. Bei neuen Revisionen: Map erst gegen CPS-Captures verifizieren, dann Whitelist erweitern. |
+
+Die Sektor-Tail-Regel unten ist eine **Hardware-Eigenschaft** (Flash-
+Verwaltung) und gilt unabhaengig von der Firmware.
+
 ## WRITE-SAFETY (nicht verhandelbar, auf Hardware belegt)
 
 1. **Sektor-Management-Bloecke**: an `+0x3fbf0` und `+0x3fff0` **jeder

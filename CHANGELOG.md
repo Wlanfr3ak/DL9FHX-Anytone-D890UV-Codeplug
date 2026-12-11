@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.21.1 – 2026-12-11
+- **Firmware-Guard fuer anytone_proto.py**: Write-Pfade (`write`,
+  `restore`) verweigern jetzt hart auf unverifizierten Firmware-
+  Revisionen — `KNOWN_WRITE_FW = {"V100"}` (die einzige Revision, gegen
+  die die Memory-Map vermessen ist), `--force` als dokumentierter
+  Notausgang. Hintergrund: CPS-Gate `Mod_DV13_Load_File.bas:845`
+  akzeptiert V100/V101/V102, aber nur V100 ist verifiziert; ein Write
+  mit umgebauter Map (kuenftige FW) kann die Config zerstoeren.
+  Read-only-Pfade (info/read/backup) bleiben firmware-unschaedlich und
+  laufen ohne Guard.
+- **Namespace-Klarstellung** in docs/protokoll.md + ghidra-re.md:
+  Firmware-Revision (V100/V101/V102, Geraet) vs. Dateiformat-Versionen
+  (V12xx/V13xx, .rdt) — zwei verschiedene Dinge.
+- Mock-Serial im Selbsttest meldet jetzt realistisch `V100`; 3 neue
+  Guard-Checks (21/21 PASS).
+
 ## 0.21.0 – 2026-12-11
 - **NEU: `tools/anytone_proto.py` — kompletter Geraete-Zugriff ohne CPS,
   rein Python + pyserial, Linux/macOS/Windows.** Grundlage: qdmr-Fork

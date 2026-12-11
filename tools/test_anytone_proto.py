@@ -34,7 +34,7 @@ class MockSerial:
             self.inbuf += b"QX\x06"
         elif data == b"\x02":
             self.inbuf += (b"I" + b"D890UV\0" + bytes([0x00])
-                           + b"1.04\0\0" + b"\x06")
+                           + b"V100\0\0" + b"\x06")
         elif data == b"END":
             self.inbuf += b"\x06"
         elif data[:1] == b"R":
@@ -89,7 +89,20 @@ def main():
     # 1. Handshake + Identify
     dev = make_dev()
     check("identify model", dev.info["model"] == "D890UV")
-    check("identify version", dev.info["version"] == "1.04")
+    check("identify version", dev.info["version"] == "V100")
+
+    # 1b. Firmware-Guard: V100 ok, unbekannt verweigert, --force uebersteuert
+    ap.fw_guard(dev)
+    check("fw_guard V100 pass", True)
+    dev.info["version"] = "V999"
+    try:
+        ap.fw_guard(dev)
+        check("fw_guard unbekannt verweigert", False)
+    except ap.ProtoError as e:
+        check("fw_guard unbekannt verweigert", "VERWEIGERT" in str(e))
+    ap.fw_guard(dev, force=True)
+    check("fw_guard --force", True)
+    dev.info["version"] = "V100"
 
     # 2. Read: bekannte Bytes zurueck
     for i in range(16):
