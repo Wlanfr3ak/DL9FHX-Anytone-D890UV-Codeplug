@@ -55,6 +55,20 @@ BM_RADIOID = 0x03482C40
 BM_ZONE = 0x03482C00
 BM_ZONE_HIDDEN = 0x03482C20
 
+# RX-Banken (Region-Onboarding 2, v0.35.0) — dedizierte Erase-Units,
+# keine vitalen Co-Residenten. Layout empirisch gegen HW-Backup +
+# CPS-CSVs verifiziert, kreuzverifiziert mit cps-studio-ref
+# (amAirCodec.ts/amZoneCodec.ts/constants.ts).
+FM_BASE, FM_SIZE, FM_MAX = 0x03400000, 0x40, 128
+AMAIR_BASE, AMAIR_SIZE, AMAIR_MAX = 0x03880000, 0x40, 256
+BM_AMAIR = 0x03884200                 # positive Bitmap (Bit gesetzt = belegt)
+AMZONE_BASE, AMZONE_SIZE, AMZONE_MAX = 0x03888000, 0x80, 16
+BM_AMZONE = 0x03884400                # positive Bitmap
+AMZONE_ACH = 0x03884600               # u16 je Zone: Member-LISTENPOSITION des A-Kanals
+AMZONE_SCAN = 0x03884800              # 4 B je Zone: Scan-Bits je Memberposition
+# AMAIR_VFO @0x3884000 und FM-Tail ab +0x2000 sind Geraete-Zustand —
+# werden nie modelliert/geschrieben (RMW-Passthrough).
+
 SECTOR_UNIT = 0x40000
 SECTOR_META = (0x3FBF0, 0x3FFF0)  # niemals schreiben (Brick-Ursache 1)
 
@@ -384,6 +398,63 @@ def encode_radioid(r, template=None):
 
 
 # ---------------------------------------------------------------------------
+# FM-Rundfunk (0x40 B): BCD-Freq @0 (100-Hz-Einheiten — Faktor 10 unter
+# Kanal-Kodierung: freq_encode(hz//10)), Name UTF-16LE @4 cap 0x10 Zeichen,
+# Rest Nullen. Kein Scan-Flag im Record (FM.CSV 'Add' ist nicht persistiert).
+# ---------------------------------------------------------------------------
+def decode_fm(rec):
+    return {"raw": rec, "name": wide_decode(rec, 0x04, 0x10),
+            "rx_hz": freq_decode(rec[0:4]) * 10}
+
+
+def encode_fm(c, template=None):
+    rec = bytearray(template if template is not None else bytes(FM_SIZE))
+    rec[0:4] = freq_encode(c["rx_hz"] // 10)
+    rec[0x04:0x24] = wide_field(c["name"], 0x10)
+    return bytes(rec)
+
+
+# ---------------------------------------------------------------------------
+# AM-Airband-Kanal (0x40 B): BCD-Freq @0 (10-Hz wie Kanaele), Name @4.
+# ---------------------------------------------------------------------------
+def decode_amair(rec):
+    return {"raw": rec, "name": wide_decode(rec, 0x04, 0x10),
+            "rx_hz": freq_decode(rec[0:4])}
+
+
+def encode_amair(c, template=None):
+    rec = bytearray(template if template is not None else bytes(AMAIR_SIZE))
+    rec[0:4] = freq_encode(c["rx_hz"])
+    rec[0x04:0x24] = wide_field(c["name"], 0x10)
+    return bytes(rec)
+
+
+# ---------------------------------------------------------------------------
+# AM-Zone (0x80 B): Name UTF-16LE @0 cap 17 Zeichen, Memberliste u16 LE
+# @0x22 (0-basige AM-Kanalindizes, 0xFFFF = leer), Rest Nullen.
+# Scan-Bits/A-Kanal je Zone in separaten Tabellen (AMZONE_SCAN/AMZONE_ACH).
+# ---------------------------------------------------------------------------
+def decode_amzone(rec):
+    members = []
+    for i in range(32):
+        v = le16(rec, 0x22 + i * 2)
+        if v == 0xFFFF:
+            break
+        members.append(v)
+    return {"raw": rec, "name": wide_decode(rec, 0x00, 17),
+            "members": members}
+
+
+def encode_amzone(z, template=None):
+    rec = bytearray(template if template is not None else bytes(AMZONE_SIZE))
+    rec[0x00:0x22] = wide_field(z["name"], 17)
+    for i in range(32):
+        v = z["members"][i] if i < len(z["members"]) else 0xFFFF
+        struct.pack_into("<H", rec, 0x22 + i * 2, v)
+    return bytes(rec)
+
+
+# ---------------------------------------------------------------------------
 # Image-Ebene
 # ---------------------------------------------------------------------------
 class Image:
@@ -444,10 +515,37 @@ def decode_image(path):
             _records(img, lambda i: RID_BASE + i * RID_SIZE, RID_MAX, RID_SIZE)
             if any(b != 0xFF for b in r)]
 
+    # FF=geloescht UND komplette Null-Records (CPS-Artefakt im letzten
+    # Slot) sind leer — beide Faelle filtern, sonst materialisiert der
+    # Encoder sie auf falsche Positionen
+    fms = [decode_fm(r) for r in
+           _records(img, lambda i: FM_BASE + i * FM_SIZE, FM_MAX, FM_SIZE)
+           if any(b != 0xFF for b in r) and any(r)]
+
+    ams = [decode_amair(r) for r in
+           _records(img, lambda i: AMAIR_BASE + i * AMAIR_SIZE,
+                    AMAIR_MAX, AMAIR_SIZE)
+           if any(b != 0xFF for b in r) and any(r)]
+
+    amzones = [decode_amzone(r) for r in
+               _records(img, lambda i: AMZONE_BASE + i * AMZONE_SIZE,
+                        AMZONE_MAX, AMZONE_SIZE)
+               if any(b != 0xFF for b in r) and any(r)]
+    # A-Kanal-Memberposition + Scan-Bits je AM-Zone (separate Tabellen;
+    # die CPS schreibt fix 8 Eintraege, Rest FF)
+    ach_raw = img.read(AMZONE_ACH, 8 * 2)
+    scan_raw = img.read(AMZONE_SCAN, 8 * 4)
+    for i, z in enumerate(amzones[:8]):
+        if ach_raw:
+            z["a_pos"] = le16(ach_raw, i * 2)
+        if scan_raw:
+            z["scan_bits"] = le32(scan_raw, i * 4)
+
     model = {
         "channels": channels, "vfos": vfos, "zones": zones,
         "scanlists": scans, "grouplists": groups, "contacts": tgs,
-        "radioids": rids, "_img": img,
+        "radioids": rids, "fm": fms, "amair": ams, "amzones": amzones,
+        "_img": img,
     }
     if channels and not zones:
         raise ValueError("B2: Kanaele vorhanden, aber null Zonen — inkonsistentes Image")
@@ -502,6 +600,31 @@ def build_regions(model):
     # liess das Geraet 9957 statt 43 Kontakte melden.
     out.append((BM_CONTACT, bitmap_bytes(len(model["contacts"]), TG_MAX,
                                          inverted=True)))
+    # RX-Banken (Onboarding 2): Records + positive Bitmaps + AM-Zonen-
+    # Hilfstabellen. AMAIR_VFO/FM-Tail bleiben unangetastet.
+    for i, c in enumerate(model.get("fm", [])):
+        out.append((FM_BASE + i * FM_SIZE, encode_fm(c)))
+    for i, c in enumerate(model.get("amair", [])):
+        out.append((AMAIR_BASE + i * AMAIR_SIZE, encode_amair(c)))
+    for i, z in enumerate(model.get("amzones", [])):
+        out.append((AMZONE_BASE + i * AMZONE_SIZE, encode_amzone(z)))
+    if model.get("fm") or model.get("amair") or model.get("amzones"):
+        if model.get("amair"):
+            out.append((BM_AMAIR, bitmap_bytes(len(model["amair"]),
+                                               AMAIR_MAX)))
+        if model.get("amzones"):
+            out.append((BM_AMZONE, bitmap_bytes(len(model["amzones"]),
+                                                AMZONE_MAX)))
+            # CPS schreibt fix 0x10 Bytes je Tabelle (ACh: 8 Zonen x u16,
+            # Scan: 4 Zonen x u32), Rest FF — HW-verifiziert
+            ach = bytearray(8 * 2)
+            scan = bytearray(4 * 4)
+            for i, z in enumerate(model["amzones"][:8]):
+                struct.pack_into("<H", ach, i * 2, z.get("a_pos", 0))
+                if i < 4:
+                    struct.pack_into("<I", scan, i * 4, z.get("scan_bits", 0))
+            out.append((AMZONE_ACH, bytes(ach)))
+            out.append((AMZONE_SCAN, bytes(scan)))
     return out
 
 

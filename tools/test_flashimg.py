@@ -13,11 +13,14 @@ import unittest
 
 from flashimg import (CH_SIZE, SCAN_SIZE, GRP_SIZE, TG_SIZE, ZONE_MEM_SIZE,
                       freq_decode, freq_encode, bcd_id_decode, bcd_id_encode,
-                      wide_field, wide_decode, bitmap_bytes,
+                      wide_field, wide_decode, bitmap_bytes, le16,
                       decode_channel, encode_channel,
                       decode_scanlist, encode_scanlist,
                       decode_contact, encode_contact, encode_contact_id_table,
-                      build_regions, decode_image, cmd_imagediff, BM_CONTACT)
+                      decode_fm, encode_fm, decode_amair, encode_amair,
+                      decode_amzone, encode_amzone,
+                      build_regions, decode_image, cmd_imagediff, BM_CONTACT,
+                      BM_AMAIR, BM_AMZONE, AMZONE_ACH, AMZONE_SCAN)
 
 GOLDEN = os.path.join(os.path.dirname(__file__), "..", "export",
                       "geraet-backups", "2026-12-11_nach-v0270-flash.img")
@@ -162,6 +165,57 @@ class TestContact(unittest.TestCase):
         self.assertEqual(v2, (0x530 << 1) | 1)  # type 1 = group -> bit 1
         self.assertEqual(i2, 2)
         self.assertEqual(tab[24:32], b"\xff" * 8)  # Terminator
+
+
+class TestRxBanks(unittest.TestCase):
+    """FM-Rundfunk + AM-Airband + AM-Zonen (Region-Onboarding 2).
+    Byte-Muster HW-verifiziert gegen Backup 2026-12-11."""
+
+    def test_fm_record(self):
+        c = dict(name="SKIFM-WGU", rx_hz=93600000)
+        rec = encode_fm(c)
+        # 93.6 MHz in 100-Hz-BCD: bytes 00 93 60 00 (HW-verifiziert)
+        self.assertEqual(rec[0:4], bytes([0x00, 0x93, 0x60, 0x00]))
+        self.assertEqual(decode_fm(rec)["rx_hz"], 93600000)
+        self.assertEqual(decode_fm(rec)["name"], "SKIFM-WGU")
+        self.assertEqual(len(rec), 0x40)
+
+    def test_fm_roundtrip_bytes(self):
+        # encode(decode(hw-bytes)) == hw-bytes
+        hw = bytes([0x00, 0x93, 0x60, 0x00]) + "SKIFM-WGU".encode(
+            "utf-16-le") + b"\x00" * (0x40 - 4 - 18)
+        self.assertEqual(encode_fm(decode_fm(hw), template=hw), hw)
+
+    def test_amair_record(self):
+        c = dict(name="WU MBZ RIVER", rx_hz=120200000)
+        rec = encode_amair(c)
+        # 120.2 MHz in 10-Hz-BCD: bytes 12 02 00 00 (HW-verifiziert)
+        self.assertEqual(rec[0:4], bytes([0x12, 0x02, 0x00, 0x00]))
+        self.assertEqual(decode_amair(rec)["rx_hz"], 120200000)
+        self.assertEqual(decode_amair(rec)["name"], "WU MBZ RIVER")
+
+    def test_amzone_record(self):
+        z = dict(name="AIRBAND", members=list(range(25)))
+        rec = encode_amzone(z)
+        self.assertEqual(wide_decode(rec, 0, 17), "AIRBAND")
+        self.assertEqual(le16(rec, 0x22), 0)          # Member 0
+        self.assertEqual(le16(rec, 0x22 + 24 * 2), 24)
+        self.assertEqual(le16(rec, 0x22 + 25 * 2), 0xFFFF)  # Terminator
+        self.assertEqual(decode_amzone(rec)["members"], list(range(25)))
+
+    def test_amzone_helper_tables_0x10_bytes(self):
+        # CPS schreibt fix 0x10 Bytes je Hilfstabelle (HW-verifiziert)
+        regions = dict((a, d) for a, d in build_regions(
+            {"channels": [], "vfos": [], "zones": [], "scanlists": [],
+             "grouplists": [], "radioids": [], "contacts": [],
+             "fm": [], "amair": [dict(name="X", rx_hz=120000000)],
+             "amzones": [dict(name="Z", members=[0], a_pos=0,
+                              scan_bits=0)]}))
+        self.assertEqual(len(regions[AMZONE_ACH]), 0x10)
+        self.assertEqual(len(regions[AMZONE_SCAN]), 0x10)
+        # positive Bitmaps: Bit 0 gesetzt = belegt
+        self.assertEqual(regions[BM_AMAIR][0] & 1, 1)
+        self.assertEqual(regions[BM_AMZONE][0] & 1, 1)
 
 
 class TestBitmaps(unittest.TestCase):

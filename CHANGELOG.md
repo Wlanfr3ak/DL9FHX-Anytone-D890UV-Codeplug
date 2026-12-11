@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.35.0 – 2026-12-12
+- **Region-Onboarding 2: FM-Rundfunk + AM-Airband (AP 6)** — die drei
+  dedizierten RX-Regionen sind jetzt voll modelliert (Decode/Encode in
+  `flashimg.py`, CSV-Pfad in `csv2model.py`):
+  - **FM-Rundfunk** `0x03400000` (0x40-B-Records, max. 128): BCD-Frequenz in
+    100-Hz-Schritten, Name UTF-16LE @0x04.
+  - **AM-Airband** `0x03880000` (0x40-B-Records, max. 256 + VFO-Slot 256):
+    BCD-Frequenz in 10-Hz-Schritten. Airband-VFO (CSV-Zeile No. 257) wird
+    beim Parsen aus der programmierbaren Bank gefiltert; CPS-Null-Record-
+    Artefakt (Slot 255) durch FF- **und** 00-Decode-Filter abgedeckt.
+  - **AM-Zonen** `0x03888000` (0x80 B, max. 16): Name 17 Zeichen, Memberliste
+    32×u16 LE @0x22 mit 0xFFFF-Terminator; A-Kanal-Position + Scan-Bits in
+    den Hilfstabellen `0x03884600`/`0x03884800` — CPS schreibt fix 0x10
+    Bytes je Tabelle (mehr bricht den Golden-Test).
+  - RX-Bank-Bitmaps `0x03884200`/`0x03884400` sind **positiv** (bit=1 =
+    belegt — Gegenteil der Kontakt-Bitmap), HW-verifiziert. Ob FM eine
+    Bitmap nutzt, ist unbekannt (ausserhalb der Backup-Segmente) — FM wird
+    ohne Bitmap geschrieben, exakt wie der Golden-Stand.
+  - **Golden-Tests 0 Mismatches**: Image-Level jetzt ueber **169.530 Bytes**
+    (vorher 165.336; 1058 Regionen), CSV-Pfad (`goldendiff`) ebenfalls 0 —
+    nur die 5 bekannten Flash-Verschleiss-Noise-Positionen. Bestand auf dem
+    Geraet: 32 FM-Sender, 26 Airband-Kanaele (NZ: Ohakea/Wellington/
+    Auckland/Palmerston North u.a.), 1 AM-Zone.
+  - CSV-Quirks behandelt: AMAir-Namen mit embedded NUL + Padding (am NUL
+    abschneiden), AMZone-Memberaufloesung gegen Roh-CSV-Namen.
+  - DMRZone.CSV: chirurgischer „PRS-TEST"-Testname aus dem HW-Einzeltest
+    zurueck auf „PRS" (Geraet zeigt bis zum naechsten Write noch PRS-TEST —
+    wird dann mitkorrigiert).
+- Doku: Record-Layouts + Memory-Map in docs/flash-layout.md.
+- Tests: 82/82 gruen (24 flashimg inkl. neuer TestRxBanks + 13 csv2model
+  inkl. FM/AM-Counts im Golden-Test + 25 minwrite + 20 settings).
+
 ## 0.34.0 – 2026-12-12
 - **Region-Onboarding 1: OptionalSettings + APRS/GPS** — neuer Codec
   `tools/settings.py` fuer die Settings-Region `0x03500000`+`0x2600`:

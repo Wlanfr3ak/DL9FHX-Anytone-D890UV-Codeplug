@@ -25,6 +25,20 @@ Feld-für-Feld-Dokumentation des CPS-Ersatz-Codecs (`tools/flashimg.py`).
 | TG-Kontakte | `0x03a00000` | 0xc8 B, 1000/Bank, Bankstride `0x80000` | 10000 | [qd][HW] |
 | Kontakt-ID-Tabelle | `0x03f00000` | 16 B/Eintrag, FF-Terminator | — | [qd][HW] |
 | VFO A/B | Kanalindex 4000/4001 (`0x01f81000/+0x80`) | 0x80 B | 2 | [qd][GOLDEN] |
+| FM-Rundfunk-Kanäle | `0x03400000` | 0x40 B | 128 | [GOLDEN][GOLDEN-CSV] |
+| AM-Airband-Kanäle | `0x03880000` | 0x40 B | 256 (+VFO-Slot 256) | [GOLDEN][GOLDEN-CSV] |
+| AM-Zonen | `0x03888000` | 0x80 B | 16 | [GOLDEN][GOLDEN-CSV] |
+
+RX-Bank-Bitmaps (**positiv**: bit=1 heisst belegt — Gegenteil der
+Kontakt-Bitmap!): AM-Airband `0x03884200`, AM-Zonen `0x03884400`
+(beide HW-verifiziert: `ffffff01` = 26 Kanäle / `01` = 1 Zone).
+Ob FM eine Bitmap nutzt, ist **unbekannt** (Adresse liegt außerhalb der
+Backup-Segmente) — wir schreiben FM-Records ohne Bitmap, exakt wie der
+Golden-Stand. Hilfstabellen: A-Kanal je AM-Zone `0x03884600`
+(u16 = Memberposition), Scan-Bits je AM-Zone `0x03884800` (u32) — die CPS
+schreibt beide Tabellen mit **fix 0x10 Bytes** (ACh: 8 Zonen × u16,
+Scan: 4 Zonen × u32), Rest FF-Padding. Mehr zu schreiben bricht den
+Golden-Test.
 
 Bitmaps (bit=belegt, LSB-first im Byte) **[GOLDEN]**:
 Kanäle `0x03482a00` (inkl. Bits 4000/4001 = VFO A/B), Zonen `0x03482c00`,
@@ -140,10 +154,11 @@ Weitere CPS-Konventionen (empirisch):
 
 ## Grenzen des Modells (bewusst nicht abgedeckt)
 
-Encryption-Keys, NXDN, Roaming, FM/AM-RX-Kanäle, Messages:
+Encryption-Keys, NXDN, Roaming, Messages:
 werden vom CPS-Ersatz **niemals geschrieben** (Minimal-Diff-
 Strategie in Phase 3). Werden sie später benötigt, kommt jede Region mit einem
-eigenen Golden-Test hinzu.
+eigenen Golden-Test hinzu. FM/AM-RX-Kanäle sind seit v0.35.0 modelliert
+(Region-Onboarding 2, eigener Abschnitt unten).
 
 ## Settings-Region `0x03500000`+`0x2600` (Region-Onboarding 1, v0.34.0)
 
@@ -206,3 +221,49 @@ ohne tippbare Digits). Override-Keys: Main-Feldname, `line1`/`line2`,
 Beobachtete Abweichung Gerät ↔ CPS-CSV (erhalten, nicht „korrigiert"):
 Fix-Position auf dem Gerät steht auf **N** statt S und minMark 0 statt 80 —
 die CPS hat die APRS.CSV-Werte offenbar nicht vollständig übernommen.
+
+## RX-Banken: FM-Rundfunk + AM-Airband (Region-Onboarding 2, v0.35.0)
+
+Codec in `tools/flashimg.py` (`decode/encode_fm|amair|amzone`), CSV-Pfad in
+`csv2model.py` (`FM.CSV`/`AMAir.CSV`/`AMZone.CSV`). Byte-exakter Golden-Test
+gegen das CPS-Backup: **0 Mismatches** — Image-Level jetzt über
+**169.546 Bytes** (vorher 165.336). Bestand auf dem Gerät: 32 FM-Sender,
+26 Airband-Kanäle (NZ: Ohakea GND/TWR/APP/CTR, Wellington, Auckland,
+Palmerston North …), 1 AM-Zone.
+
+### FM-Rundfunk-Kanal (`0x03400000`, 0x40 B, max. 128)
+
+| Offset | Inhalt |
+|---|---|
+| `0x00`–`0x03` | RX-Frequenz BCD in **100-Hz-Schritten** (`freq_encode(hz//10)`). `00 93 60 00` = 93,6 MHz |
+| `0x04`–`0x23` | Name UTF-16LE, 16 Zeichen, zero-padded |
+| `0x24`–`0x3f` | Nullen |
+
+### AM-Airband-Kanal (`0x03880000`, 0x40 B, max. 256 programmierbar)
+
+Identisches Layout, aber Frequenz in **10-Hz-Schritten** wie die normalen
+Kanäle (`freq_encode(hz)`): `12 02 00 00` = 120,2 MHz. **Slot 256 ist der
+Airband-VFO** (in `AMAir.CSV` Zeile `No. 257`) — gehört nicht in die
+programmierbare Bank, wird beim Parsen herausgefiltert. CPS-Artefakt im
+Backup: Slot 255 ist ein **Null-Record** — Decode-Filter müssen all-`FF`
+**und** all-`00` Records aussortieren.
+
+### AM-Zone (`0x03888000`, 0x80 B, max. 16)
+
+| Offset | Inhalt |
+|---|---|
+| `0x00`–`0x21` | Name UTF-16LE, **17 Zeichen** |
+| `0x22`–`0x61` | Memberliste: 32 × u16 LE, 0-basige AM-Kanalindizes, `0xFFFF` = frei/Terminator |
+| `0x62`–`0x7f` | Nullen |
+
+A-Kanal-Position und Scan-Bits liegen **nicht im Record**, sondern in den
+Hilfstabellen `0x03884600`/`0x03884800` (s. Memory-Map).
+
+### CSV-Quirks (csv2model)
+
+- `AMAir.CSV`-Namen enthalten **embedded NUL + Leer-Padding**
+  (`'WU MBZ RIVER\x00   '`) — am NUL abschneiden, dann rstrippen.
+- `AMZone.CSV`-Membertokens referenzieren Kanalnamen **mit** Padding —
+  Auflösung gegen die Roh-CSV-Namen, nicht gegen die gestripten Modellnamen.
+- FM-Frequenzen in der CSV in MHz mit Punkt (`93.6`) → ×1e6 Hz, Rundung auf
+  100 Hz; Airband in MHz mit 10-Hz-Auflösung.

@@ -249,9 +249,49 @@ def parse_import_set(dirpath):
             members.append(contact_idx[tok])
         grouplists.append({"name": r[rg_ix["Group Name"]], "members": members})
 
+    # --- RX-Banken (Onboarding 2): FM-Rundfunk + AM-Airband + AM-Zonen
+    try:
+        fm_hdr, fm_rows = read_csv(dirpath, "FM.CSV")
+        fm_ix = colmap(fm_hdr)
+        fm = [{"name": r[fm_ix["Name"]].rstrip(),
+               "rx_hz": mhz(r[fm_ix["Frequency[MHz]"]])} for r in fm_rows]
+    except FileNotFoundError:
+        fm = []
+
+    try:
+        am_hdr, am_rows = read_csv(dirpath, "AMAir.CSV")
+        am_ix = colmap(am_hdr)
+        # CPS-Export-Artefakt: Namen koennen embedded NUL + Padding
+        # enthalten ('WU MBZ RIVER\x00   ') — am NUL abschneiden.
+        # No. 257 = AM-VFO (Geraete-Slot 256) — Geraete-Zustand, gehoert
+        # nicht in die programmierbare Bank.
+        amair = [{"name": r[am_ix["Name"]].split("\x00")[0].rstrip(),
+                  "rx_hz": mhz(r[am_ix["Frequency[MHz]"]])}
+                 for r in am_rows if int(r[am_ix["No."]]) <= 256]
+        am_name_idx = {c["name"]: i for i, c in enumerate(amair)}
+
+        amz_hdr, amz_rows = read_csv(dirpath, "AMZone.CSV")
+        amz_ix = colmap(amz_hdr)
+        amzones = []
+        for r in amz_rows:
+            members = [am_name_idx[t.rstrip()]
+                       for t in str(r[amz_ix["Zone Channel Member"]]).split("|")
+                       if t.strip()]
+            a_name = r[amz_ix["A Channel"]].rstrip()
+            amzones.append({
+                "name": r[amz_ix["Zone Name"]].rstrip(),
+                "members": members,
+                "a_pos": members.index(am_name_idx[a_name])
+                    if a_name in am_name_idx else 0,
+                "scan_bits": 0,
+            })
+    except FileNotFoundError:
+        amair, amzones = [], []
+
     return {"channels": channels, "vfos": vfos, "zones": zones,
             "scanlists": scanlists, "grouplists": grouplists,
-            "contacts": contacts, "radioids": radioids}
+            "contacts": contacts, "radioids": radioids,
+            "fm": fm, "amair": amair, "amzones": amzones}
 
 
 def cmd_goldendiff(import_dir, backup_path):

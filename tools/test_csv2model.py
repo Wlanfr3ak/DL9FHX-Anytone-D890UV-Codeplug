@@ -243,6 +243,16 @@ class TestGoldenCsvPath(unittest.TestCase):
         self.assertEqual(len(m["contacts"]), 43)
         self.assertEqual(len(m["grouplists"]), 41)
         self.assertEqual(len(m["vfos"]), 2)
+        # RX-Banken (Onboarding 2)
+        self.assertEqual(len(m["fm"]), 32)
+        self.assertEqual(len(m["amair"]), 25)   # No. 257 (VFO) gefiltert
+        self.assertEqual(len(m["amzones"]), 1)
+        self.assertEqual(len(m["amzones"][0]["members"]), 25)
+        self.assertEqual(m["amzones"][0]["a_pos"], 0)
+        self.assertEqual(m["fm"][0]["name"], "SKIFM-WGU")
+        self.assertEqual(m["fm"][0]["rx_hz"], 93600000)
+        self.assertEqual(m["amair"][0]["name"], "WU MBZ RIVER")
+        self.assertEqual(m["amair"][0]["rx_hz"], 120200000)
 
 
 if __name__ == "__main__":
