@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.47.0 – 2026-12-13
+- **RE-9: Kanal-/Peripherie-Pfade + NAND-Region-Usage-Map**
+  (`docs/firmware-re.md`, Artefakt `analysis/ghidra/nand-region-usage.txt`):
+  - **UART4 = Display-Kanal** (`FUN_081125ec` TX-Byte `0x40004c00`) —
+    Font-Page-Kommandos gehen an den Display-Controller (eigene
+    Font-Tabellen, erklärt CJK-Deskriptor-Transport).
+  - `FUN_080cfb08` = **VFO-/Kanal-Selektor-Engine** (A/B-Selektor
+    `DAT_2001490c`, Kanal-Felder +0x14/+0x18/+0x1c).
+  - `FUN_080b3844`/`b3964` = **uC/OS-II Queue-Pend/-Post** (TCB
+    `0x2000a47c`, Error 0/10/14).
+  - `FUN_080ba908` = Band-/VFO-State (VFO A `DAT_20014901`==2 / B ==3);
+    `FUN_080e7b88` = DSP-Kommando-Wrapper (`FUN_080edc68` Mode {2,3,4}).
+  - **Flash-Map-Crosscheck**: `FUN_080d1914` liest RadioIDs (`0x3680000`,
+    Stride 0x40, 0x28 B) ✓; `FUN_080d1950` löst RX-Gruppen-Member auf
+    (`0x3780000`, Stride 0x200, u32-Bankslots → Cache `0x20005d40/5e40`) ✓.
+  - **118 geladene NAND-Konstanten** vermessen (mov.w-imm ror-Scan —
+    5. Ladepfad entdeckt); Interpretations-Regel: Heavy-Caller-Werte
+    (`0x4000000`, `0x3fc0000`, `0x3e80000`) sind Bounds-Limits, echte
+    Feature-Regionen haben wenige spezifische Caller.
+  - Dokumentiert: alle **5 Konstanten-Ladepfade** der Firmware.
+
 ## 0.46.0 – 2026-12-13
 - **RE-8: Rätsel-Runde 2** (`docs/firmware-re.md`) + README-Doku-Liste ergänzt:
   - `0x814a1c4` = **CJK-Font-Deskriptor** (KEIN Code-Vtable — Korrektur zu

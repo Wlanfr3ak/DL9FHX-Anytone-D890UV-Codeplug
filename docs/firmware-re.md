@@ -430,6 +430,41 @@ geschriebenen Satelliten — die Werks-TLEs im Image sind nur Fallback.
 **Korrektur zu RE-7**: `FUN_0805de40` schreibt keine Code-Vtable —
 `0x814a1c4`/`0x814a1cc` sind CJK-Font-Deskriptoren, versendet via UART-TX.
 
+## RE-9: Kanal-/Peripherie-Pfade + NAND-Region-Usage-Map (2026-12-13)
+
+### Aufgelöste Knoten
+
+| Knoten | Lösung |
+|---|---|
+| `FUN_081125ec` | **UART4-TX-Byte** (`0x40004c00`, TXE-Poll via `FUN_08085774`) → **UART4 = Display-/Font-Kanal** (Font-Page-Kommandos aus `FUN_0805de40` gehen über UART4 zum Display-Controller — er hat eigene Font-Tabellen). |
+| `FUN_08110160` | trivial: u16 → 2 Bytes (enum-map schreibt Rohwert, kein String-Lookup). |
+| `FUN_080cfb08` | **VFO-/Kanal-Selektor-Engine**: `DAT_2001490c` = A/B-Selektor, Kanal-Felder `param_2+0x14` (Nr), `+0x18` (Freq-Index), `+0x1c` (Kontakt/Zone), `+0x3a` — resolved via `FUN_080d1914`/`FUN_080d1950`/`FUN_080d0dec` → `FUN_081015dc` render. |
+| `FUN_080cb550` | **SPI-Deselect** (Gegenstück zu `FUN_080cab48`): CS-Pins GPIOC.6, GPIOB.12, GPIOD.8/9/10 alle auf inaktiv. |
+| `FUN_080b3844`/`FUN_080b3964` | **uC/OS-II Queue-Pend/-Post** (TCB `0x2000a47c`: +0x30 pend, +0x31 status, +0x2c msg, Error-Codes 0/10/14). |
+| `FUN_080ba908` | **Band-/VFO-State**: `DAT_20014901` ∈ {2,3} (VFO A/B), `DAT_2001490c` Band, Guards `DAT_20014a23/0x14a37/0x01da3/0x0c23c` → 0/1/2 (idle/aktiv/blockiert). |
+| `FUN_080e7b88` | **DSP-Kommando-Wrapper**: ready-check `FUN_080e7b58` → `FUN_080ecb54(mode)` → `FUN_080edc68(code∈{2,3,4})` (SCT3288-Mode-Select). |
+| `FUN_080d1914` | **RadioID-Lesen**: Region `0x3680000` (Fallback `0x36c0000`), Stride 0x40, liest **0x28 B** → bestätigt Flash-Map (RadioIDs @0x3680000). |
+| `FUN_080d1950` | **RX-Gruppen-Member-Auflösung**: `0x3780000` (+0x40000 Fallback), Stride 0x200, **u32-TG-Bankslot-Indizes <20000** → `FUN_080d0cfc` → Cache `0x20005d40`/`0x20005e40` (64 Einträge, VFO A/B) → bestätigt Flash-Map + Runtime-Member-Cache. |
+
+### NAND-Region-Usage-Map (Artefakt: `analysis/ghidra/nand-region-usage.txt`)
+
+118 geladene `0x0xxx0000`-Konstanten (mov.w Modified-Immediate, ror-Dekode)
+mit Caller-Funktionen. **Wichtige Interpretation**: die mit ~400/~100
+Callern (`0x4000000` = 64 MiB, `0x3fc0000`, `0x3e80000`) sind **Bounds-/
+Größen-Limits** der Flash-Zugriffsfunktionen — keine Regionsbasen. Echte
+Feature-Regionen haben wenige, spezifische Caller (Beispiele: `0x3680000`
+RadioIDs, `0x3780000` RX-Gruppen, `0x3a00000` Kontakt/DMR-Cache,
+`0x4a80000`/`0x4ac0000` Satelliten, `0x4b00000` NXDN,
+`0x3500000` OptionalSettings, `0x3580000` Encryption-Tabellen).
+
+### Konstanten-Kodierung — alle 5 Ladepfade (für weitere Scans)
+
+1. `movw` + `movt`-Paar (imm16: `imm4<<12|i<<11|imm3<<8|imm8`)
+2. `ldr rt, [pc, #imm8*4]` (16-bit) / `ldr.w rt, [pc, #imm12]` (32-bit)
+3. `movs` + `lsls` (Region-Hälften)
+4. **`mov.w rd, #modified-imm`** (ror-kodierte Byte-Muster — Regions!)
+5. **anchor+index** (Runtime-berechnet — Strings/Tabellen, nicht scanbar)
+
 ## Offene Folgarbeit (priorisiert)
 
 1. ~~Testmodus-Entry~~ → gelöst in RE-3; offen nur physische Pin-Zuordnung
