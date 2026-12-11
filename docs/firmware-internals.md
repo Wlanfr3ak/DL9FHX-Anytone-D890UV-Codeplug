@@ -5,10 +5,10 @@ sha256 `e6814f9d…`), Vendor-Paket unter `C:\Users\fabia\Downloads\D890UV_V1.04
 Vollständiger String-Katalog (ASCII + UTF-16LE mit Adressen):
 `analysis/fw-strings.txt` (generiert, ~3.300 Einträge).
 
-**Methodik-Disclaimer:** Reine statische Binäranalyse (Strings, Tabellen,
-Konstanten, Entropie) — **keine Disassemblierung**. Alles hier ist
-„vorhanden im Image", nicht „verifiziert im Ablauf". Ghidra-Tiefgang
-(Funktions-XRefs um die Fundstellen) ist als Folgeschritt eingeplant.
+**Methodik-Disclaimer:** Statische Binäranalyse (Strings, Tabellen,
+Konstanten, Entropie) plus — seit 2026-12-12 — **Ghidra-Disassemblierung**
+(s. Kapitel „Ghidra-Tiefgang"). Aussagen sind „vorhanden/im Code verifiziert",
+nicht „auf Hardware im Ablauf beobachtet".
 
 ## Grundstruktur
 
@@ -148,11 +148,89 @@ UI-Seite: `Set BT`, `RESET BT`, `For BT`.
 | Testmodi nutzen | Entry-Sequenzen unbekannt — Ghidra-XRef oder Tasten-Empirie; Nutzen fraglich |
 | CW/andere Modi aktivieren | **Nein** — nicht vorhanden, Firmware-Patching bleibt tabu (s. wilde-todo) |
 
+## Ghidra-Tiefgang (2026-12-12)
+
+Das Image wurde vollständig disassembliert und auto-analysiert. Ergebnisse
+und Arbeitsdateien: `analysis/ghidra/` (`oracle.txt`, `report.txt`,
+`tablemap.txt`, `engine_rank.txt`, `functions.txt`); Decompile-Dumps und
+Scripts liegen außerhalb des Repos unter `C:\Users\fabia\ghidra-out\fw\`
+bzw. `C:\Users\fabia\ghidra-inputs\`, Ghidra-Projekt `D890UVFW` unter
+`C:\Users\fabia\ghidra-projects\`.
+
+### Import-Rezept (Ghidra 12.2, headless)
+
+```
+analyzeHeadless <projdir> D890UVFW -import D890UV_V104.CDD \
+  -processor ARM:LE:32:Cortex -loader BinaryLoader -loader-baseAddr 0x08000000 \
+  -postScript <script> -scriptPath <dir>
+```
+
+- `ARM:LE:32:Cortex` = Thumb little-endian — Disassemblierung sauber
+  (47k `movw` + 46k `movt` = typische Thumb-2-Constant-Loads).
+- **Fallstrick:** `-loader-baseAddr` platziert den Memory-Block korrekt bei
+  `0x08000000`, lässt die imageBase-*Property* aber auf 0. **Kein
+  nachträgliches `setImageBase()`** — das verschiebt den Block ein zweites
+  Mal (alle Funktionen landeten bei `0x100xxxxx`; musste neu importiert
+  werden).
+- Auto-Analyse: **3.758 Funktionen, ~432.000 Instruktionen**. Vektortabelle
+  @`0x08000000`; Reset-Handler `0x0800c24c` disassembliert sauber
+  (SRAM-Init, dann Tabellen-Lookup `ldr.w [r0, r1, lsl #3]` @`0x0815bf50`,
+  stride 8).
+
+### .CDI/.spi entschlüsselt
+
+`D890UV_V1.04_20260305.CDI` (278 B): 256-Byte-Dateinamenfeld
+(`D890UV_MAIN.bin`, NUL/Space-padding), dann u32-LE-Felder:
+**Update-Start `0x0800c000`** @`0x100`, **Länge `0x198d08`** @`0x104`
+(= Dateigröße − 0xC0), `0`, `1`, `0`. Bedeutung: **Der CPS/Bootloader-
+Updater programmiert nur den App-Bereich ab Flash `0x0800c000`** — die
+ersten 48 KiB (`0x08000000`–`0x0800bfff`, Vektortabelle + Boot/Update-Code
+mit `BOOT MODE`/`UPDATE MODE`) sind eine geschützte Bootloader-Region, die
+bei User-Updates nie angefasst wird. `.spi` (51 B) enthält nur die
+Ident-Strings `D890UV  V100`.
+
+### Referenzierung — wie der Code an Strings/Tabellen kommt
+
+- **Keine direkten XRefs auf Strings**: Adressen werden per
+  `movw`/`movt`-Immediate-Paar oder LDR-Literal-Pool geladen; Ghidras
+  Reference-Manager erzeugt dafür keine Einträge. Lösung: eigenes
+  „Konstanten-Orakel" (Script `FwHarvest2.java`), das alle movw/movt-Paare
+  rekonstruiert und LDR-Pools auflöst → **1.212 tatsächlich referenzierte
+  Image-Adressen mit Code-Sites** (`analysis/ghidra/oracle.txt`).
+- **UI-Strings sind deskriptor-basiert**: Tabellen mit Einträgen
+  `{u32 string_ptr, u8 param1, u8 param2}` (stride 8), indiziert über den
+  **Sprach-Index `DAT_200148e5`** — die UI ist strukturell multilingual
+  (EN/TR im Katalog). Zeiger zeigen mitunter mitten in Strings (Speicher-
+  optimierte, überlappende Layouts).
+- Menü-Navigation ist eine **Zustandsmaschine**: `DAT_20004248` =
+  Menü-Ebene, `DAT_2000424c` = Submenü, `DAT_20004240` = Cursor.
+  Zentrale Engine `FUN_0809367c` (170 referenzierte Konstanten), weitere
+  Render/Dispatch-Engines `FUN_0809ada4` (138), `FUN_0808f550` (107),
+  `FUN_080a1878` (94) — Rangliste in `engine_rank.txt`, Decompiles in
+  `ghidra-out/fw/engine_*.txt`.
+- **uC/OS-II Message-Passing** sichtbar: Posts mit Event-IDs wie
+  `0x89000`/`0x8a000`/`0x601e7` (`FUN_08026fb0`/`FUN_08023720` …).
+- RAM-Karte (emergent): `0x20004xxx` UI-State, `0x20014xxx`
+  Config-Mirror/Language, `0x2001axxx` div. State, SRAM-Spitze
+  `0x20025ed8` (Initial-SP).
+- Im Klartext referenziert u. a.: UTC-Zeitzonen-Tabelle (`UTC-03:00` …
+  `UTC+07:00`), `Encrypt 1`–`Encrypt 32`, Band-Labels `136-174` /
+  `430-440 144-146` / `144-146` (Frequenzbereich-Anzeige), APRS-Status-
+  Felder `SQTHV1A:`/`AHU:`, türkische Menübäume (`Kanal Ayarlar` …).
+
+### Was der Tiefgang (noch) nicht liefert
+
+- **Entry-Sequenzen der Testmodi**: Menüeinträge werden per Index-Dispatch
+  erreicht, nicht über direkte Zeiger — die Kette Tabelle→Menü-ID→Handler
+  ist iterative Folgarbeit (interaktives Ghidra oder Tasten-Empirie).
+- AT-Parser-Funktion, Recording-Frame-Format, Satelliten-Propagator:
+  identifizierbar über das Orakel, aber noch nicht decompiliert verifiziert.
+
 ## Folgeschritte (optional, nach Bedarf)
 
-1. **Ghidra-Import** des .CDD (ARM Cortex-M33, Basis `0x08000000`) —
-   Funktions-XRefs um die Fundstellen: Testmodus-Entry, Recording-Format,
-   Satelliten-Propagator, Boot-Key-Kombis. Projekt-Pfad analog zum
-   CPS-Projekt (`C:\Users\fabia\ghidra-projects\`).
+1. **Interaktives Ghidra** auf Projekt `D890UVFW`: Menü-Dispatch-Kette
+   verfolgen (Descriptor-Tabelle → ID → Handler), Testmodus-Entry,
+   Recording-Format, Propagator. Orakel-Script `FwHarvest2.java` ist
+   wiederverwendbar.
 2. Recording-Region empirisch lokalisieren (Gerät nötig).
 3. Wire-Capture des „Record USB Mode" (usbmon/Wireshark + CPS).

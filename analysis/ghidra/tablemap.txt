@@ -1,0 +1,67 @@
+0816f0fa TEST_STANDARD       -- kein Zeiger im Fenster
+0816f1ee TEST_GPS            -- kein Zeiger im Fenster
+0816f22e TEST_BHT            -- kein Zeiger im Fenster
+0816f1c4 Set_DSP             -- kein Zeiger im Fenster
+0816f166 TEST_MODE           -- kein Zeiger im Fenster
+0816f13a UPDATE_MODE         -- kein Zeiger im Fenster
+0816f152 BOOT_MODE           -- kein Zeiger im Fenster
+0816f116 PC_RECORD           -- kein Zeiger im Fenster
+0816f29a Record_USB_Mode     -- kein Zeiger im Fenster
+0816f3b8 Bad_Block           -- kein Zeiger im Fenster
+0816f39a Checking_Flash      -- kein Zeiger im Fenster
+0816f40e Program_Error       -- kein Zeiger im Fenster
+0816ef96 Booting             -- kein Zeiger im Fenster
+0816f4b8 Welcome             -- kein Zeiger im Fenster
+081715ae Recording_dots      -- kein Zeiger im Fenster
+08178bfc Local_Record      
+    ptr 0x8178bdc (delta -32) <- table @ ghidra 0x816cbc4  's.t.g.u.a.r.d...F.o.r.w.'
+    ptr 0x8178bfc (delta +0) <- table @ ghidra 0x816cbec  'L.o.c.a.l. .R.e.c.o.r.d.'
+    ptr 0x8178c0c (delta +16) <- table @ ghidra 0x816cbe4  'c.o.r.d...I.n.p.u.t. .P.'
+    ptr 0x8178c1c (delta +32) <- table @ ghidra 0x816cbf4  'u.t. .P.a.s.s.w.o.r.d...'
+08178a4c Record_Send       
+    ptr 0x8178a34 (delta -24) <- table @ ghidra 0x816ca24  'd...T.B.S.T. .S.e.n.d...'
+    ptr 0x8178a44 (delta -8) <- table @ ghidra 0x816ca1c  'e.n.d...R.e.c.o.r.d. .S.'
+    ptr 0x8178a54 (delta +8) <- table @ ghidra 0x816ca2c  'r.d. .S.e.n.d...R.e.s.e.'
+0817a25e Record_Delete     
+    ptr 0x817a240 (delta -30) <- table @ ghidra 0x816e258  'e...E.d.i.t. .P.r.i.v.a.'
+    ptr 0x817a248 (delta -22) <- table @ ghidra 0x816e250  'i.t. .P.r.i.v.a.t.e...R.'
+    ptr 0x817a268 (delta +10) <- table @ ghidra 0x816e260  'd. .D.e.l.e.t.e...N.u.i.'
+    ptr 0x817a270 (delta +18) <- table @ ghidra 0x816e230  'l.e.t.e...N.u.i.s.a.n.c.'
+0813e3dc recording           -- kein Zeiger im Fenster
+0813ebb2 kindrecord          -- kein Zeiger im Fenster
+0816eea8 speex_nb_celp       -- kein Zeiger im Fenster
+081340dc speex_assert_ltp    -- kein Zeiger im Fenster
+0813de0b MICGAIN             -- kein Zeiger im Fenster
+0813de14 NSSUPPRESS          -- kein Zeiger im Fenster
+0813dde7 AT_LENAME           -- kein Zeiger im Fenster
+0813ddab AT_LENAME_q       
+    ptr 0x813ddc5 (delta +26) <- table @ ghidra 0x814f6a8  '000000000000.MICEN=0.SPK'
+    ptr 0x813ddc5 (delta +26) <- table @ ghidra 0x814f6e0  '000000000000.MICEN=0.SPK'
+    ptr 0x813ddc5 (delta +26) <- table @ ghidra 0x814f718  '000000000000.MICEN=0.SPK'
+0813e234 D890QX_CMD008       -- kein Zeiger im Fenster
+0817a2fa Satellite         
+    ptr 0x817a2dc (delta -30) <- table @ ghidra 0x816e2b8  'a.s.h. .S.i.t.e...W.h.i.'
+    ptr 0x817a2e8 (delta -18) <- table @ ghidra 0x816e2c8  't.e...W.h.i.t.e...S.a.t.'
+    ptr 0x817a30c (delta +18) <- table @ ghidra 0x816e2fc  '..O.u.t.R.a.n.g.e. .N.o.'
+    ptr 0x817a310 (delta +22) <- table @ ghidra 0x816e2f4  'u.t.R.a.n.g.e. .N.o.t.e.'
+    ptr 0x817a314 (delta +26) <- table @ ghidra 0x816e304  'R.a.n.g.e. .N.o.t.e...S.'
+0817a8a4 Predicting        
+    ptr 0x817a887 (delta -29) <- table @ ghidra 0x81412c4  '.n.g...B.T. .P.a.i.r.i.n'
+    ptr 0x817a88b (delta -25) <- table @ ghidra 0x81413d8  '...B.T. .P.a.i.r.i.n.g..'
+    ptr 0x817a88f (delta -21) <- table @ ghidra 0x8140ab4  '.T. .P.a.i.r.i.n.g...P.r'
+    ptr 0x817a892 (delta -18) <- table @ ghidra 0x8140cb8  ' .P.a.i.r.i.n.g...P.r.e.'
+    ptr 0x817a895 (delta -15) <- table @ ghidra 0x8140d9c  '.a.i.r.i.n.g...P.r.e.d.i'
+    ptr 0x817a898 (delta -12) <- table @ ghidra 0x8141024  'i.r.i.n.g...P.r.e.d.i.c.'
+0817eea8 TOT_Predict       
+    ptr 0x817eea0 (delta -8) <- table @ ghidra 0x81676a8  'e.c.t...T.O.T. .P.r.e.d.'
+    ptr 0x817eebe (delta +22) <- table @ ghidra 0x813d9d8  '..A.r.m. .C.d.t...R.x. .'
+0813e0f2 TLE_AO27            -- kein Zeiger im Fenster
+0816f038 WX_Report           -- kein Zeiger im Fenster
+0817c4b4 APRS_PassAll      
+    ptr 0x817c4a0 (delta -20) <- table @ ghidra 0x8166bc4  '..C.a.l.l. .A.l.l...A.P.'
+    ptr 0x817c4b8 (delta +4) <- table @ ghidra 0x8197d00  'R.S. .P.a.s.s.A.l.l...P.'
+    ptr 0x817c4b8 (delta +4) <- table @ ghidra 0x8197fd0  'R.S. .P.a.s.s.A.l.l...P.'
+    ptr 0x817c4c2 (delta +14) <- table @ ghidra 0x8181b78  's.s.A.l.l...P.T.T. .C.a.'
+    ptr 0x817c4cc (delta +24) <- table @ ghidra 0x8167878  '..P.T.T. .C.a.l.l...M.i.'
+0813f6fb bandpwd_890         -- kein Zeiger im Fenster
+08171620 NOAA_Scan           -- kein Zeiger im Fenster

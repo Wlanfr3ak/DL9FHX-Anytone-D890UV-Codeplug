@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.39.0 – 2026-12-12
+- **Ghidra-Tiefgang der MCU-Firmware** (`docs/firmware-internals.md`,
+  neues Kapitel + Arbeitsdaten unter `analysis/ghidra/`) — vollständige
+  Disassemblierung von `D890UV_V1.04_20260305.CDD`:
+  - Import-Rezept verifiziert (Ghidra 12.2 headless, `ARM:LE:32:Cortex`,
+    BinaryLoader baseAddr `0x08000000`; Fallstrick imageBase-Property
+    dokumentiert). Auto-Analyse: **3.758 Funktionen / ~432k Instruktionen**,
+    Reset-Handler `0x0800c24c` sauber disassembliert.
+  - **`.CDI` entschlüsselt**: 256 B Dateinamenfeld (`D890UV_MAIN.bin`),
+    Update-Start `0x0800c000` @0x100, Länge `0x198d08` @0x104 → User-Updates
+    programmieren nur den App-Bereich; die ersten 48 KiB sind eine
+    geschützte Bootloader-Region (BOOT/UPDATE MODE).
+  - **Referenzierungs-Modell geknackt**: keine direkten String-XRefs —
+    Adressen kommen per movw/movt-Immediate-Paaren und LDR-Literal-Pools;
+    eigenes „Konstanten-Orakel" (`FwHarvest2.java`) rekonstruiert
+    **1.212 referenzierte Image-Adressen mit Code-Sites** (`oracle.txt`).
+  - **UI-Architektur**: multilingual indizierte String-Deskriptor-Tabellen
+    (stride 8, Sprach-Index `DAT_200148e5`), Menü-Zustandsmaschine
+    (`0x20004248/4c/40`), zentrale Engine `FUN_0809367c` (170 Konstanten);
+    Engine-Rangliste + Decompile-Dumps; uC/OS-II-Event-IDs sichtbar.
+  - Neu verifiziert referenziert: UTC-Zeitzonen-Tabelle, `Encrypt 1`–`32`,
+    Band-Labels `136-174`/`430-440 144-146`, APRS-Statusfelder
+    `SQTHV1A:`/`AHU:`, türkische Menübäume.
+  - Offene Folgarbeit dokumentiert: Menü-Dispatch-Kette (Testmodus-Entry),
+    AT-Parser, Recording-Frame-Format, Satelliten-Propagator.
+  - Warum: Fundstellen aus 0.38.0 sind jetzt maschinell greifbar; Ghidra-
+    Projekt `D890UVFW` steht für interaktive Sessions bereit.
+  - Quelle: Ghidra 12.2 headless-Analyse; kein Hardware-Zugriff nötig.
+
 ## 0.38.0 – 2026-12-12
 - **Firmware-Internals-Analyse** (`docs/firmware-internals.md`) — statische
   Analyse des MCU-Images `D890UV_V1.04_20260305.CDD` (unverschleiertes
