@@ -601,20 +601,27 @@ def fw_guard(dev, force=False):
     raise ProtoError(msg)
 
 
-def main(argv):
-    if len(argv) < 2 or argv[1] in ("-h", "--help"):
-        print(__doc__)
-        return 0
-    cmd = argv[1]
+def parse_cli(argv):
+    """Zerlegt argv in (cmd, args, opts, port). opts enthaelt Optionsnamen
+    OHNE fuehrende '--' — Checks muessen 'dry-run'/'force' schreiben."""
+    cmd = argv[1] if len(argv) > 1 else None
     args = [a for a in argv[2:] if not a.startswith("--")]
     opts = {a[2:] for a in argv[2:] if a.startswith("--")}
     port = None
     for a in argv[2:]:
         if a.startswith("--port="):
             port = a.split("=", 1)[1]
-    if "--port" in opts:
+    if "port" in opts:
         i = argv.index("--port")
         port = argv[i + 1]
+    return cmd, args, opts, port
+
+
+def main(argv):
+    if len(argv) < 2 or argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    cmd, args, opts, port = parse_cli(argv)
 
     if cmd == "segments":
         for addr, size, desc in FIXED_SEGMENTS:
@@ -640,7 +647,7 @@ def main(argv):
             data = open(inp, "rb").read()
             if len(data) % FRAME:
                 raise ProtoError("Write-Daten muessen 16-aligned sein")
-            if "--force" not in opts:
+            if "force" not in opts:
                 print("Raw-Write ohne Image-Kontext — nur mit --force.")
                 return 1
             fw_guard(dev, force=True)
@@ -657,10 +664,10 @@ def main(argv):
         elif cmd == "backup":
             backup(dev, args[0])
         elif cmd == "restore":
-            if "--dry-run" in opts:
+            if "dry-run" in opts:   # opts enthaelt die Namen OHNE '--'
                 restore(dev, args[0], dry_run=True)
                 return 0
-            fw_guard(dev, force="--force" in opts)
+            fw_guard(dev, force="force" in opts)
             ref = auto_backup(dev, "pre-restore")
             _, ref_segs = load_image(ref)
             _, img_segs = load_image(args[0])

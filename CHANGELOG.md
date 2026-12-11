@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.23.2 – 2026-12-11
+- **Write-Pfad end-to-end auf Hardware validiert** — ungeplant, aber im
+  bestmoglichen Versuchsaufbau: ein als Dry-Run gedachter Lauf stellte
+  sich als **echter** Restore des soeben gezogenen Backups heraus
+  (byte-identisch zum Geraetezustand = No-op). Alle 22.892 Bloecke
+  (357,7 KB) geschrieben, END+Reboot, **Cross-Session-Verify:
+  0 Mismatches**. Damit ist belegt: Write-Frames → Commit-Walk →
+  Re-Enumeration → Verify funktionieren auf unserer FW 1.04 komplett.
+- **Sicherheitskritischer CLI-Bug gefixt**: `opts` enthaelt Optionsnamen
+  ohne `--`, aber die Checks prueften `'--dry-run'`/`'--force'` — nie
+  wahr. Folge: `--dry-run` waere immer ein **echter** Write gewesen;
+  `--force` waere nie erkannt worden. Parsing in `parse_cli()`
+  extrahiert + Regressionstests. Erneuter echter Dry-Run nach dem Fix:
+  korrekt (kein Backup, keine Writes, keine Reboot-Verifikation).
+- Tests: **40/40 PASS**.
+
 ## 0.23.1 – 2026-12-11
 - **Hardware-Verifikation PASS**: erstes Vollbackup gegen das echte Geraet
   (`export/geraet-backups/2026-12-11_erstes-hw-backup.img`, 1.512.142 B,

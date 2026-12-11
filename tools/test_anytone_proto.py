@@ -359,6 +359,17 @@ def main():
     ap.stun_kill_guard(dev8)
     check("stun/kill gesund pass", True)
 
+    # 17. CLI-Parsing: opts OHNE '--' (Regression — '--dry-run' in opts war
+    # nie wahr und haette einen vermeintlichen Dry-Run REAL geschrieben)
+    cmd, args, opts, port = ap.parse_cli(
+        ["x", "restore", "img.img", "--dry-run", "--port=COM9"])
+    check("cli cmd/args", cmd == "restore" and args == ["img.img"])
+    check("cli dry-run erkannt", "dry-run" in opts)
+    check("cli port", port == "COM9")
+    cmd, args, opts, port = ap.parse_cli(["x", "write", "0x3500000", "f.bin",
+                                          "--force"])
+    check("cli force erkannt", "force" in opts and port is None)
+
     print()
     print("ERGEBNIS:", "ALLE PASS" if fails == 0 else "%d FAILS" % fails)
     return 1 if fails else 0
