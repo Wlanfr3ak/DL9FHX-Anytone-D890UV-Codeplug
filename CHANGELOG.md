@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.37.1 – 2026-12-12
+- **Region-Onboarding 5: Audit — kein Codec nötig** (Doku-only):
+  - Vollstaendige Attribution aller non-FF-Bereiche im Backup: alles
+    entweder modelliert, inert (zero-filled leere Crypto-Tabellen
+    `0x3580000`, 22 KB), co-resident in RMW-verifizierten Units
+    (Alarm in `0x3480000`, DTMF-Liste in Settings-Unit) oder in
+    niemals beruehrten Units (NXDN `0x4b00000`, Vital `0x4f00000`+).
+  - **Null Referenzen** auf 5T/2T/DTMF/MDC1200/AES/ARC4 aus allen
+    800 Kanal-Records — Signalgebung im NZ-Codeplug funktional
+    ungenutzt. Keine SMS-/Adressbuch-Daten auf dem Geraet.
+  - HotKey-Belegung ist bereits Teil der modellierten OptionalSettings.
+  - Falls spaeter benoetigt: eigener Golden-Test je Region
+    (Onboarding-Prozedur). Dokumentiert in docs/flash-layout.md.
+- Damit ist das **Region-Onboarding komplett**: Alle auf dem Geraet
+  belegten Regionen sind entweder byte-exakt modelliert (Golden 0
+  Mismatches ueber 181.482 Bytes) oder nachweislich sicher erhalten.
+
 ## 0.37.0 – 2026-12-12
 - **Region-Onboarding 4: Satelliten-Keps** — Codec in `flashimg.py`
   (`decode/encode_satellite`) fuer die standalone AOS/LOS-Tabelle

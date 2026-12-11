@@ -348,3 +348,27 @@ und räumt alte Slots ≥ n **nicht** ab (GPL-Quelle; nicht hardware-
 verifiziert, ob die Firmware eine Count-Grenze kennt). Beim Schreiben
 weniger Satelliten als zuvor müssen wir alte Slots selbst mit FF
 überschreiben.
+
+## Signalgebung/sonstige Regionen — Audit (Region-Onboarding 5, v0.37.1)
+
+**Ergebnis: kein Codec nötig** — dreifach abgesichert:
+
+1. **Funktional ungenutzt:** Kein einziger der 800 Kanal-Records (inkl.
+   VFOs) referenziert 5T-/2T-/DTMF-/MDC1200-/AES-/ARC4-Indizes (Bytes
+   `0x1d`/`0x1e`/`0x1f`/`0x42`/`0x22`/`0x3d` alle 0/FF).
+2. **Inhalt inert:** Die Crypto-Region `0x3580000`–`0x3585600` (22 KB) ist
+   komplett mit **Nullen** programmiert (leere Key-Slots, kein Material).
+   Ebenso zero-filled: `0x3481900`+.
+3. **Co-Residency sicher:** Alarm-Bitmap `0x3482e00` + Alarm-Records
+   `0x3483000` liegen in Erase-Unit `0x3480000`, die wir mit RMW schreiben
+   — beim No-op-Write byte-exakt verifiziert erhalten. Die DTMF-Liste
+   `0x3500800` liegt in der Settings-Unit (Template-Overlay erhält sie).
+   NXDN `0x4b00000` und die Vital-Regionen `0x4f00000`+ liegen in Units,
+   die wir nie berühren.
+
+Prefab-SMS / Analog-Addressbuch: keine unattribuierten non-FF-Daten auf
+dem Gerät — nichts zu erhalten. HotKey-**Belegung** ist Teil der
+modellierten OptionalSettings (`+0x10..14`/`+0x41..45`).
+
+Falls der Codeplug später 5T/DTMF etc. nutzt: jede Region kommt dann mit
+eigenem Golden-Test hinzu (Onboarding-Prozedur wie gehabt).
