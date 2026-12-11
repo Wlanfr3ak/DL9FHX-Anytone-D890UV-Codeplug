@@ -179,3 +179,22 @@ Feld-fuer-Feld-Doku: `docs/flash-layout.md`.
   Sektor-Metadaten/Vital werden nie adressiert.
 - Tests: `python tools/test_flashimg.py` (19 Tests; die 4 Golden-Tests
   skippen, wenn kein lokales Backup existiert — export/ ist gitignored).
+
+## csv2model.py – CPS-CSV -> flashimg-Modell (CPS-Ersatz, Phase 2b)
+
+Rekonstruiert das logische Modell direkt aus den generierten CPS-CSVs
+(Channel/DMRZone/ScanList/DMRTalkGroups/DMRReceiveGroupCallList/
+RadioIDList) — ohne CPS-Umweg. Feld-Mapping-Tabelle:
+`docs/flash-layout.md` (Abschnitt „CPS-CSV → Byte-Mapping").
+
+    python tools/csv2model.py goldendiff export/codeplug-nz/import-set \
+        export/geraet-backups/2026-12-11_nach-v0270-flash.img
+    python tools/csv2model.py dump export/codeplug-nz/import-set --json model.json
+
+- **Golden-Test bewiesen**: CSV→Modell→`build_regions()` == CPS-
+  geschriebene Geraetebytes (165.336 Bytes, 0 Mismatches; 5 Bitverlust-
+  Noise-Positionen — Flash-Bits fallen monoton 1→0, separat gezaehlt).
+- Damit ist die provenance-Kette geschlossen: Config/CSVs sind die
+  vollstaendige Spezifikation des Geraete-Zustands — der CPS-Weg ist
+  fuer die Core-Objekte ersetzbar.
+- Tests: `python tools/test_csv2model.py` (13 Tests inkl. Golden).

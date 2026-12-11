@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.30.0 – 2026-12-12
+- **Phase 2b abgeschlossen — Golden-Test encode(config-CSVs)==CPS-Backup
+  BESTANDEN**: neues `tools/csv2model.py` rekonstruiert das flashimg-
+  Modell direkt aus den CPS-Import-CSVs (Channel/DMRZone/ScanList/
+  DMRTalkGroups/DMRReceiveGroupCallList/RadioIDList) — encode ergibt
+  die CPS-geschriebenen Geraetebytes byte-exakt (165.336 Bytes,
+  0 Mismatches; 5 Bitverlust-Noise-Positionen, monoton 1→0, separat
+  gezaehlt). Provenance-Kette geschlossen: die CPS ist fuer die Core-
+  Objekte (Kanaele/Zonen/Scanlisten/RX-Gruppen/Kontakte/Radio-IDs/
+  Bitmaps/VFOs) vollstaendig ersetzbar.
+- **CPS-CSV→Byte-Mapping empirisch abgeleitet + dokumentiert**
+  (docs/flash-layout.md): Power Low/Mid/High/Turbo→0-3, Slot→ts-1,
+  Scanlist-Prio=chidx+1 (rdt: +2!), Revert „Selected"→0xFF, CTCSS
+  „Off"→Index 0, Kontakt-/Scanlisten-/RX-Gruppen-Referenzen positionell,
+  CPS strippt trailing Leerzeichen in Namen.
+- **flashimg-Korrekturen** (semantisch, roundtrip-neutral):
+  rxOnly/PTT-Prohibit = byte9 bit 0x20 (qdmr-Labels vertauscht), bit 0x04
+  = CTCSS/DCS-Encode aktiv (aus Tonfeldern abgeleitet), RadioID-Record =
+  BCD-Nummer @0x00 + Name @0x04 (war umgekehrt angenommen).
+- Tests: test_csv2model.py (13 Tests inkl. Golden) — alle Suites gruen
+  (13+19+36 Checks).
+
 ## 0.29.6 – 2026-12-12
 - WiMo-Boot-Logo durch Nutzer am Geraet bestaetigt — Kette „Bytes im
   Forensik-Dump = Boot-Screen" geschlossen; Logo pixel-perfekt

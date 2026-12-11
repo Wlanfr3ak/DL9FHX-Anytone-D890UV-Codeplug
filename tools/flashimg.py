@@ -156,13 +156,16 @@ def decode_channel(rec):
         "raw": rec,
         "name": wide_decode(rec, 0x44, 16),
         "rx_hz": rx, "tx_hz": tx,
-        "mode": b8 & 0x3,             # 0 analog, 1 digital (empirisch zu bestaetigen)
+        "mode": b8 & 0x3,             # 0 analog, 1 digital (HW-verifiziert)
         "power": (b8 >> 2) & 0x3,
         "bandwidth": (b8 >> 4) & 0x3,
         "repeater_mode": rmode,
-        "rx_only": bool(b9 & 0x08),
-        "talkaround": bool(b9 & 0x20),
-        "b9_extra": b9 & ~(0x08 | 0x20),   # unmodellierte Bits (Passthrough)
+        # HW-korrigiert (Golden-CSV-Analyse 2026-12-12): PTT Prohibit =
+        # RX-only = Bit 0x20 (qdmr-Bitlabels waren vertauscht). Bit 0x04
+        # korreliert mit aktivem CTCSS/DCS-Encode; Bit 0x08 unbelegt.
+        "rx_only": bool(b9 & 0x20),
+        "talkaround": bool(b9 & 0x08),
+        "b9_extra": b9 & ~(0x08 | 0x20 | 0x04),   # unmodellierte Bits (Passthrough)
         "tx_ctcss": rec[0x0A], "rx_ctcss": rec[0x0B],
         "tx_dcs": le16(rec, 0x0C), "rx_dcs": le16(rec, 0x0E),
         "contact_index": le32(rec, 0x14),   # 0xFFFFFFFF = keiner (u32!)
@@ -201,8 +204,12 @@ def encode_channel(ch, template=None):
     rec[0x04:0x08] = freq_encode(off)
     rec[0x08] = ((ch["mode"] & 3) | ((ch["power"] & 3) << 2)
                  | ((ch["bandwidth"] & 3) << 4) | (rmode << 6))
-    b9 = ch.get("b9_extra", 0) & ~(0x08 | 0x20)
-    b9 |= (0x08 if ch.get("rx_only") else 0) | (0x20 if ch.get("talkaround") else 0)
+    b9 = ch.get("b9_extra", 0) & ~(0x08 | 0x20 | 0x04)
+    b9 |= (0x20 if ch.get("rx_only") else 0) | (0x08 if ch.get("talkaround") else 0)
+    # Bit 0x04 = CTCSS/DCS-Encode aktiv (HW-empirisch: exakt die 4 Kanäle
+    # mit Encode-Ton tragen es; wird aus den Tonfeldern abgeleitet)
+    if ch.get("tx_ctcss") or ch.get("tx_dcs"):
+        b9 |= 0x04
     rec[0x09] = b9
     rec[0x0A], rec[0x0B] = ch["tx_ctcss"], ch["rx_ctcss"]
     struct.pack_into("<H", rec, 0x0C, ch["tx_dcs"])
@@ -359,18 +366,18 @@ def encode_contact_id_table(contacts):
 
 
 # ---------------------------------------------------------------------------
-# Radio-ID (0x40): Name UTF-16 + BCD-Nummer (Offsets empirisch, Golden-Test)
+# Radio-ID (0x40): BCD-Nummer @0x00, dann Name UTF-16LE @0x04, Rest Nullen
+# (Layout HW-verifiziert 2026-12-12: Raw 02622581 + "DL9FHX")
 # ---------------------------------------------------------------------------
 def decode_radioid(rec):
-    return {"raw": rec, "name": wide_decode(rec, 0x00, 16),
-            "number": bcd_id_decode(rec, 0x20)}
+    return {"raw": rec, "name": wide_decode(rec, 0x04, 16),
+            "number": bcd_id_decode(rec, 0x00)}
 
 
 def encode_radioid(r, template=None):
     rec = bytearray(template if template is not None else bytes(RID_SIZE))
-    nm = _wide(r["name"], 16)
-    rec[0:len(nm)] = nm
-    rec[0x20:0x24] = bcd_id_encode(r["number"])
+    rec[0x00:0x04] = bcd_id_encode(r["number"])
+    rec[0x04:0x24] = wide_field(r["name"], 16)
     return bytes(rec)
 
 
