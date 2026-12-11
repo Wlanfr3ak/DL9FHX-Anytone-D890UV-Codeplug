@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.49.0 – 2026-12-14
+- **RE-11: Action-Enum entschlüsselt** (`docs/firmware-re.md`):
+  - Rosetta-Stein gefunden: `english.ini` der installierten CPS 1.04 —
+    IDs 30050–30081 = die 32 CPS-Dropdown-Labels in Reihenfolge.
+  - Interner Enum rekonstruiert: 32 CPS-Einträge + Löcher bei intern
+    `{0x06,0x09,0x0c,0x12,0x2e}` (Nav-Klasse); **Record = Code 0x10**.
+    Artefakt: `analysis/ghidra/action-enum-map.txt`.
+  - Flash-Registry `0x0813ffc4`–`0x08140254` (stride 0x0c, ~49 Records
+    `{marker, case_label, id(s)}`) mappt Action-IDs 1–0x36 auf
+    Case-Labels innerhalb `FUN_0809ada4`.
+  - **RAM-Tabellen-Population statisch unlösbar** — vollständige
+    Negativ-Evidenz dokumentiert (kein movwt/Pool/dword/base+offset/
+    Split/Indexed-Writer im gesamten Image inkl. Bootloader);
+    Resthypothesen: Parameter-Kette, NAND-Modul, CPS/USB-DMA →
+    Runtime-Watchpoint nötig.
+  - Korrektur RE-10: `0x20000c64`/`0x20000d68` sind **nicht**
+    „kurz/lang" — Tabelle 1 = alle Aktionen (beide Press-Typen),
+    Tabelle 2 = nur Nav-Klasse (Menü-Sprungziele).
+
 ## 0.48.0 – 2026-12-13
 - **RE-10: Hotkey-/Settings-Dispatch komplett vermessen** (`docs/firmware-re.md`):
   - Settings-Editor-Subsystem: `FUN_08121614` (Read-Dispatch, 103 Cases)

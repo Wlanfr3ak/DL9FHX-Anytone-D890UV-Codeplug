@@ -1,0 +1,66 @@
+# D890UV FW 1.04 — interner Action-Enum (Hotkey-Aktionen)
+# Quellen: english.ini IDs 30050-30081 (CPS-Dropdown, 32 Einträge)
+#          FUN_080af728 (CPS-Index -> interner Code, per-Key-Lochmenge)
+#          FUN_081112c4 (Nav-Klasse {0x09,0x0c,0x12,0x2e})
+#          Registry-Tabelle 0x0813ffc4..0x08140254 ({u32,label,id(s)} -> FUN_0809ada4)
+#
+# Modell: interne Enum = CPS-Liste + eingestreute versteckte Einträge
+#         Löcher bei intern {0x06,0x09,0x0c,0x12,0x2e} (4x Nav-Klasse + 1x unbekannt)
+#         CPS-Idx -> intern:  intern = idx + Anzahl(Löcher < intern)
+#
+# CPS-Idx  IniID   intern  Name
+# -------  -----   ------  --------------------------
+   0       30050   0x00    Voltage
+   1       30051   0x01    Power
+   2       30052   0x02    Talk Around
+   3       30053   0x03    Reverse
+   4       30054   0x04    Digital Encryption
+   5       30055   0x05    Call
+   -       -       0x06    ??? (versteckt; kein CPS-Eintrag)
+   6       30056   0x07    Vox
+   7       30057   0x08    V/M
+   -       -       0x09    [NAV: Menu-Sprung]
+   8       30058   0x0a    Sub PTT
+   9       30059   0x0b    Scan
+   -       -       0x0c    [NAV]
+  10       30060   0x0d    AM/FM
+  11       30061   0x0e    Alarm
+  12       30062   0x0f    Record Switch
+  13       30063   0x10    Record            <<<< AUFNAHME-AKTION
+  14       30064   0x11    SMS
+   -       -       0x12    [NAV]
+  15       30065   0x13    Dial
+  16       30066   0x14    GPS Information
+  17       30067   0x15    Monitor
+  18       30068   0x16    Main Channel Switch
+  19       30069   0x17    Hot Key 1
+  20       30070   0x18    Hot Key 2
+  21       30071   0x19    Hot Key 3
+  22       30072   0x1a    Hot Key 4
+  23       30073   0x1b    Hot Key 5
+  24       30074   0x1c    Hot Key 6
+  25       30075   0x1d    Work Alone
+  26       30076   0x1e    Nuisance Delete
+  27       30077   0x1f    Digital Monitor
+  28       30078   0x20    Sub CH Switch
+  29       30079   0x21    Priority Zone
+  30       30080   0x22    Auto
+  31       30081   0x23    None
+   -       -       0x2e    [NAV]
+   -       -       0x37/0x3e  +1-Shift falls DAT_20014914 (Feature-Flag) gesetzt
+
+# Ram-Dispatch (FUN_0800a960):
+#   Short-Press: call [0x20000c64 + action*4]   (65 Slots)
+#   Long-Press : call [0x20000d68 + action*4]
+#   Action-Code-Quellen: DAT_200148e2 (P1?), DAT_200148f0-f4 (PF1..PF5 short),
+#                        DAT_20014921-25 (long)
+#
+# Flash-Registry 0x0813ffc4..0x08140254 (stride 0x0c, ~49 Records):
+#   {u32 flags/next, u32 case_label_in_FUN_0809ada4, u32 id | 4x u8 ids}
+#   Deckt Action-IDs 1..0x36 ab; Gruppen à 5 Records (Leader + 3 Single + 1 Quad).
+#   Record (0x10) -> case-Label 0x0809f67c  (Kandidat; Alt: 0x0809b3c4 via Quad {0f-12})
+#
+# OFFEN: Wer befuellt 0x20000c64/0x20000d68? Kein Writer im Image
+#        (kein movwt/ldr-pool/dword-Literal der Adressen ausser den 20
+#         Dispatch-Reads; keine base+offset Stores; keine Split-Deskriptoren).
+#        -> Runtime-Watchpoint noetig (JTAG/QEMU) oder NAND-Modul-Hypothese.

@@ -515,6 +515,68 @@ else                                   // Nav-Klasse
   Reihenfolge der Action-Stringliste in der UI (String-Deskriptor-Tabelle
   `0x815xxxx`, multilingual indiziert).
 
+## RE-11: Action-Enum entschlüsselt + RAM-Tabellen-Population (2026-12-14)
+
+### Die Rosetta: CPS `english.ini`
+
+`C:\Program Files (x86)\D890UV_1.04\language\english.ini` enthält die
+**dropdown-genauen Label-Listen**: IDs **30050–30081** = 32 Action-Einträge
+in CPS-Reihenfolge (Voltage, Power, Talk Around, …, Auto, None). Zusammen
+mit `FUN_080af728` (CPS-Idx → interner Code, per-Key-Lochmenge) und
+`FUN_081112c4` (Nav-Klasse `{0x09,0x0c,0x12,0x2e}`) ergibt sich der
+interne Enum: die 32 CPS-Einträge plus eingestreute Löcher bei intern
+`{0x06, 0x09, 0x0c, 0x12, 0x2e}` (vier Nav-Klassen-Slots + ein
+unbekannter Slot 0x06).
+
+**Vollständige Map**: `analysis/ghidra/action-enum-map.txt`
+(0x00 Voltage … **0x10 Record** … 0x23 None + Tail-Items ab 0x24).
+
+### Record = interner Code **0x10**
+
+CPS-Dropdown-Idx 13 → Übersetzung `13>5→14>8→15>0xb→0x10` (Felder 9/10:
+Löcher {6,9,0xc,0x12,0x2e}) — konsistent mit dem Ini-als-volle-Liste-
+Modell (Löcher = nicht im Dropdown sichtbare Einträge). Verify-Pfad am
+Gerät: PF-Taste auf „Record" legen → `DAT_200148fX == 0x10`.
+
+### Flash-Registry `0x0813ffc4`–`0x08140254` (stride 0x0c, ~49 Records)
+
+`{u32 group_marker, u32 case_label, u32 id | 4×u8 ids}` — mappt
+Action-IDs 1–0x36 auf **Case-Labels innerhalb `FUN_0809ada4`** (keine
+eigenen Funktionen — Multi-Entry-Cases im Mega-Dispatcher). Gruppen à 5
+Records: Leader (`marker = 4,9,0xe,…,0x36`, +5) + 3 Single-ID-Records +
+1 Quad-Record (4 gepackte IDs). Id 0x10 → Label `0x0809f67d` (Leader-
+Record; Alt: `0x0809b3c5` über Quad {0f–12}).
+
+### RAM-Tabellen-Population — statisch unlösbar (negativ belegt)
+
+`0x20000c64`/`0x20000d68` (je 65×4 B) werden nur **gelesen** (20 Sites,
+alle in `FUN_0800a960`: `movw/movt` → `ldr.w [r0,r1,lsl#2]` → `blx`).
+
+Ausgeschlossen als Writer: (a) `movw/movt` der Adressen (nur die 20
+Reader), (b) `ldr`-Literal-Pools (0 dword-Literale der Adressen im
+gesamten Image), (c) `.data`-Init-Deskriptoren (keine), (d) `str.w
+[rn,#imm]` für jede Basis in Reichweite (0 Treffer), (e) Split-u16-
+Deskriptoren (nur Instruktionsrauschen), (f) `str.w [rn,rm,lsl#2]`-
+Writer mit auffindbarer Tabellenbasis (keine), (g) Bootloader-Region
+(mitgescannt).
+
+**Resthypothesen:** (1) Writer bekommt Tabellenbasis als *Parameter*
+über eine Kette, deren Wurzel ein RAM-Pointer ist (Pointer-Init nicht
+adressförmig, z. B. struct-relativ); (2) ein aus NAND geladenes
+RAM-Modul befüllt sie; (3) CPS/USB-DMA schreibt RAM direkt.
+→ **Runtime-Watchpoint nötig** (JTAG/SWD oder QEMU-Emulation).
+
+### Korrektur zu RE-10
+
+- Die beiden Tabellen sind **nicht** „kurz/lang": `0x20000c64` wird für
+  beide Press-Typen benutzt (sowohl `DAT_200148f3` als auch
+  `DAT_20014924` indizieren sie); `0x20000d68` wird nur für die
+  **Nav-Klasse** `{0x09,0x0c,0x12,0x2e}` benutzt — also
+  „Aktionen" vs. „Menü-Sprungziele".
+- Die Ini-Liste **ist** die Action-Stringliste (RE-10-Vermutung
+  bestätigt, Liste gefunden: nicht im Firmware-Image, sondern in der
+  installierten CPS).
+
 ### Weitere Knoten
 
 - `FUN_081127e8` = **Roaming-/Reset-Sequenz**: Timeout-Loop
@@ -536,10 +598,11 @@ else                                   // Nav-Klasse
 2. ~~AT-Parser~~ → Vokabular + Struktur dekodiert (RE-4); **Handler-
    Dispatch** braucht UART-RX-Task-Verfolgung oder Gerät.
 3. ~~Recording-Topologie + Codec~~ → vermessen (RE-5: Speex-NB belegt,
-   Peripherie/Storage-Callchain kartiert); **Record-Engine-Entry**
-   offen: Record-Aktionscode im Hotkey-Enum (am Gerät konfiguriert →
-   `DAT_200148fX`-Wert) oder Menü-Item-Verfolgung; Recording-NAND-
-   Region empirisch (Aufnahme anlegen → Flash-Diff).
+   Peripherie/Storage-Callchain kartiert); **Record-Action = interner
+   Code 0x10** (RE-11 gelöst); Engine-Eintritt: Case-Label `0x0809f67c`
+   (Kandidat) in `FUN_0809ada4` bzw. RAM-Tabellen-Slot 0x10 →
+   Runtime-Verfolgung am Gerät; Recording-NAND-Region empirisch
+   (Aufnahme anlegen → Flash-Diff).
 4. ~~Satelliten-Propagator~~ → **gelöst in RE-6** (s. oben): Loader
    `FUN_080d360c` (Region `0x4a80000`/`0x4ac0000`, Stride 0x200, 12×0x78),
    Solver `FUN_08138890` (Newton tol 1e-6), Elemente `FUN_08138040`
