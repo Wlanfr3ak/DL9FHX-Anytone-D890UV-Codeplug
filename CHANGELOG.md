@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.53.1 – 2026-12-27
+- **csv2model.py: Header-Aliase (pick()) fuer CPS-Spaltenvarianten** —
+  der Direkt-Schreibpfad (csv2model -> flashimg -> minwrite) scheiterte
+  an Header-Drift zwischen Werks-CPS-Dateien und den im Parser
+  verdrahteten Namen: `Radio ID` vs `TG/DMR ID` (DMRTalkGroups),
+  `Scan Channel Member` vs `Scan List Member` (ScanList),
+  `Frequency[MHz]` vs `Frequency` (FM/AMAir), `Receive/Transmit
+  Frequency` vs `RX/TX Frequency` + `Name` vs `Channel Name`
+  (RoamingChannel), `Name` vs `Zone Name` (RoamingZone). Alle
+  betroffenen Lookups akzeptieren jetzt beide Schreibweisen.
+- Erfolgreich am Geraet verifiziert: minwrite write (8333 Bloecke,
+  byte-exakt VERIFY PASS) + contacts-write (24882 DMR-IDs, verify OK),
+  NZ-Codeplug v0.53.0 komplett geflasht.
+
 ## 0.53.0 – 2026-12-27
 - **Neue NZ-Datenquelle vhf.nz (tools/cpsgen.py):** Fuer `dxcc=zl` werden
   analoge Relais jetzt aus der offiziellen neuseelaendischen Lizenzliste

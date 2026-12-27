@@ -74,6 +74,16 @@ def colmap(hdr):
     return {h: i for i, h in enumerate(hdr)}
 
 
+def pick(ix, *names):
+    """Spaltenindex ueber Header-Aliase aufloesen — die CPS schreibt je
+    nach Datei/Version leicht abweichende Spaltennamen
+    (z. B. 'Radio ID' vs 'TG/DMR ID', 'Frequency[MHz]' vs 'Frequency')."""
+    for n in names:
+        if n in ix:
+            return ix[n]
+    raise KeyError(names[0])
+
+
 def mhz(s):
     return int(round(float(s) * 1_000_000))
 
@@ -111,7 +121,7 @@ def parse_import_set(dirpath):
     for pos, r in enumerate(tg_rows):
         c = {"type": CALL_TYPE[r[tg_ix["Call Type"]].lower()],
              "alert": CALL_ALERT[r[tg_ix["Call Alert"]].lower()],
-             "number": int(r[tg_ix["Radio ID"]]),
+             "number": int(r[pick(tg_ix, "Radio ID", "TG/DMR ID")]),
              "name": r[tg_ix["Name"]]}
         contacts.append(c)
         contact_idx[c["name"]] = pos
@@ -233,7 +243,8 @@ def parse_import_set(dirpath):
                            prio_idx(r[sl_ix["Priority Channel 2"]]), *times)
         scanlists.append({"name": r[sl_ix["Scan List Name"]].rstrip(),
                           "members": member_indices(
-                              r[sl_ix["Scan Channel Member"]]),
+                              r[pick(sl_ix, "Scan Channel Member",
+                                     "Scan List Member")]),
                           "revert": 0xFF, "prio": prio})
 
     # --- RX-Gruppen (Member = Kontakt-Namen -> Kontakt-Indizes)
@@ -254,7 +265,8 @@ def parse_import_set(dirpath):
         fm_hdr, fm_rows = read_csv(dirpath, "FM.CSV")
         fm_ix = colmap(fm_hdr)
         fm = [{"name": r[fm_ix["Name"]].rstrip(),
-               "rx_hz": mhz(r[fm_ix["Frequency[MHz]"]])} for r in fm_rows]
+               "rx_hz": mhz(r[pick(fm_ix, "Frequency[MHz]",
+                                   "Frequency")])} for r in fm_rows]
     except FileNotFoundError:
         fm = []
 
@@ -266,7 +278,8 @@ def parse_import_set(dirpath):
         # No. 257 = AM-VFO (Geraete-Slot 256) — Geraete-Zustand, gehoert
         # nicht in die programmierbare Bank.
         amair = [{"name": r[am_ix["Name"]].split("\x00")[0].rstrip(),
-                  "rx_hz": mhz(r[am_ix["Frequency[MHz]"]])}
+                  "rx_hz": mhz(r[pick(am_ix, "Frequency[MHz]",
+                                      "Frequency")])}
                  for r in am_rows if int(r[am_ix["No."]]) <= 256]
         am_name_idx = {c["name"]: i for i, c in enumerate(amair)}
 
@@ -292,9 +305,11 @@ def parse_import_set(dirpath):
     try:
         rc_hdr, rc_rows = read_csv(dirpath, "RoamingChannel.CSV")
         rc_ix = colmap(rc_hdr)
-        roamchs = [{"name": r[rc_ix["Name"]].rstrip(),
-                    "rx_hz": mhz(r[rc_ix["Receive Frequency"]]),
-                    "tx_hz": mhz(r[rc_ix["Transmit Frequency"]]),
+        roamchs = [{"name": r[pick(rc_ix, "Name", "Channel Name")].rstrip(),
+                    "rx_hz": mhz(r[pick(rc_ix, "Receive Frequency",
+                                        "RX Frequency")]),
+                    "tx_hz": mhz(r[pick(rc_ix, "Transmit Frequency",
+                                        "TX Frequency")]),
                     "colorcode": int(r[rc_ix["Color Code"]]),
                     "slot": int(r[rc_ix["Slot"]])} for r in rc_rows]
         rc_name_idx = {c["name"]: i for i, c in enumerate(roamchs)}
@@ -306,7 +321,8 @@ def parse_import_set(dirpath):
             members = [rc_name_idx[t.rstrip()]
                        for t in str(r[rz_ix["Roaming Channel Member"]]).split("|")
                        if t.strip()]
-            roamzones.append({"name": r[rz_ix["Name"]].rstrip(),
+            roamzones.append({"name": r[pick(rz_ix, "Name",
+                                             "Zone Name")].rstrip(),
                               "members": members})
     except FileNotFoundError:
         roamchs, roamzones = [], []
