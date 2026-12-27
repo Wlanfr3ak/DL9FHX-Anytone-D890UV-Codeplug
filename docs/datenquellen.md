@@ -15,6 +15,36 @@
   (BrandMeister-Master) oder `DM#<id>` (DMR+/freeDMR)
 - **Aktualisierung:** stündlich ~5 Min. nach voller Stunde → kurzzeitige
   Timeouts normal, Tool retried automatisch.
+- **Einschränkung NZ:** Für `dxcc=zl` ignoriert der Endpunkt Locator und
+  Land und liefert nur die deutsche Default-Liste (JO42-Umgebung) zurück;
+  zudem ist die NZ-Datenbasis meldebasiert und veraltet (führt u. a. das
+  am 3.1.2024 abgeschaltete National-System-Relais „Wanganui 9875" auf
+  439.875 MHz weiter). → Für `dxcc=zl` nutzt der Generator stattdessen
+  die vhf.nz-Lizenzliste (s. u.), DARC bleibt Fallback bei Nichterreichbarkeit.
+
+## Analog-Relais NZ – primäre Quelle vhf.nz (seit 0.53.0)
+
+**`https://vhf.nz/maps/licences.csv`** – offizielle neuseeländische
+Lizenzdaten (RSM), laufend aktualisiert:
+
+- ~280 Zeilen; `Type` filtert auf `Amateur Repeater` (Beacons, Digipeater
+  und TV-Relais fallen raus), Geräteband-Filter 2 m/70 cm.
+- Spalten u. a.: `Name`, `Number` (Lizenznr.), `Callsign`, `Frequency`
+  (RX/Ausgang), `Offset` (vorzeichenbehaftet, MHz), `CTCSS Tone`,
+  `Notes`, `Site Name`, `Latitude`, `Longitude`.
+- **Vorteile:** nur aktuell lizenzierte Standorte (abgeschaltete Relais
+  wie „Wanganui 9875" fehlen automatisch), Koordinaten direkt dabei –
+  Umkreissuche lokal, kein Geocoding nötig.
+- **Digital-Abgrenzung** (die Liste kodiert den Betriebsmode nicht):
+  a) Namensfilter `DMR|TRBO|MMDVM|NXDN|M17|Fusion|Pocsag|Digital`
+  (D-Star-/P25-Namen nur ohne `Voice`-/`Analog`-/`FM`-Bestandteil –
+  Multimode-Relais bleiben als Analog-Kanal nutzbar);
+  b) Abgleich mit `rptrs.json`: gleiche QRG **und** Standortnähe ≤ 45 km
+  = dasselbe System, dessen DMR-Kanäle liefert `fetch_radioid` sauber
+  mit CC/Netz/TGs. Analog-Link-Verbünde (Notes „Linked to …") bleiben
+  ausdrücklich analog, auch wenn ein gleichfrequentes DMR-System existiert.
+- Kanalname = `Callsign` (bzw. `Name`) + `Site Name`, CTCSS aus der
+  Lizenz; `note` trägt die Lizenznummer + Notes.
 
 ## DMR-Relais – Ergänzungsquelle radioid.net (seit 0.19.0 automatisiert)
 

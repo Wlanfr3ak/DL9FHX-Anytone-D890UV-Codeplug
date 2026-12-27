@@ -273,13 +273,12 @@ marine: []
 # AP 5 – Lizenzfreie Dienste.
 # NZ: PRS/UHF-CB (80 Kanaele, 476.425–477.4125 MHz, GURL-Plan 2011).
 # Freenet/PMR446/LPD433 sind EU-Dienste -> in NZ deaktiviert.
-# Lizenzfrei-Kanaele stehen am ANFANG der Kanalliste. Standard ist RX-only;
-# tx_allowed: true schaltet TX fuer den Dienst frei (siehe Hinweis bei prs).
+# Lizenzfrei-Kanaele stehen am ANFANG der Kanalliste. TX ist frei (Geraet
+# bandoffen, docs/bandsperre.md); die Freigabe liegt beim Betreiber.
 # ----------------------------------------------------------------------------
 license_free:
   prs:
     enabled: true                  # 80 Kanaele, 476.425–477.4125 MHz (NZ GURL)
-    tx_allowed: true               # TX frei (kein PTT Prohibit).
                                    # Hinweis: PRS-GURL deckt Funken auf diesen
                                    # Kanaelen ab, fordert aber zertifizierte
                                    # Geraete – Nutzung auf eigene Verantwortung.

@@ -522,9 +522,6 @@
             "enabled": {
               "type": "boolean"
             },
-            "tx_allowed": {
-              "type": "boolean"
-            },
             "power": {
               "type": "string",
               "enum": [
@@ -540,9 +537,6 @@
           "type": "object",
           "properties": {
             "enabled": {
-              "type": "boolean"
-            },
-            "tx_allowed": {
               "type": "boolean"
             },
             "power": {
@@ -562,9 +556,6 @@
             "enabled": {
               "type": "boolean"
             },
-            "tx_allowed": {
-              "type": "boolean"
-            },
             "power": {
               "type": "string",
               "enum": [
@@ -581,9 +572,6 @@
           "description": "NZ PRS/UHF-CB, 80 Kanaele 476.425-477.4125 MHz (GURL-Plan)",
           "properties": {
             "enabled": {
-              "type": "boolean"
-            },
-            "tx_allowed": {
               "type": "boolean"
             },
             "power": {

@@ -147,13 +147,13 @@ Hinweis: Sendebetrieb auf diesen Diensten ist nur mit dafür zugelassenen Gerät
 
 ### AP 6 – RX-Empfangsdienste je Gebiet (nur Empfang)
 
-Zusätzlich zu AP 3/AP 5 sollen **empfangbare Dienste der gewählten Region** (Stadt/Bundesland) aufgelistet und hinterlegt werden – alle **nur RX**, Senden zwingend gesperrt (`PTT Prohibit`/TX-Sperre in der Config):
+Zusätzlich zu AP 3/AP 5 sollen **empfangbare Dienste der gewählten Region** (Stadt/Bundesland) aufgelistet und hinterlegt werden:
 
 - **UKW-Rundfunk (FM, 87,5–108 MHz):** FM-Radiosender der jeweiligen Region auflisten und als Empfangskanäle hinterlegen. Das Gerät unterstützt UKW-Rundfunkempfang nativ (vgl. `FM.CSV` im CPS-Export).
 - **Flugfunk (AM, 118–137 MHz):** Frequenzen der jeweiligen Region (Flugplätze, Tower, Ground, ATIS, Radar, Fluginformationsdienst etc.), nur RX. Unterstützt über die Airband-Funktion des Geräts (vgl. `AMAir.CSV`, `AMZone.CSV`).
 - **Seefunk / Marine-VHF (156–162 MHz):** Relevante Schifffahrtskanäle hinterlegen – internationale Kanalnummerierung (z. B. Kanal 16 Notruf/Anruf, weitere Simplex-/Duplex-Kanäle für Küsten- und Binnenschifffahrt). Besonders bei Auswahl von Küstenregionen bzw. Bundesländern mit Bundeswasserstraßen relevant; ggf. regionsabhängig einspeisen.
 
-Konvention: Alle Kanäle aus AP 6 werden als RX-only markiert und in der Auswahlmaske (AP 3) gesondert gekennzeichnet/optisch kontrollierbar dargestellt.
+Konvention: Alle Kanäle aus AP 6 werden in der Auswahlmaske (AP 3) gesondert gekennzeichnet/optisch kontrollierbar dargestellt. **TX-Sperren:** Das Zielgerät ist per TEST MODE bandoffen (`docs/bandsperre.md`) – seit v0.53.0 wird auf den RX-/Lizenzfrei-Kanälen **kein** `PTT Prohibit` mehr gesetzt (User-Entscheidung); die Sendefreigabe liegt beim Betreiber. Ausnahme: reine Downlinks ohne Sendegegenstelle (Wettersonden, Satelliten ohne Uplink) bleiben RX-only.
 
 ## Projektstruktur
 

@@ -15,11 +15,13 @@ auswählbar – und als CPS-kompatible CSV-Importe sowie direkt als
 inkl. Pflicht-Backup vor jedem Schreibzugriff.
 
 > **Hinweis:** Für den Sendebetrieb im Amateurfunkdienst ist eine
-> Amateurfunkzulassung erforderlich. Die mitgelieferten
-> Empfangsdienste (Seefunk, Flugfunk, UKW, Wettersonden, lizenzfreie
-> Bänder) sind als RX-only markiert und im Export mit `PTT Prohibit`
-> gesperrt. Alle Frequenzdaten vor Nutzung prüfen – keine Gewähr für
-> Vollständigkeit oder Aktualität.
+> Amateurfunkzulassung erforderlich. Das Gerät ist bandoffen
+> (TEST MODE, siehe `docs/bandsperre.md`) – der Export setzt daher
+> **kein `PTT Prohibit`** mehr auf den Empfangsdiensten (Seefunk,
+> lizenzfreie Bänder u. a.); die Sendefreigabe liegt beim Betreiber.
+> Reine Downlink-Dienste ohne Sendegegenstelle (Wettersonden,
+> Satelliten ohne Uplink) bleiben RX-only. Alle Frequenzdaten vor
+> Nutzung prüfen – keine Gewähr für Vollständigkeit oder Aktualität.
 
 ## Features
 
@@ -32,7 +34,7 @@ inkl. Pflicht-Backup vor jedem Schreibzugriff.
   Seefunk/Marine-VHF, Satelliten, **Wettersonden** (400–406 MHz,
   nach Startort benannt – zum Hören und Peilen)
 - **Lizenzfreie Dienste:** LPD433 (69), Freenet (6), PMR446 (16) –
-  immer am Anfang der Kanalliste, RX-only-gesperrt
+  immer am Anfang der Kanalliste, TX frei (bandoffenes Gerät)
 - **Review-Maske:** `export/review.html` – optische Kontrolle aller
   Kandidaten, Abwahl + Umbenennen vor dem Export; unverifizierte
   Daten mit ⚠ markiert

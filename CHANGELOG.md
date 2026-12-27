@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.53.0 – 2026-12-27
+- **Neue NZ-Datenquelle vhf.nz (tools/cpsgen.py):** Fuer `dxcc=zl` werden
+  analoge Relais jetzt aus der offiziellen neuseelaendischen Lizenzliste
+  `vhf.nz/maps/licences.csv` geholt (Funktion `fetch_licences_nz`).
+  Grund: relaislisten.darc.de liefert fuer `dxcc=zl` nur die deutsche
+  Default-Liste (JO42) und ist fuer NZ meldebasiert veraltet – es
+  fuehrte u. a. das am 3.1.2024 abgeschaltete analoge National-System-
+  Relais „Wanganui 9875" (439.875 MHz, Landguard Bluff) weiter, das
+  durch das ZL-TRBO-DMR-Relais ZL2JA 439.2375 MHz ersetzt wurde.
+  licences.csv enthaelt nur aktuell lizenzierte Standorte inkl.
+  Koordinaten -> tote Relais fallen automatisch weg, die Umkreissuche
+  laeuft lokal ohne Geocoding. Digital-Abgrenzung per Namensfilter
+  (DMR/TRBO/MMDVM/NXDN/...; D-Star/P25 nur ohne Voice-Bestandteil –
+  Multimode-Relais bleiben analog nutzbar) plus Abgleich mit
+  radioid.net (gleiche QRG + <=45 km Naehe -> DMR kommt weiterhin
+  sauber via `fetch_radioid`); analoge „Linked"-Verbunde bleiben
+  ausdruecklich analog. Fallback auf DARC bei Nichterreichbarkeit.
+  Ergebnis NZ-NORD: 143 analoge + 50 DMR-Kandidaten, darunter korrekt
+  Wanganui 146.9 (Maewa) + 146.3 (Kaharoa) analog und ZL2JA als DMR;
+  kein analoger 439.875er in Whanganui mehr.
+- **TX-Sperren bei zivilen Diensten entfernt (tools/cpsgen.py,
+  config, Schema, README, AGENTS.md):** Das Geraet ist per TEST MODE
+  bandoffen (docs/bandsperre.md) – der Export setzt daher kein
+  `PTT Prohibit` mehr auf Seefunk, Freenet, PMR446, LPD433 und PRS.
+  Die config-Option `tx_allowed` wurde entfernt (Config + JSON-Schema);
+  `power:` je Dienst bleibt (PRS weiterhin `mid`). Relais-Eingaenge
+  ausserhalb 144–148/430–440 MHz (z. B. Taupo TX 148.45 MHz) werden
+  nicht mehr als RX-only markiert. Unveraendert RX-only bleiben
+  reine Downlinks ohne Sendegegenstelle (Wettersonden, Satelliten
+  ohne Uplink) sowie FM-Rundfunk/Airband (eigene Dateien, kein
+  TX-Konzept). Die Sendefreigabe liegt in jedem Fall beim Betreiber.
+- **docs/datenquellen.md:** Neue Sektion „Analog-Relais NZ – primaere
+  Quelle vhf.nz" + NZ-Einschraenkung der DARC-Liste dokumentiert.
+
 ## 0.52.1 – 2026-12-27
 - **Neue Talkgroup TG 26223 „Chaoswelle"** (config/codeplug.yaml +
   config/codeplug-nz.yaml): Kontakt `TG26223 Chaosw.` (Group Call)

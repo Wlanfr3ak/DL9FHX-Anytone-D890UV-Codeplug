@@ -42,6 +42,13 @@ CONFIG_PATH = ROOT / "config" / "codeplug.yaml"
 RELAIS_URL = "https://relaislisten.darc.de/cgi-bin/relais.pl"
 RADIOID_RPTRS_URL = "https://radioid.net/static/rptrs.json"
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
+# Offizielle NZ-Amateurfunk-Lizenzen (vhf.nz; taeglich aus RSM generiert).
+# DARC-Ersatzquelle fuer dxcc=zl: relaislisten.darc.de ist meldebasiert
+# und fuer NZ veraltet (u. a. das am 3.1.2024 abgeschaltete analoge
+# National-System-Relais "Wanganui 9875" 439.875 MHz -> heute ZL-TRBO-DMR
+# 439.2375 MHz) bzw. liefert der CGI-Endpunkt fuer fremde dxcc aktuell
+# nur die DE-Default-Liste.
+LICENCES_NZ_URL = "https://vhf.nz/maps/licences.csv"
 
 # dxcc -> Laendername(n) im Feld "country" von radioid.net (lowercase).
 # radioid.net ist weltweit und hat keine Koordinaten -> der Laenderfilter
@@ -81,6 +88,20 @@ BANDS = [(144.0, 148.0, "2m"), (430.0, 440.0, "70cm")]
 
 
 # ---------------------------------------------------------------- helpers
+
+def locator_to_latlon(loc):
+    """4-/6-stelliger Maidenhead-Locator -> (lat, lon) Feldmitte."""
+    loc = (loc or "").strip().upper()
+    if len(loc) < 4:
+        return None, None
+    A = ord("A")
+    lon = (ord(loc[0]) - A) * 20 - 180 + int(loc[2]) * 2 + 1.0
+    lat = (ord(loc[1]) - A) * 10 - 90 + int(loc[3]) + 0.5
+    if len(loc) >= 6:
+        lon += (ord(loc[4]) - A) / 12.0 - 1.0 + 1.0 / 24
+        lat += (ord(loc[5]) - A) / 24.0 - 0.5 + 1.0 / 48
+    return lat, lon
+
 
 def latlon_to_locator(lat, lon):
     """lat/lon -> 6-stelliger Maidenhead-Locator."""
@@ -218,6 +239,101 @@ def fetch_darc(locator, radius_km, dxcc="dl"):
             if node:
                 entry["note"] = node
         out.append(entry)
+    return out
+
+
+# Namensmarken digitaler Relais in der NZ-Lizenzliste (die Liste kodiert
+# den Betriebsmode NICHT). DMR/TRBO/MMDVM/NXDN usw. sind rein digital;
+# "Voice & D-Star"- / P25-Mischrelais bleiben als Analog-Kanal nutzbar.
+DIGITAL_NAME_RE = re.compile(
+    r"(dmr|trbo|mmdvm|nxdn|m17|fusion|pocsag|digital)", re.I)
+DIGITAL_VOICELESS_RE = re.compile(r"(d-?star|dstar|p25)", re.I)
+
+
+def fetch_licences_nz(lat, lon, radius_km):
+    """Offizielle NZ-Lizenzliste (vhf.nz licences.csv) -> analoge Relais.
+
+    Ersatz fuer relaislisten.darc.de bei dxcc=zl: Die DARC-Liste ist
+    meldebasiert und fuer NZ veraltet - u. a. fuehrte sie das analoge
+    National-System-Relais "Wanganui 9875" (439.875 MHz, Landguard
+    Bluff) weiter, das am 3.1.2024 durch das ZL-TRBO-DMR-Relais
+    (439.2375 MHz) ersetzt wurde. licences.csv enthaelt nur aktuell
+    lizenzierte Standorte inkl. Koordinaten -> abgeschaltete Relais
+    fehlen automatisch, die Umkreissuche laeuft lokal.
+
+    Digital-Systeme werden nicht als Analog-Kanal uebernommen:
+    a) Namensfilter (DMR/TRBO/MMDVM/NXDN/..., D-Star/P25 nur ohne
+       "Voice"-Bestandteil) und b) Abgleich mit radioid.net: gleiche
+       QRG UND Standortnaehe <= 45 km -> dasselbe System; dessen
+       DMR-Kanaele liefert fetch_radioid sauber mit CC/Netz/TGs.
+       Analog-Link-Verbunde ("Linked to ...") bleiben ausdruecklich
+       analog, auch wenn ein gleichfrequentes DMR-System existiert.
+    """
+    r = requests.get(LICENCES_NZ_URL, headers=UA, timeout=120)
+    r.raise_for_status()
+    dmr_by_freq = {}
+    for e in fetch_radioid("zl"):
+        dmr_by_freq.setdefault(e["rx_freq"], []).append(e)
+    out = []
+    for row in csv.DictReader(io.StringIO(r.text)):
+        if (row.get("Type") or "").strip() != "Amateur Repeater":
+            continue  # Beacons, Digipeater (APRS), ATV
+        try:
+            qrg = float((row.get("Frequency") or "").strip())
+        except ValueError:
+            continue
+        band = next((b for lo, hi, b in BANDS if lo <= qrg <= hi), None)
+        if not band:
+            continue  # Geraet ist VHF/UHF only (6 m/33 cm/23 cm/HF raus)
+        try:
+            rlat, rlon = float(row["Latitude"]), float(row["Longitude"])
+        except (TypeError, ValueError):
+            continue
+        d = haversine_km(lat, lon, rlat, rlon) if lat is not None else None
+        if d is not None and d > radius_km:
+            continue
+        name = (row.get("Name") or "").strip()
+        if DIGITAL_NAME_RE.search(name):
+            continue
+        if DIGITAL_VOICELESS_RE.search(name) and \
+                not re.search(r"voice|analog|fm", name, re.I):
+            continue
+        notes = (row.get("Notes") or "")
+        if qrg in dmr_by_freq and "linked" not in notes.lower():
+            digital = False
+            for de in dmr_by_freq[qrg]:
+                if de.get("lat") is None:
+                    pos = geocode_place(
+                        f"{de['city'].split(',')[0]}, new zealand")
+                    if pos:
+                        de["lat"], de["lon"] = pos
+                if de.get("lat") is not None and \
+                        haversine_km(rlat, rlon, de["lat"], de["lon"]) <= 45:
+                    digital = True
+                    break
+            if digital:
+                continue
+        try:
+            off = float((row.get("Offset") or "0").replace(",", "."))
+        except ValueError:
+            off = 0.0
+        tx = round(qrg + off, 5)
+        site = re.sub(r"\s*\((amateur|nzart site)\)", "",
+                      (row.get("Site Name") or "").strip(),
+                      flags=re.I).title()
+        notes = notes.replace("No info record available", "").strip()
+        out.append({
+            "service": "analog",
+            "callsign": (row.get("Callsign") or "").strip() or name,
+            "rx_freq": round(qrg, 5), "tx_freq": tx,
+            "city": site, "locator": latlon_to_locator(rlat, rlon),
+            "lat": rlat, "lon": rlon,
+            "dist_km": round(d, 1) if d is not None else None,
+            "band": band, "flag": "", "verified": True,
+            "ctcss": (row.get("CTCSS Tone") or "").strip(),
+            "note": f"vhf.nz Lizenz {row.get('Number', '')}"
+                    + (f" | {notes}" if notes else ""),
+        })
     return out
 
 
@@ -409,7 +525,25 @@ def build_candidates(regions, cfg):
         print(f"[{rname}] Geocoding: {geo_src} -> Locator {locator}, Radius {radius} km")
 
         if {"dmr", "analog_repeater", "nxdn"} & set(services):
-            for e in fetch_darc(locator, radius, dxcc):
+            if dxcc == "zl":
+                # NZ: DARC ist meldebasiert/veraltet (u. a. totes
+                # National-System-Relais "Wanganui 9875") und der
+                # Endpunkt ignoriert fremde dxcc -> offizielle
+                # Lizenzliste vhf.nz als Quelle fuer analoge Relais.
+                # DMR kommt wie gehabt per radioid.net dazu.
+                rlat, rlon = lat, lon
+                if rlat is None and locator:
+                    rlat, rlon = locator_to_latlon(locator)
+                try:
+                    relais = fetch_licences_nz(rlat, rlon, radius) \
+                        if "analog_repeater" in services else []
+                except requests.RequestException as ex:
+                    print(f"  vhf.nz Lizenzliste nicht erreichbar: {ex} "
+                          f"- Fallback relaislisten.darc.de")
+                    relais = fetch_darc(locator, radius, dxcc)
+            else:
+                relais = fetch_darc(locator, radius, dxcc)
+            for e in relais:
                 if lat and e.get("lat") and e.get("lon"):
                     d = haversine_km(lat, lon, e["lat"], e["lon"])
                     if d > radius:
@@ -464,7 +598,7 @@ def build_candidates(regions, cfg):
                     n_new += 1
                 if n_new:
                     print(f"[{rname}] radioid.net: +{n_new} DMR-Relais "
-                          f"(zusaetzlich zur DARC-Liste)")
+                          f"(zusaetzlich zur Analog-/Relaisliste)")
 
         for svc, pattern, conv in [
             ("fm_broadcast", "fm_broadcast_*.csv", lambda r_: {
@@ -516,11 +650,10 @@ def build_candidates(regions, cfg):
         # "license_free" in services ohne explizite Config -> alle Dienste
         if "license_free" in services and not want:
             want = {"freenet", "pmr446", "lpd433"}
-        # TX je Dienst explizit erlaubt (z. B. PRS in NZ; Verantwortung
-        # beim Betreiber) -> Kanaele bekommen kein PTT Prohibit;
-        # optional Sendeleistung je Dienst (z. B. PRS-Limit ~5W)
-        tx_ok = {s for s, v in lf.items()
-                 if isinstance(v, dict) and v.get("tx_allowed")}
+        # TX auf Lizenzfrei-/Seefunk-Kanaelen frei: das Geraet ist per
+        # TEST MODE bandoffen (docs/bandsperre.md), die Freigabe liegt
+        # beim Betreiber -> kein PTT Prohibit. Optional Sendeleistung
+        # je Dienst (z. B. PRS-Limit ~5W).
         lf_pwr = {s: POWER.get(str(v.get("power", "")).lower())
                   for s, v in lf.items() if isinstance(v, dict)}
         if "license_free" in services or want:
@@ -531,8 +664,6 @@ def build_candidates(regions, cfg):
                      "callsign": "", "rx_freq": float(row["freq_mhz"]),
                      "tx_freq": float(row["freq_mhz"]), "city": "",
                      "verified": True,
-                     "tx_allowed": row["service"] in tx_ok or
-                         row.get("tx_allowed_for_this_radio") == "true",
                      "power": lf_pwr.get(row["service"]),
                      "note": row.get("note", ""), "region": rname}
                 add(e)
@@ -860,7 +991,8 @@ def gen_csvs(selected, cfg, outdir):
                 ct = e.get("ctcss") or ""
                 z = norm_name(f"{e.get('region','')} ANALOG".strip())[:13]
                 add_ch(svc, z, e["name"], e["rx_freq"], e["tx_freq"],
-                       "A-Analog", ct_dec=ct or "Off", ct_enc=ct or "Off")
+                       "A-Analog", ct_dec=ct or "Off", ct_enc=ct or "Off",
+                       rx_only=e.get("rx_only") or False)
             elif svc == "dmr":
                 # eine Zone je Relais, alle TG-Kanaele aus dmr_channels-Profil;
                 # RX-Gruppe je Relais, damit ein Kanal alle seine TGs hoert.
@@ -945,10 +1077,10 @@ def gen_csvs(selected, cfg, outdir):
                 add_ch(svc, SERVICE_ZONE[svc], e["name"], e["rx_freq"],
                        e["rx_freq"], "A-Analog", rx_only=True, bw="12.5K")
             elif svc in ("marine", "freenet", "pmr446", "lpd433", "prs"):
+                # TX frei (bandoffenes Geraet) - kein PTT Prohibit
                 add_ch(svc, SERVICE_ZONE[svc], e["name"], e["rx_freq"],
                        e.get("tx_freq") or e["rx_freq"], "A-Analog",
-                       rx_only=not e.get("tx_allowed"), bw="12.5K",
-                       power=e.get("power") or "Turbo")
+                       bw="12.5K", power=e.get("power") or "Turbo")
             # fm_broadcast/airband -> eigene Dateien
 
     # DMR-Hotspot(s) (Pi-Star/MMDVM): je Eintrag eine eigene Zone, minimale
