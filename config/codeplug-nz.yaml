@@ -104,6 +104,8 @@ contacts:
   - {id: 26226,  name: "TG26226 Netz-N",  call_type: group_call, call_alert: none}
   - {id: 26237,  name: "TG26237 Nordsee", call_type: group_call, call_alert: none}
   - {id: 26201,  name: "TG26201 Marine",  call_type: group_call, call_alert: none}
+  # Chaoswelle (CCC-/D23-Umfeld) – weltweit geroutete BM-TG
+  - {id: 26223,  name: "TG26223 Chaosw.", call_type: group_call, call_alert: none}
   # Notfunk / EMCOM / Wetter (DL)
   - {id: 265112, name: "TG265112 Notfunk", call_type: group_call, call_alert: none}
   - {id: 263112, name: "TG263112 HiOrg",  call_type: group_call, call_alert: none}
@@ -237,6 +239,7 @@ hotspot:
       - "TG26226 Netz-N"
       - "TG26237 Nordsee"
       - "TG26201 Marine"
+      - "TG26223 Chaosw."
       - "TG265112 Notfunk"
       - "TG263112 HiOrg"
       - "TG263113 Wetter"

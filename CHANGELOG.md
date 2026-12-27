@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.52.1 – 2026-12-27
+- **Neue Talkgroup TG 26223 „Chaoswelle"** (config/codeplug.yaml +
+  config/codeplug-nz.yaml): Kontakt `TG26223 Chaosw.` (Group Call)
+  angelegt und in die Hotspot-Zonen `PISTAR` (DL-Config) bzw.
+  `PISTAR-DL` (NZ-Config, Heimat-Profil) aufgenommen. Ergibt die
+  Kanaele `PISTAR-26223` / `PISTAR-DL-26223` (438.800 MHz, CC1, TS2,
+  Low) inkl. Aufnahme in die Zonen-RX-Gruppe. Quelle: BrandMeister-
+  Wiki + chaoswelle.de – TG 26223 ist die weltweit geroutete OV-TG
+  der Chaoswelle (CCC-/D23-Umfeld).
+
 ## 0.52.0 – 2026-12-14
 - **FW-1.03-Paket analysiert + Drei-Versionen-Diff**
   (`docs/firmware-1.05-diff.md` erweitert, README-Tabelle 3-spaltig):

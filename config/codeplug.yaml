@@ -113,6 +113,8 @@ contacts:
   # Weitere weltweit sinnvolle TGs
   - {id: 95,     name: "TG95 Pacific",    call_type: group_call, call_alert: none}
   - {id: 93,     name: "TG93 Nordamer.",  call_type: group_call, call_alert: none}
+  # Chaoswelle (CCC-/D23-Umfeld) – weltweit geroutete BM-TG
+  - {id: 26223,  name: "TG26223 Chaosw.", call_type: group_call, call_alert: none}
   # Neuseeland (ZL) – BrandMeister
   - {id: 530,    name: "TG530 ZL NAT",    call_type: group_call, call_alert: none}
   - {id: 5301,   name: "TG5301 ZL1 Reg",  call_type: group_call, call_alert: none}
@@ -197,7 +199,7 @@ hotspot:
   rx_group_all: true
   talkgroups: ["TG262 DL", "TG91 WW", "TG92 Europa", "TG9 Lokal",
                "TG8 Regional", "TG2622 HH-SH", "TG26200 TAC1",
-               "TG530 ZL NAT", "TG5302 ZL2 Reg"]
+               "TG26223 Chaosw.", "TG530 ZL NAT", "TG5302 ZL2 Reg"]
 
 # Hinweis: optionale Felder je Kontakt: callsign, city, state, country, remarks
 
